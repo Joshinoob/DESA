@@ -268,6 +268,35 @@
     return F.svg(380, 302, "Baumdiagramm: Wie der Blutdruck aus Herzzeitvolumen und Gefäßwiderstand entsteht", s);
   })();
 
+  // ---------- Schrittmacher: spontane diastolische Depolarisation ----------
+  const FIG_SCHRITTMACHER = (function () {
+    const P = F.plot({ x: 40, y: 28, w: 318, h: 150, xmin: 0, xmax: 2, ymin: -70, ymax: 10,
+      yticks: [[0, "0"], [-40, "−40"], [-60, "−60"]], xlabel: "Zeit (s)", ylabel: "Membranpotenzial (mV)", ylabelDx: 34 });
+    let s = P.svg;
+    // Schwellen- und maximale-diastolische Linie
+    s += l([[P.x(0), P.y(-40)], [P.x(2), P.y(-40)]], "lnd", 4) + t(P.x(2) - 2, P.y(-40) - 4, "Schwelle −40 mV", "t-n", "end", 4);
+    // zwei Schrittmacherzyklen: Phase 4 (langsamer Anstieg −60 → −40), Phase 0 (Aufstrich), Phase 3 (Repol.)
+    function zyklus(t0) {
+      const pts = [];
+      for (let i = 0; i <= 20; i++) { const tt = t0 + i / 20 * 0.7; pts.push([tt, -60 + 20 * (i / 20)]); } // Phase 4: -60 → -40
+      pts.push([t0 + 0.78, 5]);  // Phase 0 Aufstrich (langsam, Calcium)
+      pts.push([t0 + 0.9, 0]);
+      for (let i = 1; i <= 10; i++) pts.push([t0 + 0.9 + i / 10 * 0.1, -60 + 0]); // Phase 3 Repol. → -60
+      return F.sm(pts.map(function (p) { return [P.x(p[0]), P.y(p[1])]; }), "lnb", 1);
+    }
+    s += zyklus(0) + zyklus(1);
+    // Phase-4-Segment hervorheben
+    s += r(P.x(0.02), P.y(-40), P.x(0.7) - P.x(0.02), P.y(-60) - P.y(-40), "fl", 2, 0);
+    s += t(P.x(0.35), P.y(-62) + 12, "spontane diastolische", "t-n", "middle", 2) + t(P.x(0.35), P.y(-62) + 23, "Depolarisation (Phase 4)", "t-n", "middle", 2);
+    s += a(P.x(0.2), P.y(-54), P.x(0.5), P.y(-44), 2, "ln");
+    s += t(P.x(0.86), P.y(5) - 4, "Phase 0: Ca²⁺ (langsam)", "t-n", "middle", 5);
+    s += r(4, 190, 372, 104, "s0");
+    s += t(12, 205, "Warum kriecht das Potenzial von selbst nach oben?", "t-l");
+    s += t(12, 221, ["• If („funny current“, HCN4): Einwärtsstrom, öffnet wenn die Zelle sehr", "  negativ ist, durch cAMP verstärkt (Sympathikus steiler, Vagus flacher).", "• Calcium-Uhr: rhythmische Ca²⁺-Freisetzung → Natrium-Calcium-Austauscher.", "• Bremsender Kalium-Ausstrom nimmt ab → langsame Depolarisation."], "t-n", "start", null, 13);
+    s += t(12, 286, "Steilere Steigung = früher an der Schwelle = höhere Frequenz.", "t-n", "start", 5);
+    return F.svg(380, 298, "Schrittmacherpotenzial des Sinusknotens mit spontaner diastolischer Depolarisation", s);
+  })();
+
   window.__addSpezialFiguren("herz", {
     regulation: [{ svg: FIG_BLUTDRUCK, nach: "Wie der Blutdruck überhaupt entsteht", caption: "Baumdiagramm (schematisch): ==Der Blutdruck ist das Produkt aus Herzzeitvolumen und Gefäßwiderstand== – beide zerfallen weiter bis zu den Größen, an denen Körper und Medikamente wirklich drehen. Daraus leitet sich jede Kreislauftherapie ab." }],
     determinanten: [{ svg: FIG_LAPLACE, nach: "Wandspannung verstehen", caption: "Laplace (schematisch, gleicher Druck): ==Die dilatierte Kammer braucht bei gleichem Druck fast dreimal so viel Wandspannung wie die normale – und damit viel mehr Sauerstoff.== Die hypertrophe Kammer verteilt die Spannung auf eine dicke Wand, wird dafür aber steif und schlechter durchblutet." }],
@@ -280,7 +309,10 @@
       { svg: FIG_DYADE, nach: "Der Zündschalter: T-Tubuli, sarkoplasmatisches Retikulum und Dyade", caption: "Die Dyade: ==Wenig Calcium von außen (①) öffnet direkt gegenüber den Freisetzungskanal des Speichers – der schüttet viel Calcium aus (②)==; zur Erschlaffung pumpt SERCA es zurück (③)." },
       { svg: FIG_HYPERTROPHIE, nach: "Hypertrophie folgt der Wandspannung", caption: "Hypertrophieformen (schematisch): ==Drucklast → Sarkomere parallel → dicke Wand, kleine Kammer (konzentrisch); Volumenlast → Sarkomere hintereinander → große Kammer (exzentrisch).==" }
     ],
-    elektro: [{ svg: FIG_TETANUS, nach: "Das Aktionspotenzial des Arbeitsmyokards", caption: "Plateau und Refraktärzeit (schematisch): ==Beim Herzmuskel dauert die Unerregbarkeit fast so lange wie die Kontraktion – ein zweiter Reiz verpufft.== Beim Skelettmuskel ist das Aktionspotenzial nach wenigen Millisekunden vorbei, schnelle Reize addieren sich zur Dauerkontraktion." }],
+    elektro: [
+      { svg: FIG_TETANUS, nach: "Das Aktionspotenzial des Arbeitsmyokards", caption: "Plateau und Refraktärzeit (schematisch): ==Beim Herzmuskel dauert die Unerregbarkeit fast so lange wie die Kontraktion – ein zweiter Reiz verpufft.== Beim Skelettmuskel ist das Aktionspotenzial nach wenigen Millisekunden vorbei, schnelle Reize addieren sich zur Dauerkontraktion." },
+      { svg: FIG_SCHRITTMACHER, nach: "Intrinsische Herzfrequenz", caption: "Schrittmacherpotenzial (schematisch): ==In der Diastole kriecht das Potenzial von −60 mV von selbst zur Schwelle (−40 mV) und zündet den nächsten Schlag== – das ist die spontane diastolische Depolarisation. Steilere Steigung (Sympathikus über If/cAMP) = höhere Frequenz, flachere (Vagus) = niedrigere." }
+    ],
     narkose: [{ svg: FIG_ZIELE, nach: "Alle Erkrankungen auf einen Blick", caption: "Hämodynamische Ziele (vereinfacht): ==Jede Zeile folgt aus der Pathophysiologie – nicht auswendig lernen, sondern ableiten können.== Zielwerte immer am Ausgangswert des Patienten orientieren." }]
   });
 
