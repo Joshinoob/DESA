@@ -684,6 +684,82 @@
   });
 
   CH.push({
+    id: "blutdruck",
+    level: "Organ",
+    title: "Blutdruck und Nachlast – einfach erklärt",
+    leitfrage: "Wie entsteht der Blutdruck, was ist die Nachlast, wie hängen sie zusammen – und wie beeinflusst man beides, besonders den diastolischen Wert?",
+    einfach: "Stell dir einen Gartenschlauch vor: Wie stark der Druck ist, hängt von zwei Dingen ab – wie kräftig die Pumpe drückt (das Herz) und wie eng die Düse am Ende ist (die kleinen Arterien). Der obere Blutdruckwert (systolisch) ist der kräftige Pumpstoß. Der untere Wert (diastolisch) ist der Druck, der in der Pause übrig bleibt, bis der nächste Stoß kommt. Die „Nachlast“ ist der Widerstand, gegen den das Herz anpumpen muss – je enger die Gefäße und je steifer/größer, desto schwerer die Arbeit.",
+    body: [
+      { h: "Wie der Blutdruck entsteht" },
+      "Der Blutdruck ist kein eigener Wert, sondern ein **Produkt**: wie viel das Herz pro Minute auswirft, mal wie eng die Gefäße stehen.",
+      { formel: "Mittlerer Blutdruck (MAP) ≈ Herzzeitvolumen (HZV) × Gefäßwiderstand (SVR)", erkl: "Wie „Druck = Fluss × Widerstand“. Das Herzzeitvolumen = Herzfrequenz × Schlagvolumen; der Widerstand kommt v.a. vom Tonus der kleinen Arterien (Arteriolen)." },
+      "Daraus folgt eine einfache Regel: **Ein niedriger Blutdruck hat genau eine von drei Ursachen** – zu wenig Füllung (Volumen/Rückstrom), eine zu schwache oder zu langsame Pumpe, oder zu weite Gefäße. Man behandelt die Ursache: Volumen, Inotropikum/Frequenz oder Vasopressor – nicht die Zahl.",
+      { h: "Die zwei Zahlen: systolisch und diastolisch" },
+      { ul: [
+        "**Systolisch** (oberer Wert, z.B. 120): der Druck im Moment des Pumpstoßes (Auswurf). Er hängt vor allem am **Schlagvolumen** und an der **Steifigkeit der großen Arterien** (im Alter steifer → höherer systolischer Wert).",
+        "**Diastolisch** (unterer Wert, z.B. 80): der Restdruck in der **Pause** (Diastole), wenn die Aortenklappe zu ist. Er wird vom **elastischen Rückstoß der Aorta** (Windkessel) aufrechterhalten und läuft über die kleinen Arterien langsam ab.",
+        "Der Abstand der beiden heißt **Pulsdruck** (hier 40). Große Amplitude = steife Arterien oder großes Schlagvolumen; kleine Amplitude = kleines Schlagvolumen (Blutung, Tamponade)."
+      ] },
+      "==Bild vom Windkessel:== Die Aorta ist elastisch. In der Systole bläht sie sich auf und speichert einen Teil des Blutes; in der Diastole zieht sie sich zusammen und treibt dieses Blut weiter – so bleibt auch in der Pause ein Druck bestehen (der diastolische).",
+      { h: "Was genau ist die Nachlast?" },
+      "Die **Nachlast** ist der Widerstand, gegen den die linke Kammer in der Systole auswirft – vereinfacht die **Wandspannung**, die sie dabei aufbringen muss. Drei Dinge bestimmen sie:",
+      { ul: [
+        "**Gefäßwiderstand** (Tonus der Arteriolen) – der größte, schnell veränderliche Anteil.",
+        "**Steifigkeit der großen Arterien** (Alter, Arteriosklerose).",
+        "**Größe der Kammer** – nach Laplace: Wandspannung = Druck × Radius / (2 × Wanddicke). Eine große Kammer hat schon bei gleichem Druck mehr Nachlast."
+      ] },
+      { formel: "Wandspannung σ = Druck × Radius / (2 × Wanddicke)", erkl: "Laplace-Gesetz: Ein großer Radius (dilatierte Kammer) erhöht die Nachlast und den Sauerstoffbedarf; eine dicke Wand verteilt die Spannung." },
+      "==Der systemische Gefäßwiderstand (SVR) erfasst nur den Widerstandsanteil; die arterielle Elastance (Ea) fasst Widerstand, Steifigkeit und Frequenz zusammen.== Nachlast ist also mehr als „der Blutdruck“.",
+      { h: "Wie alles zusammenhängt" },
+      { kette: [
+        "Enger stellen der Arteriolen (Vasopressor) → Widerstand ↑",
+        "→ Nachlast ↑ und zugleich diastolischer Druck ↑ (langsamerer Abfluss)",
+        "→ Blutdruck steigt; das Herz muss aber kräftiger pumpen (mehr O₂-Bedarf)",
+        "==Gesundes Herz steckt das weg; schwaches Herz wirft gegen den höheren Widerstand weniger aus=="
+      ], titel: "Gefäße eng stellen: zwei Seiten einer Medaille" },
+      { h: "Wie beeinflusst man den Blutdruck?" },
+      { table: { head: ["Ziel", "Hebel", "Mittel"], rows: [
+        ["Blutdruck anheben", "Füllung ↑ / Pumpe ↑ / Gefäße enger", "Volumen; Inotropikum oder Frequenz; Vasopressor (Noradrenalin, Phenylephrin)"],
+        ["Blutdruck senken", "Gefäße weiter / Pumpe entlasten", "Vasodilatatoren (Nitroglycerin, Nitroprussid, Urapidil, Clevidipin); Narkose vertiefen; Ursache (Schmerz, Stress) behandeln"],
+        ["Nachlast senken", "Gefäße weiter, Kammer entlasten", "Arterielle Vasodilatatoren; bei Herzinsuffizienz ACE-Hemmer/ARB; mechanisch (intraaortale Ballonpumpe)"]
+      ] } },
+      { falle: "„Nachlast senken = Blutdruck senken.“ – Beim **schwachen** Herzen falsch: Der Ventrikel wirft gegen weniger Widerstand **mehr** aus. Fluss und Organdurchblutung steigen, der Druck fällt nur wenig. Umgekehrt braucht die **Aortenstenose** eine hohe Nachlast, weil ihr Perfusionsdruck daran hängt." },
+      { h: "Den diastolischen Blutdruck gezielt beeinflussen" },
+      "Der diastolische Wert ist besonders wichtig, weil die **linke Herzkranzarterie fast nur in der Diastole durchblutet** wird. ==Ihr Antriebsdruck (koronarer Perfusionsdruck) = diastolischer Aortendruck − Füllungsdruck der linken Kammer.== Ein zu niedriger diastolischer Druck gefährdet also direkt die Durchblutung des Herzens – kritisch bei koronarer Herzkrankheit und Aortenstenose.",
+      "Bild: Der diastolische Druck ist wie das Wasser in einem **Eimer mit Loch**. Wie hoch es bleibt, hängt davon ab, wie schnell es durch das Loch (die kleinen Arterien) abläuft.",
+      { ul: [
+        "**Diastolisch anheben:** die Arteriolen enger stellen → langsamerer Abfluss. Mittel: **Vasopressor (Noradrenalin, Phenylephrin)**. Dazu Volumen und die Ursache behandeln (Narkose zu tief, Sepsis, Periduralanästhesie). Eine **niedrig-normale Herzfrequenz** verlängert zwar die Diastole, lässt den Druck aber auch länger ablaufen – der entscheidende Hebel ist der Gefäßtonus.",
+        "**Diastolisch senken:** Vasodilatatoren (Nitroprussid, Urapidil), Narkose vertiefen, Schmerz/Stress dämpfen."
+      ] },
+      { falle: "Reine Vasodilatatoren und eine zu tiefe Narkose senken **vor allem den diastolischen** Druck → die Koronardurchblutung leidet, obwohl der systolische Wert noch „okay“ aussieht. Bei Herzpatienten deshalb den diastolischen Druck im Blick behalten, nicht nur den systolischen." }
+    ],
+    merke: [
+      "Blutdruck ≈ Herzzeitvolumen × Gefäßwiderstand. Niedriger Druck = zu wenig Füllung, zu schwache/langsame Pumpe oder zu weite Gefäße.",
+      "Systolisch = Pumpstoß (Schlagvolumen, Arteriensteifigkeit); diastolisch = Restdruck in der Pause (Arteriolen-Widerstand, Windkessel).",
+      "Nachlast = Widerstand gegen den Auswurf = Gefäßwiderstand + Arteriensteifigkeit + Kammergröße (Laplace), nicht nur der Blutdruck.",
+      "Diastolischer Druck treibt die linke Koronararterie: Perfusionsdruck = diastolischer Aortendruck − Füllungsdruck. Anheben mit Vasopressor.",
+      "Beim schwachen Herzen hilft Nachlastsenkung (mehr Fluss); die Aortenstenose braucht hohe Nachlast."
+    ],
+    warum: [
+      { q: "Warum kann der Blutdruck normal sein, obwohl das Herz zu wenig auswirft?", a: "Weil Druck = Fluss × Widerstand ist. Sind die Gefäße eng (hoher Widerstand), hält der Druck den Wert, während das Herzzeitvolumen und damit die Organdurchblutung zu niedrig sind. Druck ist nicht gleich Fluss." },
+      { q: "Warum ist ein niedriger diastolischer Druck für einen Herzpatienten gefährlich?", a: "Die linke Herzkranzarterie wird fast nur in der Diastole durchblutet, und ihr Antriebsdruck ist der diastolische Aortendruck minus dem Füllungsdruck der Kammer. Fällt der diastolische Druck (z.B. durch Vasodilatation oder zu tiefe Narkose), sinkt die Koronardurchblutung – bei vorbestehender Enge droht Ischämie." },
+      { q: "Warum hebt ein Vasopressor den diastolischen Druck stärker an als ein reines Volumen?", a: "Der diastolische Druck hängt davon ab, wie schnell das Blut in der Pause über die Arteriolen abläuft. Ein Vasopressor stellt die Arteriolen enger → der Abfluss wird langsamer → der Restdruck bleibt höher. Volumen füllt zwar das System, wirkt aber weniger direkt auf diesen Abfluss." }
+    ],
+    klinik: [
+      "Bei koronarer Herzkrankheit und Aortenstenose den diastolischen Druck aktiv hochhalten (Vasopressor), nicht nur den Mitteldruck.",
+      "Nach Einleitung fällt oft zuerst der diastolische Druck (Vasodilatation durch Hypnotika) – früh mit Vasopressor gegensteuern.",
+      "Große Pulsdruck-Amplitude bei Älteren = steife Arterien; isolierte systolische Hypertonie ist dort häufig."
+    ],
+    selbsttest: [
+      { q: "Spezialwissen Herz: Aus welchen zwei Größen ergibt sich der mittlere Blutdruck, und welche drei Ursachen hat ein Blutdruckabfall?", a: "MAP ≈ Herzzeitvolumen × systemischer Gefäßwiderstand. Ein Abfall hat eine von drei Ursachen: zu wenig Füllung/Vorlast, zu schwache oder zu langsame Pumpe, oder zu weite Gefäße – jeweils gezielt behandeln (Volumen, Inotropikum/Frequenz, Vasopressor)." },
+      { q: "Spezialwissen Herz: Was bedeuten der systolische und der diastolische Blutdruckwert?", a: "Systolisch: der Druck beim Pumpstoß (Auswurf), v.a. durch Schlagvolumen und Arteriensteifigkeit. Diastolisch: der Restdruck in der Pause (Aortenklappe zu), gehalten durch den elastischen Rückstoß (Windkessel), abhängig v.a. vom Arteriolen-Widerstand und der Pulsdauer. Der Abstand ist der Pulsdruck." },
+      { q: "Spezialwissen Herz: Was ist die Nachlast und wodurch wird sie bestimmt?", a: "Der Widerstand, gegen den die linke Kammer auswirft (vereinfacht die aufzubringende Wandspannung). Bestimmt durch den Gefäßwiderstand (Arteriolentonus), die Steifigkeit der großen Arterien und die Kammergröße (Laplace: σ = Druck × Radius / 2 × Wanddicke)." },
+      { q: "Spezialwissen Herz: Wie beeinflusst man die Nachlast, und warum ist Nachlastsenkung nicht dasselbe wie Blutdrucksenkung?", a: "Senken mit arteriellen Vasodilatatoren (Nitroprussid, Urapidil, Clevidipin), bei chronischer Herzinsuffizienz ACE-Hemmer/ARB. Beim schwachen Herzen steigert die Nachlastsenkung den Vorwärtsfluss, während der Druck nur wenig fällt – der Nutzen liegt im Fluss. Die Aortenstenose braucht dagegen eine hohe Nachlast." },
+      { q: "Spezialwissen Herz: Wie hebt man den diastolischen Blutdruck an und warum ist er wichtig?", a: "Anheben mit einem Vasopressor (Noradrenalin, Phenylephrin), der die Arteriolen enger stellt (langsamerer Abfluss), plus Volumen und Ursachenbehandlung. Wichtig, weil die linke Koronararterie fast nur in der Diastole durchblutet wird: koronarer Perfusionsdruck = diastolischer Aortendruck − Füllungsdruck der Kammer." }
+    ]
+  });
+
+  CH.push({
     id: "hzv",
     level: "System",
     title: "Herzzeitvolumen, venöser Rückstrom und Volumenreagibilität",
