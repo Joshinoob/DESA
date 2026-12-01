@@ -297,7 +297,62 @@
     return F.svg(380, 298, "Schrittmacherpotenzial des Sinusknotens mit spontaner diastolischer Depolarisation", s);
   })();
 
+  // ---------- Systolischer und diastolischer Blutdruck (Windkessel) ----------
+  const FIG_RR = (function () {
+    const P = F.plot({ x: 42, y: 26, w: 248, h: 150, xmin: 0, xmax: 2, ymin: 40, ymax: 130,
+      yticks: [[120, "120"], [80, "80"], [40, "40"]], xlabel: "Zeit (s)", ylabel: "Aortendruck (mmHg)", ylabelDx: 34 });
+    let s = P.svg;
+    s += l([[P.x(0), P.y(120)], [P.x(2), P.y(120)]], "lnd", 5) + l([[P.x(0), P.y(80)], [P.x(2), P.y(80)]], "lnd", 1);
+    function zyk(t0) {
+      return F.sm([[P.x(t0), P.y(80)], [P.x(t0 + 0.12), P.y(120)], [P.x(t0 + 0.28), P.y(112)], [P.x(t0 + 0.35), P.y(98)], [P.x(t0 + 0.4), P.y(104)], [P.x(t0 + 0.7), P.y(90)], [P.x(t0 + 1.0), P.y(80)]], "lnb", 0);
+    }
+    s += zyk(0) + zyk(1);
+    s += t(P.x(0.12), P.y(120) - 6, "systolisch 120", "t-n", "middle", 5);
+    s += t(P.x(1.0), P.y(80) + 12, "diastolisch 80", "t-n", "middle", 1);
+    s += a(P.x(1.5), P.y(120), P.x(1.5), P.y(80), 2, "ln", true) + t(P.x(1.5) + 3, P.y(100), "Puls-", "t-n", "start", 2) + t(P.x(1.5) + 3, P.y(100) + 10, "druck 40", "t-n", "start", 2);
+    s += t(P.x(0.42), P.y(104) - 3, "dikroter", "t-n", "start", 0) + t(P.x(0.42), P.y(104) + 7, "Einschnitt", "t-n", "start", 0);
+    s += t(316, 40, "Windkessel", "t-l", "middle", 2);
+    s += F.c(316, 76, 24, "flb", 5) + t(316, 79, "Systole", "t-s", "middle");
+    s += t(316, 110, "Aorta bläht sich", "t-n", "middle");
+    s += F.c(316, 150, 18, "flb", 1) + t(316, 153, "Diastole", "t-s", "middle");
+    s += t(316, 182, "Rückstoß treibt", "t-n", "middle") + t(316, 192, "Blut weiter → hält", "t-n", "middle") + t(316, 202, "diast. Druck", "t-n", "middle");
+    s += r(4, 232, 372, 86, "s0");
+    s += t(12, 247, "Zwei Zahlen, zwei Ereignisse:", "t-l");
+    s += t(12, 262, ["• Systolisch (oben): Druck beim Pumpstoß – v.a. Schlagvolumen und Steifigkeit", "  der großen Arterien.", "• Diastolisch (unten): Restdruck in der Pause, gehalten vom elastischen Rückstoß;", "  wie hoch er bleibt, hängt v.a. am Arteriolen-Widerstand (Abfluss) und der Pulsdauer."], "t-n", "start", null, 13);
+    return F.svg(380, 322, "Systolischer und diastolischer Aortendruck mit Pulsdruck und Windkessel", s);
+  })();
+
+  // ---------- Diastolischen Blutdruck beeinflussen (Eimer-mit-Loch) ----------
+  const FIG_RR_DIAST = (function () {
+    let s = t(4, 14, "Der diastolische Druck ist der Restdruck in der Pause.", "t-l");
+    s += t(4, 28, "Er läuft über die kleinen Arterien ab – wie Wasser aus einem Eimer mit Loch.", "t-n");
+    function eimer(x, eng, titel, wert, k, txt) {
+      const y = 50, w = 64, h = 86;
+      let o = l([[x, y], [x, y + h], [x + w, y + h], [x + w, y]], "s" + k, null);
+      o += r(x + 2, y + (eng ? 22 : 44), w - 4, h - (eng ? 24 : 46), "fl", k, 0);
+      o += t(x + w / 2, y - 6, titel, "t-s", "middle", k);
+      o += F.c(x + w, y + h - 10, 3, "s" + k);
+      o += a(x + w, y + h - 10, x + w + (eng ? 10 : 24), y + h - (eng ? 6 : 2), k, "lnb");
+      o += t(x + w / 2, y + h + 14, wert, "t-l", "middle", k);
+      o += t(x + w / 2, y + h + 27, txt, "t-n", "middle");
+      return o;
+    }
+    s += eimer(40, true, "Arteriolen eng", "RR diast. HOCH", 5, "langsamer Abfluss");
+    s += eimer(250, false, "Arteriolen weit", "RR diast. TIEF", 1, "schneller Abfluss");
+    s += r(4, 196, 372, 120, "s0");
+    s += t(12, 211, "Diastolischen Druck ANHEBEN (wichtig bei KHK, Aortenstenose):", "t-l", "start", 5);
+    s += t(12, 226, ["• Vasopressor (Noradrenalin, Phenylephrin): Arteriolen enger → langsamer Abfluss", "• Volumen geben; Ursache behandeln (Narkose zu tief, Sepsis)", "• Warum wichtig: Die linke Herzkranzarterie wird in der Diastole durchblutet –", "  der diastolische Druck ist ihr Antriebsdruck (minus Füllungsdruck)."], "t-n", "start", null, 13);
+    s += t(12, 292, "Diastolischen Blutdruck SENKEN:", "t-l", "start", 1);
+    s += t(12, 306, "Vasodilatatoren (Nitroprussid, Urapidil), Narkose vertiefen, Schmerz/Stress dämpfen.", "t-n");
+    return F.svg(380, 322, "Wie man den diastolischen Blutdruck beeinflusst (Eimer-mit-Loch)", s);
+  })();
+
   window.__addSpezialFiguren("herz", {
+    blutdruck: [
+      { svg: FIG_BLUTDRUCK, nach: "Blutdruck = Pumpe × Widerstand", caption: "Baumdiagramm (schematisch): ==Der Blutdruck ist das Produkt aus Herzzeitvolumen und Gefäßwiderstand== – beide zerfallen bis zu den Größen, an denen Körper und Medikamente drehen." },
+      { svg: FIG_RR, nach: "Die zwei Zahlen: systolisch und diastolisch", caption: "Aortendruckkurve (schematisch): ==Systolisch ist der Pumpstoß, diastolisch der Restdruck in der Pause==, den der elastische Rückstoß der Aorta (Windkessel) hält. Der Abstand ist der Pulsdruck." },
+      { svg: FIG_RR_DIAST, nach: "Den diastolischen Blutdruck beeinflussen", caption: "Eimer-mit-Loch (schematisch): ==Enge Arteriolen = langsamer Abfluss = hoher diastolischer Druck; weite Arteriolen = schneller Abfluss = niedriger.== Deshalb hebt ein Vasopressor den diastolischen Druck – wichtig für die linke Herzkranzarterie." }
+    ],
     regulation: [{ svg: FIG_BLUTDRUCK, nach: "Wie der Blutdruck überhaupt entsteht", caption: "Baumdiagramm (schematisch): ==Der Blutdruck ist das Produkt aus Herzzeitvolumen und Gefäßwiderstand== – beide zerfallen weiter bis zu den Größen, an denen Körper und Medikamente wirklich drehen. Daraus leitet sich jede Kreislauftherapie ab." }],
     determinanten: [{ svg: FIG_LAPLACE, nach: "Wandspannung verstehen", caption: "Laplace (schematisch, gleicher Druck): ==Die dilatierte Kammer braucht bei gleichem Druck fast dreimal so viel Wandspannung wie die normale – und damit viel mehr Sauerstoff.== Die hypertrophe Kammer verteilt die Spannung auf eine dicke Wand, wird dafür aber steif und schlechter durchblutet." }],
     zyklus: [
