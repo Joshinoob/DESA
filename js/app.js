@@ -847,6 +847,64 @@
     const nr = Math.max(0, Math.min(L.wochen.length - 1, Math.floor((jetzt - start) / (7 * 86400000))));
     return { nr: nr, w: L.wochen[nr], vorStart: jetzt < start };
   }
+  // „Liegst du im Plan?“ – vergleicht, wie viele Verstehen-Kapitel bis heute geplant waren (Soll)
+  // mit den tatsächlich verstandenen (Ist), und rechnet das nötige Tempo bis zur Facharztprüfung aus.
+  function zeitplanStatus() {
+    const L = window.LERNPLAN;
+    if (!L || !L.facharzt) return null;
+    const gelesen = window.SRS.loadLearnedSpezial();
+    const start = new Date(L.start + "T00:00:00").getTime();
+    const faEnde = new Date(L.facharzt + "T23:59:59").getTime();
+    const jetzt = Date.now();
+    const wochenMs = 7 * 86400000;
+    let gesamt = 0, ist = 0, soll = 0;
+    L.wochen.forEach(function (w, i) {
+      if (w.phase !== 1) return;
+      const kaps = w.kapitel || [];
+      gesamt += kaps.length;
+      kaps.forEach(function (k) { if (gelesen.indexOf(k[0] + "/" + k[1]) !== -1) ist++; });
+      let frac = (jetzt - (start + i * wochenMs)) / wochenMs;
+      soll += kaps.length * Math.max(0, Math.min(1, frac));
+    });
+    if (!gesamt) return null;
+    soll = Math.round(soll);
+    const rest = Math.max(0, gesamt - ist);
+    const tageBisFA = Math.ceil((faEnde - jetzt) / 86400000);
+    const proTag = rest > 0 && tageBisFA > 0 ? rest / tageBisFA : 0;
+    return { gesamt: gesamt, ist: ist, soll: soll, diff: ist - soll, rest: rest, tageBisFA: tageBisFA, proTag: proTag, vorbei: jetzt > faEnde };
+  }
+  // Statusbox fürs Dashboard: im Plan / voraus / hinterher + nötiges Tempo.
+  function zeitplanHtml() {
+    const z = zeitplanStatus();
+    if (!z) return "";
+    if (z.vorbei) {
+      return '<div class="zeitplan zeitplan-ok"><strong>Themen-Fortschritt:</strong> ' + z.ist + " von " + z.gesamt +
+        " Kapiteln verstanden. Die Facharzt-Phase ist vorbei – jetzt zählt Anwenden und Simulieren für die DESA.</div>";
+    }
+    if (z.rest === 0) {
+      return '<div class="zeitplan zeitplan-ok"><strong>🎉 Alle ' + z.gesamt + " Themen verstanden!</strong> Du bist dem Plan weit voraus. Jetzt festigen (Karten) und ins Anwenden/Simulieren gehen – oder bewusst etwas lockerer machen.</div>";
+    }
+    let cls, titel;
+    if (z.diff >= 2) { cls = "zeitplan-ok"; titel = "🎉 Du bist dem Plan voraus"; }
+    else if (z.diff >= -2) { cls = "zeitplan-ok"; titel = "✅ Gut im Plan"; }
+    else if (z.diff >= -6) { cls = "zeitplan-warn"; titel = "⚠️ Etwas hinterher"; }
+    else { cls = "zeitplan-bad"; titel = "🔴 Deutlich hinterher"; }
+    const tempo = z.proTag <= 1.5 ? "locker machbar" :
+      z.proTag <= 2.5 ? "gut machbar (etwa das Plan-Tempo)" :
+      z.proTag <= 3.5 ? "etwas mehr als üblich – zieh die zwei Kapitel pro Tag konsequent durch" :
+      "viel – plane mehr Lernzeit ein oder sag mir Bescheid, dann entzerre ich den Plan";
+    const vergleich = z.diff === 0 ? "genau im Soll" :
+      z.diff > 0 ? z.diff + " Kapitel voraus" : Math.abs(z.diff) + " Kapitel hinter dem Soll";
+    return '<div class="zeitplan ' + cls + '">' +
+      '<div class="zeitplan-titel"><strong>' + titel + "</strong> · " + vergleich + "</div>" +
+      '<div class="zeitplan-bar"><span style="width:' + Math.round(z.ist / z.gesamt * 100) + '%"></span>' +
+      '<i style="left:' + Math.round(Math.min(z.soll, z.gesamt) / z.gesamt * 100) + '%"></i></div>' +
+      '<div class="muted">Verstanden: <strong>' + z.ist + " von " + z.gesamt + "</strong> · bis heute geplant: " + z.soll +
+      " · noch " + z.rest + " Kapitel in " + Math.max(0, z.tageBisFA) + " Tagen bis zum Facharzt ≈ <strong>" +
+      z.proTag.toFixed(1) + " Kapitel/Tag</strong> (" + tempo + ").</div>" +
+      (z.diff < -2 ? '<div class="cta-row"><a class="btn btn-sm btn-primary" href="#/mehr">Aufholen: Mehr lernen</a></div>' : "") +
+      "</div>";
+  }
   function kapitelInfo(organ, kap) {
     const o = SPEZIAL.find(function (x) { return x.id === organ; });
     const ch = o ? o.chapters.find(function (c) { return c.id === kap; }) : null;
@@ -1211,6 +1269,7 @@
       '<span id="datum-form" class="' + (tageBis !== null ? "hidden" : "") + '"><input type="date" id="datum-input" value="' + (datum || "") + '"> <button type="button" class="btn btn-sm btn-primary" id="datum-speichern">Speichern</button></span>' +
       (tageBisFA !== null && tageBisFA >= 0 ? '<div class="facharzt-datum muted">Facharztprüfung in <strong>' + tageBisFA + ' Tagen</strong> (' + new Date(facharzt).toLocaleDateString("de-DE") + ") – bis dahin alle Themen einmal durcharbeiten.</div>" : "") +
       "</div>" +
+      zeitplanHtml() +
       (lernplanHtml() ||
       '<h2>Dein Plan für heute</h2>' +
       '<ol class="heute-plan">' +
