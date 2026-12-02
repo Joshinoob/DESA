@@ -873,37 +873,21 @@
     const proTag = rest > 0 && tageBisFA > 0 ? rest / tageBisFA : 0;
     return { gesamt: gesamt, ist: ist, soll: soll, diff: ist - soll, rest: rest, tageBisFA: tageBisFA, proTag: proTag, vorbei: jetzt > faEnde };
   }
-  // Statusbox fürs Dashboard: im Plan / voraus / hinterher + nötiges Tempo.
+  // Kompakte Hilfezeile fürs Dashboard: im Plan / voraus / hinterher + nötiges Tempo.
   function zeitplanHtml() {
     const z = zeitplanStatus();
     if (!z) return "";
-    if (z.vorbei) {
-      return '<div class="zeitplan zeitplan-ok"><strong>Themen-Fortschritt:</strong> ' + z.ist + " von " + z.gesamt +
-        " Kapiteln verstanden. Die Facharzt-Phase ist vorbei – jetzt zählt Anwenden und Simulieren für die DESA.</div>";
-    }
-    if (z.rest === 0) {
-      return '<div class="zeitplan zeitplan-ok"><strong>🎉 Alle ' + z.gesamt + " Themen verstanden!</strong> Du bist dem Plan weit voraus. Jetzt festigen (Karten) und ins Anwenden/Simulieren gehen – oder bewusst etwas lockerer machen.</div>";
-    }
+    if (z.vorbei) return '<div class="zeitplan zeitplan-ok">Themen: ' + z.ist + "/" + z.gesamt + " verstanden – Facharzt-Phase vorbei, jetzt Anwenden für die DESA.</div>";
+    if (z.rest === 0) return '<div class="zeitplan zeitplan-ok">🎉 Alle ' + z.gesamt + " Themen verstanden – du bist dem Plan voraus.</div>";
     let cls, titel;
-    if (z.diff >= 2) { cls = "zeitplan-ok"; titel = "🎉 Du bist dem Plan voraus"; }
-    else if (z.diff >= -2) { cls = "zeitplan-ok"; titel = "✅ Gut im Plan"; }
-    else if (z.diff >= -6) { cls = "zeitplan-warn"; titel = "⚠️ Etwas hinterher"; }
-    else { cls = "zeitplan-bad"; titel = "🔴 Deutlich hinterher"; }
-    const tempo = z.proTag <= 1.5 ? "locker machbar" :
-      z.proTag <= 2.5 ? "gut machbar (etwa das Plan-Tempo)" :
-      z.proTag <= 3.5 ? "etwas mehr als üblich – zieh die zwei Kapitel pro Tag konsequent durch" :
-      "viel – plane mehr Lernzeit ein oder sag mir Bescheid, dann entzerre ich den Plan";
-    const vergleich = z.diff === 0 ? "genau im Soll" :
-      z.diff > 0 ? z.diff + " Kapitel voraus" : Math.abs(z.diff) + " Kapitel hinter dem Soll";
-    return '<div class="zeitplan ' + cls + '">' +
-      '<div class="zeitplan-titel"><strong>' + titel + "</strong> · " + vergleich + "</div>" +
-      '<div class="zeitplan-bar"><span style="width:' + Math.round(z.ist / z.gesamt * 100) + '%"></span>' +
-      '<i style="left:' + Math.round(Math.min(z.soll, z.gesamt) / z.gesamt * 100) + '%"></i></div>' +
-      '<div class="muted">Verstanden: <strong>' + z.ist + " von " + z.gesamt + "</strong> · bis heute geplant: " + z.soll +
-      " · noch " + z.rest + " Kapitel in " + Math.max(0, z.tageBisFA) + " Tagen bis zum Facharzt ≈ <strong>" +
-      z.proTag.toFixed(1) + " Kapitel/Tag</strong> (" + tempo + ").</div>" +
-      (z.diff < -2 ? '<div class="cta-row"><a class="btn btn-sm btn-primary" href="#/mehr">Aufholen: Mehr lernen</a></div>' : "") +
-      "</div>";
+    if (z.diff >= 2) { cls = "zeitplan-ok"; titel = "🎉 voraus"; }
+    else if (z.diff >= -2) { cls = "zeitplan-ok"; titel = "✅ gut im Plan"; }
+    else if (z.diff >= -6) { cls = "zeitplan-warn"; titel = "⚠️ etwas hinterher"; }
+    else { cls = "zeitplan-bad"; titel = "🔴 deutlich hinterher"; }
+    const tempo = z.proTag <= 2.5 ? "machbar" : z.proTag <= 3.5 ? "etwas mehr als üblich" : "viel – evtl. mehr Lernzeit";
+    return '<div class="zeitplan ' + cls + '"><strong>' + titel + "</strong> · " + z.ist + "/" + z.gesamt +
+      " verstanden · noch " + z.proTag.toFixed(1) + "/Tag bis Facharzt (" + tempo + ")" +
+      (z.diff < -2 ? ' · <a href="#/mehr">aufholen</a>' : "") + "</div>";
   }
   function kapitelInfo(organ, kap) {
     const o = SPEZIAL.find(function (x) { return x.id === organ; });
