@@ -113,6 +113,17 @@
         "**Turbulenter Fluss** (große Atemwege, hoher Fluss, Engstellen) hängt von der **Dichte** des Gases ab, und der nötige Druck steigt mit dem Quadrat des Flusses. ==Deshalb hilft das leichte Gasgemisch Heliox bei Engstellen der oberen Atemwege.==",
         "Der größte Teil des Widerstands liegt in den **großen und mittleren Bronchien**. Die kleinen Atemwege (< 2 mm) tragen wegen ihrer riesigen Gesamtquerschnittsfläche nur wenig bei → ==Erkrankungen der kleinen Atemwege bleiben lange unbemerkt ('stille Zone')=="
       ] },
+      { h: "Heliox – was ist das und wann hilft es?" },
+      "**Heliox** ist ein Atemgasgemisch aus **Helium und Sauerstoff** (meist 70:30 oder 80:20). Helium ist viel **leichter** (geringere Dichte) als Stickstoff – es verändert die Viskosität kaum, aber die **Dichte** drastisch. An einer Engstelle ist der Fluss turbulent und dichteabhängig; mit dem leichten Gas wird die Strömung eher wieder laminar. ==Ergebnis: weniger Widerstand, weniger Atemarbeit, mehr Fluss durch dieselbe Enge – allerdings nur eine Überbrückung, keine Therapie der Ursache.==",
+      { kette: [
+        "Engstelle der großen Atemwege → turbulenter, dichteabhängiger Fluss",
+        "Heliox (leicht) ersetzt Stickstoff → Dichte ↓ → Strömung wird laminarer",
+        "==Widerstand und Atemarbeit sinken sofort – Zeit gewinnen, bis die Ursache behoben ist=="
+      ], titel: "Warum Heliox wirkt" },
+      { ul: [
+        "**Nützlich bei** Engstellen der **großen/oberen** Atemwege: Postextubations-Stridor, Krupp, Trachealstenose, Tumor- oder Fremdkörperkompression der Trachea, teils schwerer obstruktiver Krise als Überbrückung.",
+        "**Grenzen:** Wirkt nur, solange der Fluss turbulent/dichteabhängig ist (große Atemwege). Bei Erkrankungen der **kleinen** Atemwege (laminar) hilft es kaum. Es braucht einen **hohen Heliumanteil** – je mehr Sauerstoff nötig ist (ab FiO₂ > 0,3–0,4), desto weniger Helium bleibt und desto geringer der Effekt. Spezielle Flowmeter/Beatmungseinstellungen nötig (die Dichteänderung verfälscht Flussmessungen)."
+      ] },
       { h: "Dynamische Kompression" },
       "Bei kräftiger Ausatmung drückt der hohe Pleuradruck ab einem bestimmten Punkt die Atemwege von außen zusammen ('equal pressure point'). ==Dann lässt sich der Ausatemfluss durch mehr Anstrengung nicht weiter steigern.== Bei COPD (chronisch obstruktiver Lungenerkrankung) fehlt der Zug des Lungengewebes – die Atemwege kollabieren früher, Luft bleibt gefangen.",
       { h: "Die Bewegungsgleichung am Beatmungsgerät" },
@@ -156,7 +167,7 @@
       { q: "Spezialwissen Lunge: Wie unterscheidet man am Beatmungsgerät Widerstands- von Dehnbarkeitsproblemen?", a: "Spitzendruck − Plateaudruck = Widerstandsanteil (Bronchospasmus, Tubusknick, Sekret); Plateaudruck − PEEP = elastischer Anteil/Driving Pressure (Atelektase, Pneumothorax, einseitige Intubation, Pneumoperitoneum)." },
       { q: "Spezialwissen Lunge: Was ist die Zeitkonstante des Atemsystems und welche Bedeutung hat sie?", a: "τ = Widerstand × Compliance (gesund ca. 0,2 s); nach 3 τ sind 95 % ausgeatmet. Bei langer τ (COPD) und kurzer Ausatmung entsteht intrinsischer PEEP mit Überblähung, Hypotonie und Barotraumarisiko." },
       { q: "Spezialwissen Lunge: Wann übersteigt die Closing Capacity die FRC?", a: "Im Liegen etwa ab 45 Jahren, im Stehen etwa ab 65 Jahren; früher bei Adipositas, Rauchern und in Narkose (FRC ↓)." },
-      { q: "Spezialwissen Lunge: Warum hilft Heliox bei Engstellen der oberen Atemwege?", a: "Dort ist der Fluss turbulent, und turbulenter Widerstand hängt von der Gasdichte ab. Heliox ist leicht, senkt den nötigen Druck und die Atemarbeit." }
+      { q: "Spezialwissen Lunge: Was ist Heliox, warum hilft es bei Engstellen der oberen Atemwege und wo sind die Grenzen?", a: "Heliox = Helium-Sauerstoff-Gemisch (meist 70:30 oder 80:20). Helium hat eine viel geringere Dichte; an Engstellen ist der Fluss turbulent und dichteabhängig, mit dem leichten Gas wird er laminarer → Widerstand und Atemarbeit sinken sofort (Überbrückung). Nützlich bei Stridor, Krupp, Trachealstenose/-kompression. Grenzen: nur in den großen Atemwegen wirksam (nicht bei kleinen Atemwegen), braucht einen hohen Heliumanteil – ab FiO₂ > 0,3–0,4 schwindet der Effekt." }
     ]
   });
 
@@ -204,15 +215,24 @@
         ["Variabel innerhalb des Brustkorbs", "nur Ausatmung abgeflacht", "Tumor der unteren Trachea, Mediastinaltumor"]
       ] } },
       "==Logik: Außerhalb des Brustkorbs zieht der Unterdruck beim Einatmen die Atemwege zusammen; innerhalb des Brustkorbs drückt der Überdruck beim Ausatmen sie zusammen.==",
+      "**Beispiele und was sie klinisch bedeuten:**",
+      { ul: [
+        "**Variabel extrathorakal** (z.B. beidseitige Stimmbandlähmung, Larynxödem nach Extubation): Beim **Einatmen** saugt der Unterdruck die weiche Enge oberhalb des Brustkorbs zu → **inspiratorischer Stridor**, inspiratorischer Schenkel abgeflacht. ==Klinisch: Gefahr v.a. bei der Einatmung; nach Extubation auf inspiratorischen Stridor achten, Heliox/Adrenalin-Inhalation erwägen, Reintubationsbereitschaft.==",
+        "**Variabel intrathorakal** (z.B. Tumor der unteren Trachea, Tracheomalazie, Mediastinaltumor): Beim **Ausatmen** presst der steigende Druck im Brustkorb die Enge zu → **exspiratorischer Stridor/Giemen**, exspiratorischer Schenkel abgeflacht. ==Klinisch: Ausatmung ist das Problem; Überdruckbeatmung und Rückenlage können die Enge verschlimmern – Spontanatmung möglichst erhalten.==",
+        "**Fixiert** (z.B. Trachealstenose nach Langzeitintubation, zirkuläre Narbe): Die starre Enge ändert sich nicht mit dem Druck → **beide** Schenkel abgeflacht (Kasten-/Plateauform), Stridor in beiden Phasen. ==Klinisch: in jeder Atemphase kritisch; Engstelle bildgebend/endoskopisch sichern, Tubus muss distal der Enge liegen.=="
+      ] },
       { h: "Diffusionskapazität (DLCO)" },
       "Gemessen mit einer kleinen Menge Kohlenmonoxid. Sie ist **vermindert** bei Emphysem (weniger Fläche), Lungenfibrose (dickere Schranke), Lungengefäßerkrankungen (weniger Kapillarblut) und Anämie; **erhöht** bei Polyglobulie und Lungenblutung (mehr Hämoglobin in der Lunge).",
-      { h: "Vor Lungenresektionen" },
-      { formel: "Vorhergesagter postoperativer FEV1 = präoperativer FEV1 × (1 − entfernte Segmente / 19)", erkl: "Gleiche Rechnung für die Diffusionskapazität. Die Lunge hat 19 funktionelle Segmente (rechts 10, links 9)." },
-      { ul: [
-        "Vorhergesagter postoperativer FEV1 und DLCO beide > 60 %: geringes Risiko.",
-        "Einer < 60 %, beide > 30 %: zusätzlich Belastungstest (Treppensteigen, Shuttle-Walk).",
-        "Einer < 30 %: Spiroergometrie; maximale Sauerstoffaufnahme < 10 ml/kg/min = hohes, > 20 ml/kg/min = geringes Risiko (ACCP 2013)."
-      ] }
+      { h: "Vor Lungenresektionen: Wie viel darf raus?" },
+      "Die Frage lautet: Hat der Patient NACH der Operation noch genug Lungenfunktion? Man schätzt deshalb den Wert für nach der Operation ab (vorhergesagter postoperativer Wert, englisch 'predicted postoperative', ppo).",
+      { formel: "ppoFEV1 = präoperativer FEV1 × (1 − entfernte funktionelle Segmente / 19)", erkl: "Gleiche Rechnung für die Diffusionskapazität (ppoDLCO). Die Lunge hat 19 funktionelle Segmente (rechts 10, links 9); genauer korrigiert man um bereits verschlossene/nicht belüftete Segmente (z.B. per Perfusionsszintigraphie)." },
+      "Rechenbeispiel: präoperativer FEV1 = 2,0 l (80 % des Solls), geplante Lobektomie rechts oben (3 Segmente). ppoFEV1 = 2,0 × (1 − 3/19) = 2,0 × 0,84 = ==1,68 l (≈ 67 % des Solls)== → beide ppo-Werte > 60 % = geringes Risiko, funktionell vertretbar.",
+      { table: { head: ["ppoFEV1 und ppoDLCO", "Einschätzung", "Nächster Schritt"], rows: [
+        ["beide > 60 %", "geringes Risiko", "Operation ohne weitere Tests vertretbar"],
+        ["einer 30–60 %", "mittleres Risiko", "Belastungstest (Treppensteigen, Shuttle-Walk-Test)"],
+        ["einer < 30 %", "hohes Risiko", "Spiroergometrie: VO₂max < 10 ml/kg/min hohes, > 20 geringes Risiko (ACCP 2013)"]
+      ] } },
+      "==Merksatz: Entscheidend ist, was rechnerisch übrig bleibt (ppoFEV1/ppoDLCO) – nicht der absolute Ausgangswert.=="
     ],
     merke: [
       "FRC = exspiratorisches Reservevolumen + Residualvolumen; nicht spirometrisch messbar.",
