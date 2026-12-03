@@ -15,10 +15,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Upload und Deploy sind absichtlich in zwei getrennte Jobs aufgeteilt
+  # (offizielle GitHub-Pages-Vorlage). So ist das hochgeladene Artefakt
+  # vollstaendig finalisiert, bevor der Deploy-Job startet – das vermeidet das
+  # transiente "Fetching artifact metadata failed / Found 0 artifacts"-Rennen,
+  # das bei Upload+Deploy im selben Job immer wieder einzelne Pushes scheitern liess.
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -26,7 +28,7 @@ jobs:
       - name: Cache-Busting-Version setzen
         # Ersetzt "?v=..." in index.html durch den Commit-Hash dieses Deploys, damit
         # Browser bei jedem Push automatisch die neuen Dateien laden (kein manuelles
-        # Hochzählen der Versionsnummer im Code mehr nötig).
+        # Hochzählen der Versionsnummer im Code noetig).
         run: |
           SHA_SHORT=$(echo "${{ github.sha }}" | cut -c1-8)
           sed -i "s/?v=[a-zA-Z0-9]\+/?v=$SHA_SHORT/g" index.html
@@ -38,6 +40,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
