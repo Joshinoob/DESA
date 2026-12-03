@@ -873,7 +873,6 @@
         "**Mehr Zeit:** die **Herzfrequenz niedrig-normal** halten (Schmerz und Stress dämpfen, bei Bedarf Betablocker). Eine langsamere Frequenz verlängert vor allem die Diastole und damit die Zeitspanne, in der überhaupt Blut durch die linke Kammer fließen kann.",
         "**Weniger Bedarf dazu:** Tachykardie, hohe Wandspannung und Anämie vermeiden, damit Angebot und Bedarf nicht auseinanderlaufen."
       ] },
-      "==Kurz gesagt: diastolischen Druck hochhalten (Vasopressor), Füllungsdruck niedrig halten und den Puls bremsen – damit steigen sowohl der Antriebsdruck als auch die verfügbare Durchblutungszeit.==",
       "Das **Subendokard** hat die höchste Wandspannung, den höchsten Bedarf und die stärkste Kompression – ==es ist zuerst von Ischämie betroffen==. Die **rechte Kammer** wird bei normalem Druck in Systole und Diastole durchblutet; bei pulmonaler Hypertonie geht dieser Vorteil verloren.",
       "Hinter einer **hochgradigen Stenose** sind die kleinen Gefäße bereits maximal erweitert. ==Der Fluss hängt dann direkt vom Druck ab== – jede Hypotonie mindert sofort die Durchblutung.",
       { h: "Ischämie-Phänomene" },
