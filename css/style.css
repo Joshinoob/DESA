@@ -967,3 +967,6 @@ body:has(.tagesleiste) main { padding-bottom: 70px; }
 .kptag .btn-sm{min-width:34px;padding:2px 10px;font-size:1.1rem;line-height:1.2}
 .kptag-wert{min-width:1.2em;text-align:center;font-size:1.05rem}
 .kptag-hint{font-size:.82rem}
+
+/* Rechtliches: Platzhalter hervorheben */
+.rechts-ph{color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);padding:0 4px;border-radius:4px;font-weight:600}
