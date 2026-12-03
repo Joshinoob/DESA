@@ -706,6 +706,7 @@
     else if (route === "faelle") renderFaelleListe();
     else if (route === "fall") renderFall(arg);
     else if (route === "pruefung") renderPruefung();
+    else if (route === "rechtliches") renderRechtliches();
     else if (route === "zeichnen") renderZeichnenList();
     else if (route === "zeichnen-aufgabe") renderZeichnenAufgabe(arg);
     else if (route === "wissen") renderWissen();
@@ -3539,6 +3540,48 @@
   }
 
   // ---------- Prüfung verstehen: Formate, Bewertung, Antwortschemata, Lernmethoden ----------
+  function renderRechtliches() {
+    // Platzhalter in eckigen Klammern müssen vor Veröffentlichung durch die echten Daten ersetzt werden.
+    const ph = function (t) { return '<span class="rechts-ph">' + t + "</span>"; };
+    app.innerHTML =
+      nav("dashboard") +
+      '<main class="container narrow sw-chapter">' +
+      '<a class="back-link" href="#/dashboard">← Zurück</a>' +
+      "<h1>Rechtliches</h1>" +
+      '<div class="sw-box sw-einfach"><p><strong>Hinweis zum Ausfüllen:</strong> Die <span class="rechts-ph">[… in eckigen Klammern]</span> markierten Stellen müssen vor einer öffentlichen Veröffentlichung durch die echten Angaben ersetzt werden (Name und ladungsfähige Anschrift können hier nicht automatisch eingetragen werden). Ein Impressum ist rechtlich nur bei „geschäftsmäßigen" Angeboten zwingend – bei einem rein privaten, nicht-kommerziellen Projekt nicht. Da die Seite öffentlich erreichbar ist, ist ein Impressum dennoch empfehlenswert.</p></div>' +
+
+      '<h2 id="impressum">Impressum</h2>' +
+      "<p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) und § 18 Abs. 2 Medienstaatsvertrag (MStV):</p>" +
+      "<p><strong>Diensteanbieter / verantwortlich für den Inhalt:</strong><br>" +
+      ph("[Vollständiger Vor- und Nachname]") + "<br>" +
+      ph("[Straße und Hausnummer]") + "<br>" +
+      ph("[PLZ und Ort]") + "<br>" +
+      "Deutschland</p>" +
+      "<p><strong>Kontakt:</strong><br>E-Mail: " + ph("[deine Kontakt-E-Mail]") + "</p>" +
+      '<p class="muted">Rein privates, nicht-kommerzielles Projekt ohne Gewinnerzielungsabsicht; keine Umsatzsteuer-Identifikationsnummer. Eine ladungsfähige Anschrift (kein Postfach) ist für ein Impressum erforderlich.</p>' +
+
+      '<h2 id="haftung">Haftungsausschluss</h2>' +
+      "<h3>Medizinischer Hinweis</h3>" +
+      "<p>Diese Anwendung dient ausschließlich der <strong>Prüfungsvorbereitung und ärztlichen Fortbildung</strong>. Die Inhalte stellen <strong>keine medizinische Beratung</strong> dar und sind <strong>nicht zur Anwendung bei konkreten Patientinnen und Patienten</strong> bestimmt. Sie ersetzen weder Lehrbücher und Leitlinien noch die eigene fachliche Prüfung und ärztliche Aufsicht. Dosierungen, Grenzwerte und Empfehlungen sind eigenverantwortlich anhand der aktuellen Fachinformationen und Leitlinien zu prüfen. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen.</p>" +
+      "<h3>Haftung für Inhalte und Links</h3>" +
+      "<p>Als Diensteanbieter bin ich für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich (§ 7 Abs. 1 DDG), jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen (§§ 8–10 DDG). Für die Inhalte externer Links sind deren Betreiber verantwortlich; zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Bei Bekanntwerden von Rechtsverletzungen werden solche Links entfernt.</p>" +
+      "<h3>Urheberrecht</h3>" +
+      "<p>Die selbst erstellten Inhalte und Abbildungen unterliegen dem deutschen Urheberrecht. Eingebundene fremde, frei lizenzierte Materialien sind mit Quelle und Lizenz gekennzeichnet.</p>" +
+
+      '<h2 id="datenschutz">Datenschutzerklärung</h2>' +
+      "<p><strong>Verantwortlicher</strong> im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die im Impressum genannte Person.</p>" +
+      "<h3>Welche Daten die App verarbeitet</h3>" +
+      "<p>Diese App erhebt <strong>selbst keine personenbezogenen Daten</strong>. Es gibt <strong>kein Tracking, keine Analyse-Werkzeuge, keine Werbung und keine Cookies</strong>. Alle Lerndaten (Lernfortschritt, Karteikarten-Status, Prüfungsdatum, gemeldete Hinweise) werden <strong>ausschließlich lokal in deinem Browser</strong> gespeichert (localStorage) und nicht an einen Server übertragen. Du kannst sie jederzeit durch Löschen der Websitedaten deines Browsers entfernen.</p>" +
+      "<h3>Hosting (GitHub Pages)</h3>" +
+      "<p>Die Seite wird über <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf verarbeitet der Hoster technisch notwendige <strong>Server-Logdaten</strong> (u.a. IP-Adresse, Datum/Uhrzeit, abgerufene Datei, übertragene Datenmenge) zur Auslieferung und zur Sicherheit der Website. Rechtsgrundlage ist das berechtigte Interesse an einem sicheren, funktionsfähigen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Auf diese Verarbeitung durch den Hoster besteht kein Einfluss; Einzelheiten in der <a href=\"https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung von GitHub</a>. Eine Übermittlung in die USA kann stattfinden.</p>" +
+      "<h3>Vorlesefunktion</h3>" +
+      "<p>Die Vorlesefunktion nutzt die <strong>Sprachausgabe deines Browsers bzw. Geräts</strong> (Web Speech API). Welche Daten dabei anfallen, hängt vom Browser/Betriebssystem ab; die App selbst überträgt dafür keine Daten.</p>" +
+      "<h3>Deine Rechte</h3>" +
+      "<p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Für die lokal in deinem Browser gespeicherten Daten genügt zur Löschung das Leeren der Websitedaten.</p>" +
+      '<p class="muted">Stand: ' + new Date().toLocaleDateString("de-DE", { month: "long", year: "numeric" }) + ". Bei Änderungen an der App diese Angaben bitte aktuell halten.</p>" +
+      "</main>";
+  }
+
   function renderPruefung() {
     const P = window.PRUEFUNG;
     const abschnitte = P.abschnitte;
