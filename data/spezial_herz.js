@@ -66,11 +66,11 @@
       { h: "Energie: viel Verbrauch, kaum Vorrat" },
       "Mitochondrien machen etwa ein Viertel bis ein Drittel des Zellvolumens aus. Trotzdem hat die Zelle **kaum Energiereserven**: Ihr Vorrat an Adenosintriphosphat (ATP) reicht nur für **wenige Sekunden** Kontraktion. Kreatinphosphat puffert kurzfristig. Das gesunde Erwachsenenherz gewinnt ca. 60–90 % seines ATP aus der **Verbrennung von Fettsäuren**, den Rest aus Glukose, Laktat und Ketonkörpern.",
       { kette: [
-        "Durchblutung stoppt (Ischämie)",
-        "Sauerstoff fehlt → nur noch anaerobe Glykolyse mit sehr wenig ATP",
-        "Phosphat und Säure häufen sich an → die Myofilamente reagieren schlechter auf Calcium",
-        "==Die Kontraktion erlischt innerhalb von etwa einer Minute== – das spart Energie, die Zelle lebt noch",
-        "Nach ca. 20–40 min beginnt der irreversible Zelltod, zuerst innen (Subendokard), dann über Stunden nach außen (Reimer & Jennings 1977)"
+        "Die Durchblutung stoppt (Ischämie), und damit fehlt der Zelle der Sauerstoff.",
+        "Ohne Sauerstoff kann sie nur noch über die anaerobe Glykolyse Energie gewinnen, die pro Glukosemolekül aber nur einen Bruchteil des ATP liefert.",
+        "Anorganisches Phosphat und Milchsäure häufen sich an; beide senken die Empfindlichkeit der Myofilamente für Calcium, sodass dieselbe Calciummenge weniger Kraft erzeugt.",
+        "==Deshalb erlischt die Kontraktion schon innerhalb von etwa einer Minute. Das ist zunächst ein Schutz: Die Zelle spart Energie und lebt noch.==",
+        "Erst nach etwa 20 bis 40 Minuten kompletter Ischämie beginnt der unumkehrbare Zelltod, und zwar zuerst innen im Subendokard und dann über Stunden nach außen fortschreitend (Reimer & Jennings 1977)."
       ], titel: "Was bei Ischämie in der Zelle passiert" },
       { h: "Regeneration" },
       "Erwachsene Herzmuskelzellen teilen sich kaum noch: Die Erneuerungsrate liegt mit 25 Jahren bei etwa 1 % pro Jahr und sinkt im Alter auf unter 0,5 % (Bergmann et al. 2009). ==Deshalb wächst das Herz nach der Kindheit nur durch Zellvergrößerung (Hypertrophie), und abgestorbenes Myokard wird durch eine Narbe ersetzt.==",
@@ -134,10 +134,10 @@
       ] } },
       "Ein ventrikuläres Aktionspotenzial dauert ca. **200–300 ms**. Während des Plateaus sind die Natriumkanäle inaktiviert. Sie erholen sich erst, wenn die Zelle in Phase 3 wieder unter etwa −60 bis −50 mV repolarisiert ist.",
       { kette: [
-        "Langes Plateau (Calciumeinstrom)",
-        "Natriumkanäle bleiben während fast der ganzen Kontraktion inaktiviert",
-        "Die Zelle ist so lange nicht neu erregbar (lange Refraktärzeit)",
-        "==Das Herz kann nicht wie ein Skelettmuskel in einen Dauerkrampf (Tetanus) geraten== – es muss zwischen zwei Schlägen erschlaffen und sich füllen"
+        "Durch den anhaltenden Calciumeinstrom bleibt die Zelle in Phase 2 lange auf einem Plateau nahe 0 mV, statt sofort zu repolarisieren.",
+        "Solange dieses Plateau anhält, bleiben die Natriumkanäle inaktiviert, denn sie erholen sich erst bei wieder deutlich negativerem Potenzial.",
+        "Während dieser ganzen Zeit lässt sich die Zelle nicht erneut erregen – das ist die lange Refraktärzeit.",
+        "==Weil also ein neuer Reiz erst nach dem Erschlaffen greifen kann, kann das Herz nicht wie ein Skelettmuskel in einen Dauerkrampf (Tetanus) verfallen. Es muss zwischen zwei Schlägen zwingend erschlaffen und sich neu füllen.=="
       ], titel: "Warum das Plateau lebenswichtig ist" },
       { h: "Schrittmacherzellen (Sinus- und AV-Knoten)" },
       "**Was ist die spontane diastolische Depolarisation?** Die Diastole ist die Erschlaffungs- und Füllungsphase zwischen zwei Schlägen. Eine Arbeitszelle liegt in dieser Zeit ruhig bei ihrem stabilen Ruhepotenzial und wartet auf einen Anstoß. Eine **Schrittmacherzelle kann das nicht**: Direkt nach einem Aktionspotenzial (tiefster Wert ca. −60 mV) beginnt ihr Membranpotenzial, in der Diastole **ganz von allein langsam nach oben zu kriechen** – es wird Schritt für Schritt weniger negativ (depolarisiert). Genau dieses langsame Aufladen während der Diastole heißt **spontane diastolische Depolarisation** (Phase 4). Erreicht es die Schwelle, zündet das nächste Aktionspotenzial – deshalb schlägt das Herz von selbst, ohne Nerven.",
@@ -571,15 +571,15 @@
         ["Mitralinsuffizienz", "Volumenlast von Vorhof und Kammer", "z.B. Regurgitationsvolumen ≥ 60 ml (primäre Form)", "Frequenz normal bis hoch, Nachlast niedrig, Vorlast erhalten"]
       ] } },
       { kette: [
-        "Stenose: Fluss durch eine enge Öffnung braucht Zeit",
-        "Tachykardie verkürzt v.a. die Diastole (Mitralstenose) bzw. erhöht den Bedarf eines hypertrophen, schlecht durchbluteten Ventrikels (Aortenstenose)",
-        "==Deshalb: langsam (Frequenz niedrig-normal), voll (Vorlast erhalten), eng (Gefäßwiderstand halten)=="
-      ], titel: "Merkregel Stenose" },
+        "Bei einer Stenose muss das Blut durch eine zu enge Öffnung, und das braucht Zeit und einen ausreichenden treibenden Druck.",
+        "Eine Tachykardie ist hier doppelt schädlich: Sie verkürzt bei der Mitralstenose die ohnehin knappe Füllungszeit und steigert bei der Aortenstenose den Sauerstoffbedarf des hypertrophen, schlecht durchbluteten Ventrikels.",
+        "==Daraus folgt die Merkregel „langsam, voll, eng“: die Frequenz niedrig-normal halten (Zeit zum Durchströmen), die Vorlast erhalten (genug Füllung für den Druckaufbau) und den Gefäßwiderstand nicht abfallen lassen (Perfusionsdruck sichern).=="
+      ], titel: "Merkregel Stenose: langsam, voll, eng" },
       { kette: [
-        "Insuffizienz: Rückfluss hängt von der Zeit (Diastole bei Aorteninsuffizienz) und vom Gegendruck (Nachlast) ab",
-        "Höhere Frequenz verkürzt die Rückflusszeit, niedrigere Nachlast fördert den Vorwärtsfluss",
-        "==Deshalb: schnell (Frequenz normal bis hoch), voll (Vorlast erhalten), weit (niedriger Gefäßwiderstand)=="
-      ], titel: "Merkregel Insuffizienz" },
+        "Bei einer Insuffizienz fließt ein Teil des Bluts durch die undichte Klappe zurück; wie viel, hängt von der verfügbaren Zeit (bei der Aorteninsuffizienz die Dauer der Diastole) und vom Gegendruck (der Nachlast) ab.",
+        "Eine höhere Frequenz verkürzt die Zeit für den Rückfluss, und eine niedrigere Nachlast lenkt mehr Blut den leichteren Weg nach vorn statt zurück.",
+        "==Daraus folgt die Merkregel „schnell, voll, weit“: die Frequenz normal bis hoch halten (kurze Rückflusszeit), die Vorlast erhalten und den Gefäßwiderstand niedrig halten (Vorwärtsfluss fördern).=="
+      ], titel: "Merkregel Insuffizienz: schnell, voll, weit" },
       { h: "Besonderheiten" },
       { ul: [
         "**Aortenstenose:** Das Schlagvolumen ist weitgehend fixiert → ==ein Blutdruckabfall wird kaum durch mehr Auswurf kompensiert und senkt sofort die Koronarperfusion des hypertrophen Ventrikels== → Abwärtsspirale. Hypotonie früh mit Vasopressor (z.B. Phenylephrin, Noradrenalin) behandeln.",
@@ -624,10 +624,10 @@
       { h: "Vorlast und Frank-Starling-Mechanismus" },
       "Die **Vorlast** ist die Dehnung der Herzmuskelfasern am Ende der Diastole. ==Am besten wird sie über das enddiastolische Volumen abgeschätzt.== Füllungsdrücke (zentraler Venendruck, pulmonalarterieller Verschlussdruck) sind nur indirekte Maße – sie hängen auch von der Steifigkeit der Kammer, vom Druck im Brustkorb (z.B. PEEP = positiver endexspiratorischer Druck) und von den Klappen ab.",
       { kette: [
-        "Mehr Füllung → Sarkomere werden gedehnt (im Bereich ca. 1,8–2,3 µm)",
-        "Die Myofilamente reagieren empfindlicher auf Calcium (längenabhängige Aktivierung; engerer Abstand der Filamente, Zug am Titin aktiviert das Myosin)",
-        "==Mehr Kraft bei gleicher Calciummenge → größeres Schlagvolumen== (Frank-Starling-Mechanismus; Patterson & Starling 1914)"
-      ], titel: "Frank-Starling" },
+        "Kommt mehr Blut in die Kammer, werden die einzelnen Sarkomere (die kleinsten Muskelbausteine) stärker gedehnt, und zwar in einem günstigen Bereich von etwa 1,8 bis 2,3 µm Länge.",
+        "Durch diese Dehnung reagieren die Myofilamente empfindlicher auf Calcium: Die Filamente rücken enger zusammen, und der Zug am elastischen Eiweiß Titin versetzt das Myosin in einen aktiveren Zustand. Das nennt man längenabhängige Aktivierung.",
+        "==Weil dieselbe Calciummenge nun mehr Kraft erzeugt, steigt das Schlagvolumen. Das Herz wirft also umso kräftiger aus, je besser es gefüllt wird (Frank-Starling-Mechanismus; Patterson & Starling 1914).=="
+      ], titel: "Frank-Starling: bessere Füllung, kräftigerer Schlag" },
       { falle: "„Frank-Starling beruht auf besserer Überlappung von Aktin und Myosin.“ – Im physiologischen Bereich ist das nur ein kleiner Teil. Entscheidend ist die längenabhängige Calcium-Sensibilisierung. Titin und Bindegewebe verhindern, dass das gesunde Herz so stark überdehnt wird, dass die Kraft wieder abnimmt." },
       "Das gesunde Herz arbeitet auf einer **steilen** Starling-Kurve. ==Das insuffiziente Herz hat eine flache Kurve: Mehr Volumen erhöht dort vor allem den Füllungsdruck (Stauung), kaum das Schlagvolumen.==",
       { h: "Nachlast und Laplace-Gesetz" },
@@ -647,10 +647,10 @@
       ] },
       { h: "Herzfrequenz" },
       { kette: [
-        "Herzfrequenz steigt",
-        "Die Systole bleibt fast gleich lang, ==die Diastole wird überproportional kürzer==",
-        "Weniger Füllungszeit (kritisch bei steifer Kammer und Mitralstenose) und weniger Durchblutungszeit für den linken Ventrikel",
-        "Ab einer gewissen Frequenz sinkt das Schlagvolumen stärker, als die Frequenz steigt → HZV fällt"
+        "Die Herzfrequenz steigt, zum Beispiel unter Stress oder Katecholaminen.",
+        "Die Austreibungsphase (Systole) bleibt dabei fast gleich lang, ==die Füllungsphase (Diastole) verkürzt sich dagegen überproportional stark==, weil der Taktgewinn fast ganz von ihr abgezwackt wird.",
+        "Dadurch bleibt weniger Zeit zum Füllen der Kammer – besonders kritisch bei einer steifen Kammer oder einer Mitralstenose – und weniger Zeit für die Durchblutung des linken Ventrikels, die ja überwiegend in der Diastole stattfindet.",
+        "==Ab einer bestimmten Frequenz schrumpft das Schlagvolumen stärker, als die Frequenz zunimmt. Von da an fällt das Herzzeitvolumen trotz schnellerem Puls wieder ab.=="
       ] },
       "Bei Säuglingen und bei restriktiver Füllung ist das Schlagvolumen kaum steigerbar → ==das HZV hängt dort stark von der Frequenz ab; Bradykardie senkt es direkt==.",
       { h: "Diastolische Funktion" },
@@ -846,9 +846,9 @@
         ["Sauerstoffausschöpfung", "ca. 70–80 % (Sättigung im Koronarsinus ca. 20–30 %)"]
       ] } },
       { kette: [
-        "Ausschöpfung schon in Ruhe ca. 70–80 %",
-        "Kaum Reserve, noch mehr Sauerstoff aus dem Blut zu ziehen",
-        "==Mehrbedarf muss fast vollständig über mehr Durchblutung gedeckt werden=="
+        "Das Herz schöpft schon in Ruhe etwa 70 bis 80 % des Sauerstoffs aus dem Koronarblut aus – viel mehr als die meisten anderen Organe.",
+        "Damit bleibt kaum Reserve, um bei Mehrbedarf noch zusätzlichen Sauerstoff aus demselben Blut zu ziehen.",
+        "==Folglich lässt sich ein höherer Sauerstoffbedarf fast nur dadurch decken, dass mehr Blut durch die Herzkranzgefäße fließt – nicht durch bessere Ausschöpfung.=="
       ] },
       { h: "Wovon der Sauerstoffverbrauch abhängt" },
       "Hauptfaktoren sind die **Wandspannung** (Druck, Radius, Wanddicke), die **Herzfrequenz** und die **Kontraktilität**. Grundumsatz und Erregungsbildung machen nur einen kleineren Teil aus. Ein einfacher klinischer Index ist das **Frequenz-Druck-Produkt** (Herzfrequenz × systolischer Blutdruck).",
@@ -861,11 +861,19 @@
       ] },
       { h: "Systolische Kompression" },
       { kette: [
-        "Während der Systole drückt die kontrahierende Wand die Gefäße zu – am stärksten innen (Subendokard)",
-        "Der linke Ventrikel wird überwiegend in der Diastole durchblutet",
-        "Koronarer Perfusionsdruck links ≈ diastolischer Aortendruck − linksventrikulärer enddiastolischer Druck (LVEDP)",
-        "==Gefährlich sind deshalb: Tachykardie (kurze Diastole), niedriger diastolischer Blutdruck und hoher LVEDP=="
+        "Während der Systole drückt die kontrahierende Muskelwand ihre eigenen Gefäße zu, und zwar am stärksten innen am Subendokard, wo der Gewebedruck fast den Kammerdruck erreicht.",
+        "Deshalb kann in der Systole kaum Blut fließen; der linke Ventrikel wird fast ausschließlich in der Diastole durchblutet, wenn die Wand erschlafft ist.",
+        "Der Antriebsdruck dafür ist der koronare Perfusionsdruck, und er ergibt sich als diastolischer Aortendruck minus linksventrikulärem enddiastolischem Druck (LVEDP) – also der Druck, der von außen treibt, minus dem Gegendruck, der von innen in der Kammerwand lastet.",
+        "==Gefährlich ist deshalb alles, was diesen Antrieb schmälert: eine Tachykardie (verkürzt die Diastole), ein niedriger diastolischer Blutdruck (zu wenig Antrieb) und ein hoher LVEDP (zu viel Gegendruck).=="
       ], titel: "Warum die linke Kammer in der Diastole durchblutet wird" },
+      { h: "Wie hebt man die diastolische Koronardurchblutung an?" },
+      "Weil der Fluss gleich Antriebsdruck mal Zeit ist, greift man genau an diesen beiden Größen an – das beantwortet die häufige Frage, „wie man die Diastole anhebt“:",
+      { ul: [
+        "**Mehr Antriebsdruck:** den diastolischen Aortendruck mit einem **Vasopressor** (Noradrenalin, Phenylephrin) anheben, der die kleinen Arterien enger stellt und so den Druck in der Pause hält. Gleichzeitig den **LVEDP senken** – also eine Überfüllung oder ein Linksherzversagen behandeln, damit der Gegendruck in der Wand sinkt.",
+        "**Mehr Zeit:** die **Herzfrequenz niedrig-normal** halten (Schmerz und Stress dämpfen, bei Bedarf Betablocker). Eine langsamere Frequenz verlängert vor allem die Diastole und damit die Zeitspanne, in der überhaupt Blut durch die linke Kammer fließen kann.",
+        "**Weniger Bedarf dazu:** Tachykardie, hohe Wandspannung und Anämie vermeiden, damit Angebot und Bedarf nicht auseinanderlaufen."
+      ] },
+      "==Kurz gesagt: diastolischen Druck hochhalten (Vasopressor), Füllungsdruck niedrig halten und den Puls bremsen – damit steigen sowohl der Antriebsdruck als auch die verfügbare Durchblutungszeit.==",
       "Das **Subendokard** hat die höchste Wandspannung, den höchsten Bedarf und die stärkste Kompression – ==es ist zuerst von Ischämie betroffen==. Die **rechte Kammer** wird bei normalem Druck in Systole und Diastole durchblutet; bei pulmonaler Hypertonie geht dieser Vorteil verloren.",
       "Hinter einer **hochgradigen Stenose** sind die kleinen Gefäße bereits maximal erweitert. ==Der Fluss hängt dann direkt vom Druck ab== – jede Hypotonie mindert sofort die Durchblutung.",
       { h: "Ischämie-Phänomene" },
