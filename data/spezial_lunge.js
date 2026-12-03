@@ -402,6 +402,10 @@
     body: [
       { h: "Ein Niederdrucksystem" },
       "Die Lunge nimmt das gesamte Herzzeitvolumen auf – bei einem mittleren Pulmonalarteriendruck von nur ca. **14 mmHg** (pulmonale Hypertonie: > 20 mmHg; ESC/ERS 2022) und einem Lungengefäßwiderstand von **unter 2 Wood-Einheiten** (etwa ein Zehntel des Körperkreislaufwiderstands).",
+      { h: "Was ist eine Wood-Einheit?" },
+      "Widerstand ist immer **Druckdifferenz geteilt durch Fluss** (wie das Ohm'sche Gesetz: Widerstand = Spannung / Strom). Für die Lunge:",
+      { formel: "Lungengefäßwiderstand (PVR) = (mittlerer Pulmonalarteriendruck − Wedge-Druck) / Herzzeitvolumen", erkl: "Der Wedge-Druck (pulmonalkapillärer Verschlussdruck) schätzt den Druck am Ausgang (linker Vorhof). Setzt man Druck in mmHg und Fluss in l/min ein, ist das Ergebnis in Wood-Einheiten." },
+      "==Eine **Wood-Einheit** ist also 1 mmHg Druckdifferenz pro 1 l/min Fluss (mmHg·min/l).== Beispiel: (14 − 8) mmHg / 5 l/min = 6/5 = **1,2 Wood-Einheiten** (normal). Zum Umrechnen in die SI-ähnliche Einheit dyn·s·cm⁻⁵ multipliziert man mit **80** (1,2 WU ≈ 96 dyn·s·cm⁻⁵). Normal < 2 WU; eine präkapilläre pulmonale Hypertonie liegt ab > 2 WU (plus mittlerer Druck > 20 mmHg) vor.",
       { kette: [
         "Herzzeitvolumen steigt (z.B. bei Belastung)",
         "Bisher nicht durchblutete Kapillaren öffnen sich (Rekrutierung), offene Kapillaren weiten sich (Distension)",
@@ -415,6 +419,14 @@
         ["(4)", "erhöhter Gewebedruck ganz unten", "Fluss wieder etwas vermindert"]
       ] } },
       "(West et al. 1964). ==Die Zonen sind keine festen Orte – sie verschieben sich mit Volumenstatus, PEEP und Lagerung.==",
+      { h: "Was ist mit „Wasserfall“ gemeint? (Zone 2)" },
+      "In Zone 2 liegt der **Alveolardruck zwischen** dem arteriellen und dem venösen Druck. Der Alveolardruck presst die dünnwandigen Kapillaren an ihrem **Ausgang** (venöses Ende) teilweise zu. Dadurch gilt eine Besonderheit:",
+      { kette: [
+        "Der Fluss hängt nur vom Druckunterschied **arteriell − alveolär** ab – NICHT vom venösen Druck dahinter",
+        "Solange der venöse Druck **unter** dem Alveolardruck bleibt, ändert ein höherer oder tieferer Venendruck den Fluss nicht",
+        "==Wie bei einem Wasserfall: Wie viel Wasser über die Kante stürzt, hängt davon ab, wie hoch es oben steht – nicht davon, wie tief es darunter weiterfällt=="
+      ], titel: "Der „Wasserfall“-Effekt (Starling-Resistor)" },
+      "Der Fachbegriff ist **Starling-Resistor**: ein kollabierbares Rohr, dessen Durchfluss vom Außendruck (hier Alveolardruck) bestimmt wird. Klinisch wichtig: ==Ein hoher Alveolardruck (hoher PEEP, Überblähung) oder ein niedriger Blutdruck vergrößern Zone 1 und 2 → mehr alveolärer Totraum, schlechtere Durchblutung der Lungenspitzen.==",
       { h: "Lungengefäßwiderstand und Lungenvolumen" },
       "Der Widerstand ist **bei funktioneller Residualkapazität am niedrigsten**. Bei sehr großen Volumina werden die Kapillaren in den Alveolarwänden gedehnt und zusammengedrückt. Bei kleinen Volumina verengen sich die größeren Gefäße, und Atelektasen lösen eine hypoxische Vasokonstriktion aus.",
       { h: "Hypoxische pulmonale Vasokonstriktion (HPV)" },
@@ -432,6 +444,31 @@
         "**Verstärkt durch:** Azidose; das Medikament Almitrin."
       ] },
       { falle: "„Die HPV ist immer nützlich.“ – Nur bei örtlicher Hypoxie. Bei Sauerstoffmangel der ganzen Lunge (große Höhe, Hypoventilation) verengen sich alle Gefäße: Der Lungendruck steigt, die rechte Kammer wird belastet, und ungleichmäßige Verengung kann ein Höhenlungenödem auslösen." },
+      { h: "Shunt – und warum er so hartnäckig ist" },
+      "Ein **(Rechts-links-)Shunt** ist Blut, das zum linken Herzen gelangt, **ohne an belüfteten Alveolen vorbeigekommen zu sein** – es bleibt sauerstoffarm. Ein kleiner physiologischer Shunt (ca. 2–3 % des Herzzeitvolumens, u.a. Bronchial- und Thebesius-Venen) ist normal.",
+      { kette: [
+        "Blut fließt an nicht belüfteten Alveolen vorbei (Atelektase, Pneumonie, nicht beatmete Lunge)",
+        "Dieses Blut bleibt auf dem Sauerstoffgehalt des gemischtvenösen Bluts",
+        "Es mischt sich hinter der Lunge mit dem gut oxygenierten Blut → arterieller Sauerstoff sinkt",
+        "==Mehr Sauerstoff geben (FiO₂ ↑) hilft kaum: Das Shunt-Blut erreicht ja gar keine Alveolen== – das unterscheidet den Shunt vom einfachen Belüftungs-Durchblutungs-Missverhältnis"
+      ], titel: "Warum ein Shunt kaum auf Sauerstoff anspricht" },
+      { h: "Ein-Lungen-Ventilation (OLV) – Schritt für Schritt" },
+      "Bei Thoraxoperationen soll die operierte (meist oben liegende) Lunge **still liegen und kollabieren**, damit der Operateur arbeiten kann und die gesunde Seite vor Blut/Sekret geschützt ist. Deshalb wird nur die **unten liegende** Lunge beatmet (über einen Doppellumentubus oder Bronchusblocker).",
+      { kette: [
+        "Die obere Lunge wird nicht mehr belüftet, aber zunächst **weiter durchblutet** → sie wird zu einem großen **Shunt** → der arterielle Sauerstoff fällt",
+        "Zwei Mechanismen begrenzen den Shunt von selbst: die **hypoxische pulmonale Vasokonstriktion** drosselt die Durchblutung der nicht belüfteten oberen Lunge, und die **Schwerkraft** in Seitenlage leitet mehr Blut in die unten liegende, beatmete Lunge",
+        "==Trotzdem bleibt ein relevanter Shunt – deshalb ist Hypoxämie unter Ein-Lungen-Ventilation häufig=="
+      ], titel: "Warum unter OLV die Sättigung fällt" },
+      "**Vorgehen bei Hypoxämie unter OLV – jeder Schritt mit Begründung:**",
+      { ul: [
+        "**1. Tubuslage bronchoskopisch prüfen** – häufigste Ursache ist ein verrutschter Doppellumentubus (verlegt einen Lappen der beatmeten Lunge). Immer zuerst.",
+        "**2. FiO₂ erhöhen (bis 1,0)** – maximiert den Sauerstoff im belüfteten Anteil; wirkt aber begrenzt, weil der Shunt bleibt.",
+        "**3. Die beatmete (untere) Lunge optimieren:** PEEP auf diese Seite und ein Rekrutierungsmanöver gegen Atelektasen – ==so wird der belüftete Anteil, der allein den Gasaustausch trägt, besser genutzt.==",
+        "**4. Die operierte (obere) Lunge unterstützen:** CPAP oder etwas O₂-Insufflation auf die obere Lunge (nach Rücksprache mit dem Operateur) – schon wenig Sauerstoff in nicht-kollabierten Alveolen senkt den Shunt spürbar.",
+        "**5. Herzzeitvolumen sichern** – ein niedriges Herzzeitvolumen senkt die gemischtvenöse Sättigung und verschärft die Shunt-Hypoxämie.",
+        "**6. HPV nicht unnötig hemmen:** hohe Dosen volatiler Anästhetika und Vasodilatatoren vermeiden (Propofol-TIVA erhält die HPV besser).",
+        "**7. Wenn es nicht reicht:** intermittierend beide Lungen beatmen oder die obere Lunge kurz blähen; im Notfall Operateur bitten, die Lungenarterie der operierten Seite abzuklemmen (beendet den Shunt sofort)."
+      ] },
       { h: "Flüssigkeit in der Lunge" },
       "Flüssigkeit tritt nach dem Starling-Prinzip aus den Kapillaren und wird über Lymphgefäße abtransportiert, deren Kapazität sich vervielfachen kann. Ein **hydrostatisches Ödem** entsteht bei zu hohem Kapillardruck (Linksherzversagen, Überwässerung, Unterdruck-Lungenödem nach Laryngospasmus) und ist eiweißarm. Ein **Permeabilitätsödem** (akutes Lungenversagen, ARDS) entsteht bei geschädigter Schranke schon bei normalem Druck und ist eiweißreich.",
       { h: "Bronchialkreislauf" },
@@ -459,7 +496,10 @@
       { q: "Spezialwissen Lunge: Wie sind die West-Zonen 1–3 definiert?", a: "Zone 1: Alveolardruck > arterieller > venöser Druck (keine Durchblutung); Zone 2: arteriell > alveolär > venös (Fluss abhängig von arteriell − alveolär); Zone 3: arteriell > venös > alveolär (kontinuierlicher Fluss)." },
       { q: "Spezialwissen Lunge: Welcher Mechanismus liegt der hypoxischen pulmonalen Vasokonstriktion zugrunde?", a: "Sauerstoffsensoren (Mitochondrien) in den Muskelzellen kleiner Lungenarterien hemmen spannungsabhängige Kaliumkanäle → Depolarisation → Calciumeinstrom (L-Typ) plus Calcium-Sensibilisierung (Rho-Kinase) → Verengung." },
       { q: "Spezialwissen Lunge: Welche Faktoren schwächen bzw. verstärken die HPV?", a: "Schwächend: volatile Anästhetika (dosisabhängig, bei ≤ 1 MAC mäßig), Vasodilatatoren (Nitroprussid, Nitroglycerin, Calciumantagonisten), Hypokapnie/Alkalose, Sepsis. Verstärkend: Azidose, Almitrin. Propofol hemmt praktisch nicht." },
-      { q: "Spezialwissen Lunge: Wie unterscheiden sich hydrostatisches Lungenödem und Permeabilitätsödem?", a: "Hydrostatisch: zu hoher Kapillardruck (Linksherz, Überwässerung, Unterdruck), eiweißarm. Permeabilitätsödem (ARDS): geschädigte Schranke, schon bei normalem Druck, eiweißreich." }
+      { q: "Spezialwissen Lunge: Wie unterscheiden sich hydrostatisches Lungenödem und Permeabilitätsödem?", a: "Hydrostatisch: zu hoher Kapillardruck (Linksherz, Überwässerung, Unterdruck), eiweißarm. Permeabilitätsödem (ARDS): geschädigte Schranke, schon bei normalem Druck, eiweißreich." },
+      { q: "Spezialwissen Lunge: Was ist eine Wood-Einheit?", a: "Maß für den Lungengefäßwiderstand: (mittlerer Pulmonalarteriendruck − Wedge-Druck) / Herzzeitvolumen, also 1 mmHg Druckdifferenz pro 1 l/min Fluss (mmHg·min/l). Normal < 2 WE; ×80 ergibt dyn·s·cm⁻⁵." },
+      { q: "Spezialwissen Lunge: Was ist mit dem „Wasserfall“ in Zone 2 gemeint?", a: "Starling-Resistor-Prinzip: Weil der Alveolardruck höher ist als der venöse Druck, drückt er die Kapillaren am venösen Ende zusammen. Der Fluss hängt dann von der Differenz arteriell − alveolär ab (nicht arteriell − venös) – wie bei einem Wasserfall, dessen Fallhöhe unten egal ist." },
+      { q: "Spezialwissen Lunge: Warum fällt unter Ein-Lungen-Ventilation der Sauerstoff, und was hilft dagegen?", a: "Die nicht belüftete obere Lunge wird weiter durchblutet → großer Rechts-links-Shunt. HPV und Schwerkraft dämpfen ihn, reichen aber oft nicht. Vorgehen: zuerst Tubuslage bronchoskopisch prüfen, FiO₂ ↑, untere Lunge mit PEEP/Rekrutierung optimieren, CPAP/O₂ auf die obere Lunge, Herzzeitvolumen sichern, HPV nicht medikamentös hemmen; im Notfall Lungenarterie der OP-Seite abklemmen." }
     ]
   });
 

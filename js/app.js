@@ -2039,7 +2039,7 @@
           return '<li class="gap-item"><span><strong>' + (r.typ === "unklar" ? "Nicht verstanden: " : "Fehler: ") + escapeHtml(r.kontext || r.id) + "</strong> – " + escapeHtml(r.text) + '<span class="gap-source"> — ' + escapeHtml(r.kontext) + "</span></span>" +
             '<button class="btn btn-sm btn-secondary" data-del-report="' + i + '">Löschen</button></li>';
         }).join("") + "</ul>" +
-        '<div class="cta-row"><button class="btn btn-primary" id="report-copy">Als Text kopieren</button><button class="btn btn-secondary" id="report-export">Als Datei exportieren</button></div>' +
+        '<div class="cta-row"><button class="btn btn-primary" id="report-copy">Als Text kopieren</button><button class="btn btn-secondary" id="report-export">Als Datei exportieren</button><button class="btn btn-secondary" id="report-clear">Alle löschen</button></div>' +
         '<textarea class="report-textarea" id="report-all" rows="8" readonly>' + escapeHtml(text) + "</textarea>"
         : '<p class="muted">Noch keine Meldungen. In jedem Kapitel und Fall gibt es „? Nicht verstanden“, unter Karten, Testfragen und Kurven „⚑ Fehler melden“.</p>') +
       "</main>";
@@ -2059,6 +2059,13 @@
       try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
       if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(function () { showToast("Kopiert."); }, function () { if (!ok) showToast("Bitte Text markieren und manuell kopieren."); });
       else showToast(ok ? "Kopiert." : "Bitte Text markieren und manuell kopieren.");
+    });
+    const clear = document.getElementById("report-clear");
+    if (clear) clear.addEventListener("click", function () {
+      if (!window.confirm("Alle Meldungen auf diesem Gerät löschen? (Vorher ggf. kopieren oder exportieren.)")) return;
+      saveReports([]);
+      showToast("Alle Meldungen gelöscht.");
+      renderMeldungen();
     });
     const exp = document.getElementById("report-export");
     if (exp) exp.addEventListener("click", function () {
