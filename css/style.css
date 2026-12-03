@@ -961,3 +961,9 @@ body:has(.tagesleiste) main { padding-bottom: 70px; }
 .zeitplan-ok{border-left-color:var(--green)}
 .zeitplan-warn{border-left-color:var(--yellow)}
 .zeitplan-bad{border-left-color:var(--red)}
+
+/* Kapitel pro Tag */
+.kptag{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px;font-size:.9rem}
+.kptag .btn-sm{min-width:34px;padding:2px 10px;font-size:1.1rem;line-height:1.2}
+.kptag-wert{min-width:1.2em;text-align:center;font-size:1.05rem}
+.kptag-hint{font-size:.82rem}

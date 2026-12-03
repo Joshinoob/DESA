@@ -371,6 +371,40 @@
     narkose: [{ svg: FIG_ZIELE, nach: "Alle Erkrankungen auf einen Blick", caption: "Hämodynamische Ziele (vereinfacht): ==Jede Zeile folgt aus der Pathophysiologie – nicht auswendig lernen, sondern ableiten können.== Zielwerte immer am Ausgangswert des Patienten orientieren." }]
   });
 
+  // ---------- Fluss-Volumen-Kurven bei Engstellen der großen Atemwege (Lunge) ----------
+  const FIG_FLUSSVOLUMEN = (function () {
+    function loop(cx, cy, expFlat, inspFlat, titel, k, unten) {
+      const w = 62;
+      let o = t(cx, cy - 56, titel, "t-l", "middle", k);
+      // Achsen: Nulllinie (Fluss 0) waagerecht, kleine Volumenachse
+      o += l([[cx - w, cy], [cx + w, cy]], "ax", 0);
+      o += t(cx - w - 2, cy - 34, "aus", "t-n", "end", 0) + t(cx - w - 2, cy + 22, "ein", "t-n", "end", 0);
+      // Exspiration (oben): von TLC (rechts) Peak, dann nach RV (links)
+      const exp = expFlat
+        ? [[cx + w, cy], [cx + w - 10, cy - 18], [cx, cy - 18], [cx - w + 12, cy - 17], [cx - w, cy]]
+        : [[cx + w, cy], [cx + w - 16, cy - 40], [cx - w, cy]];
+      o += F.sm(exp.map(function (p) { return p; }), "lnb", k);
+      // Inspiration (unten): von RV (links) U-förmig zurück nach TLC (rechts)
+      const insp = inspFlat
+        ? [[cx - w, cy], [cx - w + 12, cy + 14], [cx, cy + 14], [cx + w - 12, cy + 14], [cx + w, cy]]
+        : [[cx - w, cy], [cx, cy + 26], [cx + w, cy]];
+      o += F.sm(insp, "lnb", k);
+      o += t(cx, cy + 44, unten, "t-n", "middle", 0);
+      return o;
+    }
+    let s = loop(96, 66, false, false, "normal", 2, "scharfe Spitze");
+    s += loop(286, 66, false, true, "variabel extrathorakal", 4, "Einatmung flach (Stridor)");
+    s += loop(96, 196, true, false, "variabel intrathorakal", 1, "Ausatmung flach (Stridor)");
+    s += loop(286, 196, true, true, "fixiert", 5, "beide flach (Kastenform)");
+    s += r(4, 250, 372, 72, "s0");
+    s += t(12, 265, "Merkregel – wo ist die Enge?", "t-l");
+    s += t(12, 280, ["• extrathorakal (außen, z.B. Stimmbänder): Einatmen saugt zu → Einatmung flach", "• intrathorakal (innen, z.B. untere Trachea): Ausatmen presst zu → Ausatmung flach", "• fixiert (starre Narbe): ändert sich nicht mit dem Druck → beide Phasen flach"], "t-n", "start", null, 13);
+    return F.svg(380, 326, "Fluss-Volumen-Kurven bei fixierter, variabler extra- und intrathorakaler Atemwegsstenose", s);
+  })();
+  if (window.__addSpezialFiguren) window.__addSpezialFiguren("lunge", {
+    lungenfunktion: [{ svg: FIG_FLUSSVOLUMEN, nach: "Fluss-Volumen-Kurve und Engstellen der großen Atemwege", caption: "Fluss-Volumen-Kurven (schematisch): ==Extrathorakale Engen flachen die Einatmung ab (inspiratorischer Stridor), intrathorakale die Ausatmung, fixierte beide Phasen.== Oben = Ausatmung, unten = Einatmung." }]
+  });
+
   // Pflichtfrage Elektrische Sicherheit (SOE 2): Abbildung und Kernpunkt IT-Netz
   const T2 = window.SOE_TEIL2;
   const strom = T2 && (T2.pflicht || []).find(function (q) { return q.id === "p-strom"; });

@@ -889,6 +889,17 @@
       " verstanden · noch " + z.proTag.toFixed(1) + "/Tag bis Facharzt (" + tempo + ")" +
       (z.diff < -2 ? ' · <a href="#/mehr">aufholen</a>' : "") + "</div>";
   }
+  // Kleines Bedienelement: Kapitel pro Tag erhöhen/senken (nur in der Verstehen-Phase sinnvoll).
+  function kapitelProTagHtml() {
+    const info = lernplanWoche();
+    if (!info || info.w.phase !== 1) return "";
+    const n = kapitelProTag();
+    return '<div class="kptag muted">Kapitel pro Tag: ' +
+      '<button type="button" class="btn btn-sm btn-secondary" id="kptag-minus" aria-label="weniger"' + (n <= 1 ? " disabled" : "") + '>−</button>' +
+      '<strong class="kptag-wert">' + n + '</strong>' +
+      '<button type="button" class="btn btn-sm btn-secondary" id="kptag-plus" aria-label="mehr"' + (n >= 5 ? " disabled" : "") + '>+</button>' +
+      ' <span class="kptag-hint">mehr = schneller durch (ca. ' + (n * 20 + 10) + " min/Tag)</span></div>";
+  }
   function kapitelInfo(organ, kap) {
     const o = SPEZIAL.find(function (x) { return x.id === organ; });
     const ch = o ? o.chapters.find(function (c) { return c.id === kap; }) : null;
@@ -946,6 +957,19 @@
     return null;
   }
   function speichereTag(t) { try { localStorage.setItem(TAG_KEY, JSON.stringify(t)); } catch (e) { /* Speicher blockiert */ } }
+  // Wie viele Verstehen-Kapitel der Tagesplan in Phase 1 vorsieht (einstellbar 1–5, Standard 2).
+  const KAPITEL_PRO_TAG_KEY = "desa_kapitel_pro_tag_v1";
+  function kapitelProTag() {
+    let n = 2;
+    try { n = parseInt(localStorage.getItem(KAPITEL_PRO_TAG_KEY), 10) || 2; } catch (e) { n = 2; }
+    return Math.max(1, Math.min(5, n));
+  }
+  function setKapitelProTag(n) {
+    n = Math.max(1, Math.min(5, n));
+    try { localStorage.setItem(KAPITEL_PRO_TAG_KEY, String(n)); } catch (e) { /* Speicher blockiert */ }
+    // Tagesplan neu rechnen, damit die Änderung sofort greift
+    try { const t = ladeTag(); if (t) { t.schritte = planSchritte(); speichereTag(t); } } catch (e) { /* egal */ }
+  }
   function planSchritte() {
     const info = lernplanWoche();
     const w = info ? info.w : { phase: 1, kapitel: [], faelle: [], zeichnen: [], links: [] };
@@ -966,10 +990,14 @@
     };
     const out = [];
     if (w.phase === 1 && kap.length) {
-      out.push({ typ: "kapitel", ziel: kap[0].key, href: kap[0].href, min: 20, titel: "Verstehen: " + kap[0].titel, text: kap[0].organ + " – erst Bild und Ketten, dann laut erklären, dann „Verstanden – abhaken“" });
-      // 1 Stunde pro Tag → in der Verstehen-Phase ein zweites Kapitel fest einplanen,
-      // damit alle Themen bis zur Facharztprüfung durchgearbeitet sind (ca. 2 Kapitel/Tag).
-      if (kap.length > 1) out.push({ typ: "kapitel", ziel: kap[1].key, href: kap[1].href, min: 20, titel: "Verstehen: " + kap[1].titel, text: kap[1].organ + " – zweites Kapitel heute (1-Stunden-Plan)" });
+      // Anzahl Verstehen-Kapitel pro Tag ist einstellbar (Standard 2) – wer schneller durch will, erhöht sie.
+      const proTag = kapitelProTag();
+      const n = Math.min(proTag, kap.length);
+      for (let i = 0; i < n; i++) {
+        out.push({ typ: "kapitel", ziel: kap[i].key, href: kap[i].href, min: 20,
+          titel: "Verstehen: " + kap[i].titel,
+          text: kap[i].organ + (i === 0 ? " – erst Bild und Ketten, dann laut erklären, dann „Verstanden – abhaken“" : " – Kapitel " + (i + 1) + " von " + n + " heute") });
+      }
       if (themen.length) out.push(deckStep(themen[0], true)); // klinisches Teilgebiet als Bonus
     } else {
       // Phase 2/3 (oder Woche ohne Kapitel): klinische Teilgebiete sind der Kern, dazu ein Fall.
@@ -1254,6 +1282,7 @@
       (tageBisFA !== null && tageBisFA >= 0 ? '<div class="facharzt-datum muted">Facharztprüfung in <strong>' + tageBisFA + ' Tagen</strong> (' + new Date(facharzt).toLocaleDateString("de-DE") + ") – bis dahin alle Themen einmal durcharbeiten.</div>" : "") +
       "</div>" +
       zeitplanHtml() +
+      kapitelProTagHtml() +
       (lernplanHtml() ||
       '<h2>Dein Plan für heute</h2>' +
       '<ol class="heute-plan">' +
@@ -1272,6 +1301,8 @@
       "</main>";
     const by = function (id, fn) { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
     by("datum-aendern", function () { document.getElementById("datum-form").classList.remove("hidden"); });
+    by("kptag-plus", function () { setKapitelProTag(kapitelProTag() + 1); renderDashboard(); });
+    by("kptag-minus", function () { setKapitelProTag(kapitelProTag() - 1); renderDashboard(); });
     by("prompt-kopieren", function () {
       const txt = document.getElementById("prompt-text").value;
       const fertig = function () { showToast("Auftrag kopiert – in Claude einfügen und loslegen."); };
