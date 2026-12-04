@@ -976,8 +976,24 @@
     const w = info ? info.w : { phase: 1, kapitel: [], faelle: [], zeichnen: [], links: [] };
     const gelesen = window.SRS.loadLearnedSpezial();
     const zst = loadZeichnen(), fst = loadFaelle();
-    const kap = (w.kapitel || []).map(function (k) { return kapitelInfo(k[0], k[1]); }).filter(Boolean)
-      .filter(function (k) { return gelesen.indexOf(k.key) === -1; });
+    // Verstehen-Kapitel aus der aktuellen Woche UND – falls vorgearbeitet – aus den
+    // folgenden Phase-1-Wochen sammeln. So bleibt das eingestellte Tagespensum immer
+    // voll: Wer vorarbeitet, zieht die nächsten Kapitel vor und bekommt am Folgetag
+    // NICHT kompensatorisch weniger Stoff. (Reihenfolge: aktuelle Woche zuerst.)
+    const Lp = window.LERNPLAN;
+    let kapQuelle;
+    if (info && Lp && Lp.wochen) {
+      kapQuelle = [];
+      for (let wi = info.nr; wi < Lp.wochen.length; wi++) {
+        if (Lp.wochen[wi].phase !== 1) continue;
+        kapQuelle = kapQuelle.concat(Lp.wochen[wi].kapitel || []);
+      }
+    } else {
+      kapQuelle = w.kapitel || [];
+    }
+    const seenKap = {};
+    const kap = kapQuelle.map(function (k) { return kapitelInfo(k[0], k[1]); }).filter(Boolean)
+      .filter(function (k) { if (seenKap[k.key] || gelesen.indexOf(k.key) !== -1) return false; seenKap[k.key] = 1; return true; });
     let faelle = (w.faelle || []).filter(function (id) { return !fst[id]; });
     if (!faelle.length && !info) { const v = heuteVorschlagFall(); if (v) faelle = [v.f.id]; }
     const zeich = (w.zeichnen || []).filter(function (id) { return !zst[id] || zeichnenStatus(id, zst).faellig; });
