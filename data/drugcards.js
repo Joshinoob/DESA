@@ -1330,7 +1330,7 @@
     front: "Steckbrief: Natriumnitroprussid",
     profile: {
       klasse: "NO-Donor, direkter Vasodilatator",
-      mechanismus: "Spontaner Zerfall unter Freisetzung von NO unabhängig von enzymatischer Biotransformation → Aktivierung der Guanylatzyklase → cGMP-Anstieg → Relaxation glatter Muskulatur arteriell UND venös (ausgeglichene Vor-/Nachlastsenkung); Abbauprodukt Cyanid wird hepatisch durch Rhodanase zu Thiocyanat entgiftet",
+      mechanismus: "Das Molekül Na₂[Fe(CN)₅NO] zerfällt spontan und setzt NO frei → aktiviert die Guanylatzyklase → cGMP steigt → Relaxation der glatten Gefäßmuskulatur arteriell UND venös (ausgeglichene Vor- und Nachlastsenkung). Woher das Cyanid kommt: Das Molekül enthält selbst fünf Cyanid-Gruppen (CN) um ein Eisen-Zentrum; beim Zerfall werden diese als Cyanid frei – das Cyanid stammt also aus dem Medikament, nicht aus dem Körper. Dieses Cyanid wird in der Leber durch das Enzym Rhodanase mithilfe eines Schwefel-Donors (Thiosulfat) zu Thiocyanat umgewandelt und über die Niere ausgeschieden. Ist dieser Entgiftungsweg überlastet (hohe Dosis, lange Laufzeit, Leber-/Niereninsuffizienz), reichert sich Cyanid an und blockiert die Atmungskette → Laktatazidose.",
       indikation: "Hypertensiver Notfall, kontrollierte intraoperative Hypotension, akute Herzinsuffizienz mit hoher Nachlast",
       dosierung: "Start 0,3–0,5 µg/kg/min, Titration bis max. 8–10 µg/kg/min (kurzzeitig); Tagesdosis <125 mg meist unbedenklich, hohe Dosen zeitlich limitieren",
       pharmakokinetik: "Wirkeintritt Sekunden · sehr kurze HWZ (Minuten) · rascher Zerfall zu Cyanid, hepatische Umwandlung zu Thiocyanat, renale Elimination",
