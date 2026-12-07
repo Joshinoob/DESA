@@ -1,12 +1,12 @@
 // Spezialwissen Niere – siehe data/spezial.js für Aufbau und Didaktik.
 (function () {
   const NEPHRON_SEGMENTS = [
-    ["Glomerulus", ["Filtration ca. 180 l/Tag (GFR ca. 120 ml/min)", "Filtrationsfraktion ca. 20 %"], "s0"],
-    ["Proximaler Tubulus – ca. 65 % Na⁺/H₂O", ["Isoosmotisch; NHE3, SGLT2/SGLT1, Carboanhydrase", "~100 % Glukose/Aminosäuren, ca. 80 % HCO₃⁻", "Sekretion org. Anionen/Kationen; NH₄⁺-Bildung", "◀ Acetazolamid, SGLT2-Hemmer"], "s1"],
-    ["Dünner absteigender Teil", ["Wasser wird resorbiert (AQP1), NaCl kaum", "→ Tubulusflüssigkeit wird hyperton"], "s2"],
-    ["Dicker aufsteigender Teil – ca. 25 % Na⁺", ["NKCC2 + ROMK, wasserundurchlässig", "→ Verdünnung auf ca. 100 mosmol/kg", "Lumenpositiv → Ca²⁺/Mg²⁺ parazellulär; Macula densa", "◀ Schleifendiuretika"], "s3"],
-    ["Distales Konvolut – ca. 5 % Na⁺", ["NCC; Ca²⁺ über TRPV5 (PTH), Mg²⁺ über TRPM6", "◀ Thiazide"], "s4"],
-    ["Sammelrohr – ca. 2–5 % Na⁺", ["Hauptzellen (inkl. Verbindungstubulus): ENaC", "(Aldosteron), K⁺-Sekretion (ROMK/BK), AQP2 (ADH)", "Schaltzellen: H⁺- bzw. HCO₃⁻-Sekretion", "◀ Amilorid, Triamteren, Spironolacton/Eplerenon"], "s5"],
+    ["Glomerulus", ["Filtration ca. 180 l/Tag (GFR ca. 120 ml/min)", "Sieb: Wasser/Salze durch, Eiweiß bleibt im Blut"], "s0"],
+    ["Proximaler Tubulus – ca. 65 % Na⁺/H₂O", ["Holt das meiste zurück (isoosmotisch):", "Na⁺ (NHE3), Glukose/Aminosäuren ~100 %,", "HCO₃⁻ ~80 % über die Carboanhydrase", "Sekretion von Säuren/Medikamenten ins Lumen", "◀ Acetazolamid → HCO₃⁻-Verlust, Azidose", "◀ SGLT2-Hemmer (Glukose/Na⁺)"], "s1"],
+    ["Dünner absteigender Teil", ["Nur Wasser tritt aus (AQP1), Salz bleibt", "→ Flüssigkeit wird konzentrierter (hyperton)"], "s2"],
+    ["Dicker aufsteigender Teil – ca. 25 % Na⁺", ["NKCC2 pumpt Na⁺/K⁺/Cl⁻ raus, kein Wasser", "→ verdünnt den Harn (ca. 100 mosmol/kg)", "lumenpositiv → zieht Ca²⁺/Mg²⁺ mit; Macula densa", "◀ Schleifendiuretika → stärkste Wirkung;", "K⁺-/Mg²⁺-/Ca²⁺-Verlust, Alkalose"], "s3"],
+    ["Distales Konvolut – ca. 5 % Na⁺", ["NaCl über NCC (Feinregulation)", "Ca²⁺ über TRPV5 (PTH), Mg²⁺ über TRPM6", "◀ Thiazide → K⁺ ↓, Hyponatriämie,", "aber Ca²⁺-Ausscheidung ↓"], "s4"],
+    ["Sammelrohr – ca. 2–5 % Na⁺", ["Hauptzellen: ENaC (Aldosteron), K⁺ raus,", "AQP2 (ADH regelt Wasserrückholung)", "Schaltzellen: H⁺- bzw. HCO₃⁻-Sekretion", "◀ Amilorid/Triamteren (ENaC),", "◀ Spironolacton/Eplerenon (Aldosteron)", "→ kaliumsparend (Hyperkaliämie-Gefahr)"], "s5"],
     ["Endharn", ["Osmolalität ca. 50–1200 mosmol/kg", "Volumen je nach ADH ca. 0,5 bis > 10 l/Tag", "Fraktionelle Na⁺-Ausscheidung normal < 1 %"], "s0"]
   ];
   const FIG_NEPHRON = (function () {
@@ -35,6 +35,18 @@
     einfach: "Jede Niere besteht aus rund einer Million Filtereinheiten (Nephronen). Vorne sitzt ein feines Sieb (Glomerulus), das Wasser und kleine Teilchen durchlässt, große Eiweiße aber zurückhält. Dahinter folgt ein langes Röhrchen (Tubulus), das fast alles Wertvolle wieder zurückholt. Von 180 Litern Filtrat pro Tag bleiben am Ende nur etwa 1,5 Liter Urin übrig.",
     figure: { svg: FIG_NEPHRON, caption: "Nephronabschnitte mit ungefährem Anteil an der Natriumrückresorption, wichtigsten Transportern und Angriffspunkten der Diuretika (◀)." },
     body: [
+      { h: "Das Nephron Schritt für Schritt (zur Abbildung oben)" },
+      "Hier kurz, was jeder Abschnitt macht und wo die Diuretika angreifen – die Medikamente selbst stehen ausführlich im Kapitel „Diuretika“:",
+      { kette: [
+        "Glomerulus: Ein feines Sieb presst täglich ca. 180 l Flüssigkeit ab – Wasser und kleine Stoffe hindurch, Eiweiß bleibt im Blut.",
+        "Proximaler Tubulus (holt ca. 65 % zurück): Hier wird das meiste zurückgeholt – fast die gesamte Glukose und die Aminosäuren, viel Natrium (über NHE3) und Bicarbonat (über die Carboanhydrase); außerdem werden Säuren und viele Medikamente ins Lumen sezerniert. ◀ **Acetazolamid** blockiert die Carboanhydrase → Bicarbonat geht verloren → nur milde Entwässerung, aber eine metabolische Azidose. ◀ **SGLT2-Hemmer** schwemmen Glukose und etwas Natrium aus.",
+        "Dünner absteigender Teil: Nur Wasser tritt aus (Aquaporin-1), Salz bleibt → die Flüssigkeit wird immer konzentrierter. Das speist das salzige Nierenmark, das zum Konzentrieren des Urins nötig ist.",
+        "Dicker aufsteigender Teil (ca. 25 %): Pumpt kräftig Natrium, Kalium und Chlorid heraus (NKCC2), lässt aber kein Wasser durch → verdünnt den Harn. Das dabei lumenpositive Potenzial zieht zusätzlich Calcium und Magnesium zwischen den Zellen mit. ◀ **Schleifendiuretika** (Furosemid) blockieren NKCC2 → ==stärkste Entwässerung==, aber Verlust von Kalium, Magnesium und Calcium sowie eine metabolische Alkalose.",
+        "Distales Konvolut (ca. 5 %): Feineinstellung des Natriums über NCC; Calcium wird hier aktiv zurückgeholt (PTH, TRPV5). ◀ **Thiazide** blockieren NCC → mäßige Entwässerung mit Kalium- und Natriumverlust (Hyponatriämie), aber **weniger** Calcium im Urin (günstig bei Nierensteinen/Osteoporose).",
+        "Sammelrohr (letzte 2–5 %): Hier wird fein über Natrium, Kalium, Säure und Wasser entschieden – Aldosteron öffnet ENaC (Natrium rein, Kalium raus), ADH baut Wasserkanäle (AQP2) ein. ◀ **Amilorid/Triamteren** blockieren ENaC, ◀ **Spironolacton/Eplerenon** den Aldosteronrezeptor → schwach entwässernd, aber ==kaliumsparend== (Gefahr der Hyperkaliämie).",
+        "Endharn: Je nach ADH bleiben am Ende ca. 0,5 bis über 10 l Urin übrig; normal werden unter 1 % des filtrierten Natriums ausgeschieden."
+      ], titel: "Vom Filtrat zum Urin – und wo die Diuretika angreifen" },
+      "==Faustregel: Je weiter vorn ein Diuretikum angreift, desto mehr können die folgenden Abschnitte ausgleichen – deshalb wirken Schleifendiuretika (am ca. 25-%-Abschnitt) am stärksten, die kaliumsparenden Mittel am Sammelrohr am schwächsten.== Details zu jedem Wirkstoff (Dosis, Resistenz, Calcium-Paradox) im Kapitel „Diuretika“.",
       { h: "Nephrone" },
       "Jede Niere enthält im Mittel etwa **1 Million Nephrone**, mit enormer Streuung (ca. 200.000 bis über 2,5 Millionen; Bertram et al. 2011). Niedriges Geburtsgewicht geht mit weniger Nephronen einher – ein Risikofaktor für Bluthochdruck und chronische Nierenerkrankung. Ca. 85 % sind **kortikale** Nephrone mit kurzer Henle-Schleife, ca. 15 % **juxtamedulläre** mit langer Schleife bis tief ins Mark und begleitenden Gefäßschleifen (Vasa recta). ==Die juxtamedullären Nephrone sind für die Harnkonzentrierung entscheidend.==",
       { h: "Gefäße: zwei Kapillarnetze hintereinander" },
@@ -86,7 +98,8 @@
       { q: "Spezialwissen Niere: Welche Kräfte bestimmen die glomeruläre Filtration?", a: "GFR = Kf × [(Kapillardruck − Bowman-Druck) − (onkotischer Druck Kapillare − Bowman-Raum)]: der hohe Kapillardruck treibt, Bowman-Druck und der entlang der Kapillare steigende onkotische Druck wirken entgegen." },
       { q: "Spezialwissen Niere: Welche Normalwerte gelten für Nierendurchblutung, GFR und Filtrationsfraktion?", a: "Nierendurchblutung ca. 1–1,2 l/min (20–25 % des HZV), GFR ca. 120 ml/min/1,73 m² (ca. 180 l/Tag), Filtrationsfraktion ca. 20 %." },
       { q: "Spezialwissen Niere: Woraus besteht der juxtaglomeruläre Apparat und welche Aufgabe hat er?", a: "Macula densa (misst Kochsalz am Ende des dicken aufsteigenden Teils), reninbildende granuläre Zellen im Vas afferens und extraglomeruläres Mesangium; er vermittelt den tubuloglomerulären Feedback und die Reninfreisetzung." },
-      { q: "Spezialwissen Niere: Warum wird Myoglobin, aber kaum Albumin filtriert?", a: "Myoglobin ist klein (17 kDa) und passiert den Filter; Albumin (Radius ca. 3,6 nm, negativ geladen) wird durch Größe und Ladung fast vollständig zurückgehalten." }
+      { q: "Spezialwissen Niere: Warum wird Myoglobin, aber kaum Albumin filtriert?", a: "Myoglobin ist klein (17 kDa) und passiert den Filter; Albumin (Radius ca. 3,6 nm, negativ geladen) wird durch Größe und Ladung fast vollständig zurückgehalten." },
+      { q: "Spezialwissen Niere: Welcher Nephronabschnitt holt wie viel Natrium zurück, und wo greifen die Diuretika an?", a: "Proximaler Tubulus ~65 % (Acetazolamid an der Carboanhydrase, SGLT2-Hemmer) → dünner absteigender Teil (nur Wasser) → dicker aufsteigender Teil ~25 % über NKCC2 (Schleifendiuretika = stärkste Wirkung) → distales Konvolut ~5 % über NCC (Thiazide) → Sammelrohr 2–5 % über ENaC/Aldosteron (Amilorid/Triamteren bzw. Spironolacton/Eplerenon = kaliumsparend). Faustregel: je weiter vorn, desto besser gleichen die folgenden Abschnitte aus → deshalb sind die Schleifendiuretika am stärksten." }
     ]
   });
 
