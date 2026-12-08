@@ -184,6 +184,7 @@
     einfach: "Clearance ist das Plasmavolumen, das die Niere pro Minute vollständig von einem Stoff 'reinigt'. Wird ein Stoff nur filtriert und weder zurückgeholt noch zusätzlich ausgeschieden, entspricht seine Clearance genau der Filtrationsleistung (GFR). Kreatinin kommt dem nahe – aber es steigt erst mit Verzögerung an, wenn die Niere plötzlich schlechter arbeitet.",
     body: [
       { h: "Das Clearance-Prinzip" },
+      "Wozu man das braucht: Die Clearance ist das Werkzeug, mit dem man die **Nierenfunktion (GFR)** misst und die **Dosis renal ausgeschiedener Medikamente** anpasst. Clearance = das Plasmavolumen, das pro Minute komplett von einem Stoff gereinigt wird.",
       { formel: "Clearance = Urinkonzentration × Urinzeitvolumen / Plasmakonzentration", erkl: "Ergebnis in ml/min. Beispiel: Kreatinin im Urin 100 mg/dl, Urin 1 ml/min, Plasma 1 mg/dl → Clearance 100 ml/min." },
       { table: { head: ["Stoff", "Verhalten", "Clearance entspricht"], rows: [
         ["Inulin", "nur filtriert", "genau der GFR (Goldstandard)"],
@@ -206,6 +207,7 @@
         "Trimethoprim und Cimetidin hemmen die Kreatininsekretion → ==Kreatinin steigt, ohne dass die GFR fällt=="
       ] },
       { h: "Fraktionelle Ausscheidung" },
+      "Wozu man das braucht: Bei akutem Nierenversagen/Oligurie beantwortet die fraktionelle Natriumausscheidung (FeNa) eine konkrete Frage – ==„prärenal (zu wenig Durchblutung, Tubuli intakt) oder Tubulusschaden?"==. Das steuert direkt die Therapie: FeNa < 1 % (Niere hält Natrium fest) → prärenal → Volumen hilft; FeNa > 2 % → Tubulusschaden → Volumen allein nützt nicht.",
       { formel: "Fraktionelle Natriumausscheidung (%) = (Urin-Natrium × Plasma-Kreatinin) / (Plasma-Natrium × Urin-Kreatinin) × 100", erkl: "Anteil des filtrierten Natriums, der im Urin landet; normal < 1 %." },
       { table: { head: ["", "Minderdurchblutung ('prärenal')", "Tubulusschaden (z.B. akute Tubulusnekrose)"], rows: [
         ["Logik", "Tubuli intakt → holen maximal Natrium und Wasser zurück", "Tubuli geschädigt → können nicht mehr zurückholen"],
@@ -213,7 +215,9 @@
         ["Urin-Osmolalität", "hoch (> ca. 500 mosmol/kg)", "nahe Plasma (ca. 300–350)"],
         ["Grenzen", "Unter Diuretika falsch hoch → fraktionelle Harnstoffausscheidung < 35 % spricht dann für 'prärenal'", "Bei Kontrastmittel, Sepsis, Myoglobin teils auch niedrig"]
       ] } },
+      "Unter **Schleifendiuretika** ist die FeNa unbrauchbar (das Diuretikum treibt Natrium aus → der Wert wird falsch hoch). Dann nimmt man die **fraktionelle Harnstoffausscheidung**: Harnstoff wird v.a. proximal zurückgeholt und von Schleifendiuretika kaum beeinflusst → ==FeUrea < 35 % spricht trotzdem für prärenal==. Das ist der ganze Zweck dieser zweiten Formel.",
       { h: "Freies Wasser" },
+      "Wozu man das braucht: Bei einer **Natriumstörung (Hypo-/Hypernatriämie)** beantwortet die (elektrolytfreie) Wasserclearance die Frage ==„Hält die Niere netto Wasser zurück – und wohin läuft das Serum-Natrium?"==. Daraus entscheidet man z.B., ob bei Hyponatriämie eine reine Trinkmengenbeschränkung reicht oder ob man mehr tun muss.",
       { formel: "Freiwasser-Clearance = Urinzeitvolumen − osmolare Clearance  (osmolare Clearance = Urin-Osmolalität × Urinzeitvolumen / Plasma-Osmolalität)", erkl: "Positiv = die Niere scheidet netto freies Wasser aus (verdünnter Urin), negativ = sie hält freies Wasser zurück (konzentrierter Urin)." },
       "Für die Natriumkonzentration im Blut ist die **elektrolytfreie Wasserclearance** aussagekräftiger: ==Ist (Urin-Natrium + Urin-Kalium) höher als das Plasma-Natrium, hält die Niere netto Wasser zurück – das Serumnatrium wird weiter sinken.=="
     ],
