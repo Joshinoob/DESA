@@ -139,6 +139,7 @@
       ] } },
       "Phase-II-Reaktionen bleiben bei Leberzirrhose länger erhalten als Phase I (Oxidation). Lorazepam (nur Glucuronidierung) ist daher bei Leberkranken günstiger als Midazolam oder Diazepam.",
       { h: "Hepatische Clearance" },
+      "Wozu man das braucht: Die Extraktionsrate sagt voraus, ==wovon der Abbau eines Medikaments abhängt und wann man die Dosis anpassen muss== – bei einem Blutdruckabfall (weniger Leberfluss) oder bei Zirrhose (weniger Enzyme). Daraus folgt direkt, welche Mittel bei Leberkranken problematisch werden.",
       { formel: "Cl(hep) = Q × E", erkl: "Q = Leberblutfluss, E = Extraktionsrate (Anteil, der bei einer Passage entfernt wird, 0–1)." },
       { table: { head: ["Extraktion", "Clearance hängt ab von", "Beispiele"], rows: [
         ["Hoch (E >0,7)", "Leberblutfluss ('flusslimitiert')", "Propofol, Lidocain, Morphin, Fentanyl, Ketamin, Metoprolol"],

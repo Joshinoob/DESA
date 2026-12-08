@@ -541,6 +541,7 @@
       ] },
       { formel: "Netto-Säureausscheidung = Ammonium + titrierbare Säure − ausgeschiedenes Bicarbonat", erkl: "Der Urin-pH kann bis auf ca. 4,5 sinken." },
       { h: "Urin-Anionenlücke" },
+      "Wozu man das braucht: Bei einer Azidose mit normaler Anionenlücke im Blut (hyperchlorämisch) beantwortet die Urin-Anionenlücke die Frage ==„scheidet die Niere genug Säure (Ammonium) aus oder nicht?“== – und trennt damit eine Darmursache (z.B. Durchfall) von einer renal-tubulären Azidose. Man schätzt damit indirekt das nicht messbare Urin-Ammonium.",
       { formel: "Urin-Anionenlücke = Urin-Natrium + Urin-Kalium − Urin-Chlorid", erkl: "Ammonium wird zusammen mit Chlorid ausgeschieden und wird selbst nicht gemessen." },
       { kette: [
         "Hyperchlorämische Azidose (normale Anionenlücke im Blut)",
