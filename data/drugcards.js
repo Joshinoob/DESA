@@ -530,7 +530,7 @@
     front: "Steckbrief: Ibuprofen",
     profile: {
       klasse: "Nicht-Opioid-Analgetikum (NSAR, Propionsäure-Derivat)",
-      mechanismus: "Nichtselektive, reversible Hemmung der Cyclooxygenasen COX-1 und COX-2 → verminderte Prostaglandinsynthese mit analgetischer, antipyretischer und antiphlogistischer Wirkung; die COX-1-Hemmung erklärt gastrointestinale und thrombozytäre Nebenwirkungen",
+      mechanismus: "Nichtselektive, reversible Hemmung der Cyclooxygenasen COX-1 und COX-2 → verminderte Prostaglandinsynthese mit analgetischer, antipyretischer und antiphlogistischer Wirkung. Die gleichzeitige COX-1-Hemmung erklärt die typischen Nebenwirkungen: COX-1 bildet die schützenden Magen-Prostaglandine (Schleim, Bikarbonat, Durchblutung) → fällt dieser Schutz weg, drohen Ulzera/Blutungen; und in Thrombozyten bildet COX-1 das aggregationsfördernde Thromboxan A2 → dessen Hemmung bremst die Thrombozytenaggregation (verlängerte Blutungszeit)",
       indikation: "leichte bis mäßig starke Schmerzen, Entzündungen (rheumatisch/postoperativ), Fieber",
       dosierung: "Erwachsene 400–800mg alle 6–8h p.o./i.v., Tageshöchstdosis i.d.R. 2400mg (Selbstmedikation max. 1200mg/d)",
       pharmakokinetik: "Wirkeintritt oral ~30–60min · HWZ ~2h · hepatischer Metabolismus (CYP2C9), renale Elimination · hohe Plasmaproteinbindung",
@@ -549,7 +549,7 @@
     front: "Steckbrief: Diclofenac",
     profile: {
       klasse: "Nicht-Opioid-Analgetikum (NSAR, Phenylessigsäure-Derivat)",
-      mechanismus: "Nichtselektive, relativ COX-2-präferentielle Hemmung von COX-1 und COX-2 → reduzierte Prostaglandinsynthese mit ausgeprägter antiphlogistischer, analgetischer und antipyretischer Wirkung",
+      mechanismus: "Nichtselektive, relativ COX-2-präferentielle Hemmung von COX-1 und COX-2 → reduzierte Prostaglandinsynthese mit ausgeprägter antiphlogistischer, analgetischer und antipyretischer Wirkung. Die COX-2-Präferenz erklärt das Nebenwirkungsprofil: etwas weniger Magenschleimhaut-/Thrombozytenwirkung als rein COX-1-betonte NSAR, aber ein höheres kardiovaskuläres Risiko – weil COX-2 im Gefäßendothel das gefäßerweiternde, gerinnungshemmende Prostazyklin bildet und dessen Wegfall das Gleichgewicht zugunsten von Gefäßverengung und Thrombose verschiebt",
       indikation: "mäßig starke Schmerzen, entzündlich-rheumatische Erkrankungen, postoperative Schmerzen",
       dosierung: "Erwachsene 50–150mg/d p.o. verteilt auf 2–3 Einzeldosen; parenteral i.m./i.v. 75mg/d, nur kurzfristig",
       pharmakokinetik: "Wirkeintritt oral ~30–60min · HWZ ~1–2h · hepatischer First-Pass-Metabolismus (CYP2C9), orale Bioverfügbarkeit ~50% · renale/biliäre Elimination",
