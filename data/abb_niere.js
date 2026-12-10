@@ -216,6 +216,37 @@
     return F.svg(380, 326, "Gegenstromprinzip: Osmolalität in Henle-Schleife, Sammelrohr und Nierenmark", s);
   })();
 
+  // ---------- 7b. Einzeleffekt: so wird das Mark salzig (klar & groß) ----------
+  const FIG_EINZELEFFEKT = (function () {
+    function N(v) { return Math.round(v * 10) / 10; }
+    const xD = 128, xA = 188;                 // absteigend / aufsteigend
+    const lv = [[300, 70], [600, 142], [900, 214], [1200, 284]];
+    let s = t(190, 14, "So wird das Nierenmark salzig", "t-l", "middle", 6);
+    // Mark-Hintergrund: nach unten immer salziger
+    for (let i = 0; i < 12; i++) {
+      const yy = 46 + i * 20.5;
+      s += '<rect x="78" y="' + N(yy) + '" width="224" height="21" class="fs k3" style="fill-opacity:' + (0.05 + i * 0.05).toFixed(2) + '"/>';
+    }
+    s += t(6, 60, "Rinde", "t-n") + t(6, 170, "Mark", "t-n") + t(6, 290, "Papille", "t-n");
+    // Henle-Schleife
+    s += l([[xD, 56], [xD, 286]], "lnb", 2) + F.p("M" + xD + " 286 Q" + xD + " 300 158 300 Q" + xA + " 300 " + xA + " 286", "lnb", 4) + l([[xA, 286], [xA, 56]], "lnb", 4);
+    s += t(xD, 50, "ab ↓", "t-s", "middle", 2) + t(xA, 50, "auf ↑", "t-s", "middle", 4);
+    // Zahlen absteigend (wird nach unten konzentrierter)
+    lv.forEach(function (p) { s += t(xD - 8, p[1] + 3, String(p[0]), "t-s", "end", 2); });
+    // Zahlen aufsteigend (immer ~200 weniger)
+    s += t(xA + 8, 284, "~1000", "t-s", "start", 4) + t(xA + 8, 148, "~400", "t-s", "start", 4) + t(xA + 8, 64, "~100", "t-s", "start", 4);
+    // Einzeleffekt: aufsteigender Teil pumpt NaCl heraus ins Mark
+    [104, 178, 248].forEach(function (y, i) {
+      s += a(xA, y, 224, y, 4) + t(228, y + 3, "NaCl", "t-n", "start", 4);
+      s += a(xD, y, 100, y, 4);
+    });
+    s += t(100, 96, "+200", "t-s", "end", 4);
+    // Wasser verlässt den absteigenden Teil
+    [84, 150, 220].forEach(function (y) { s += a(xD, y, 100, y, 1); });
+    s += t(96, 78, "H₂O", "t-n", "end", 1);
+    return F.svg(380, 312, "Einzeleffekt der Henle-Schleife: der aufsteigende Teil pumpt NaCl ins Mark, der absteigende verliert Wasser", s);
+  })();
+
   // ---------- 8. Zelle des dicken aufsteigenden Teils ----------
   const FIG_TAL = (function () {
     let s = F.zelle(0, 150, "Zelle des dicken aufsteigenden Teils", 3, [
@@ -473,7 +504,8 @@
     ],
     konzentrierung: [
       { svg: FIG_TAL, nach: "Der dicke aufsteigende Teil – Motor des Gradienten", caption: "Dicker aufsteigender Teil: NKCC2 nimmt Na⁺, K⁺ und 2 Cl⁻ auf, K⁺ fließt über ROMK zurück → ==Lumen positiv → Calcium und Magnesium wandern zwischen den Zellen ins Blut==. Furosemid blockiert NKCC2 – deshalb gehen auch Calcium und Magnesium verloren." },
-      { svg: FIG_GEGENSTROM, nach: "Harnstoff-Recycling", caption: "Gegenstromprinzip (gerundete Werte): Der wasserdichte aufsteigende Teil pumpt Salz ins Mark, der absteigende Teil gibt Wasser ab → Gradient von ca. 300 (Rinde) bis ca. 1200 mosmol/kg (Papille). ==Mit ADH gleicht sich der Urin im Sammelrohr dem salzigen Mark an==; ohne ADH bleibt er verdünnt." }
+      { svg: FIG_EINZELEFFEKT, nach: "Gegenstrom-Multiplikation", caption: "Der Einzeleffekt: ==Der aufsteigende Teil pumpt NaCl ins Mark (bläht die Salzkonzentration um ca. 200 auf), bleibt aber wasserdicht.== Der absteigende Teil gibt dafür nur Wasser ab und wird nach unten immer konzentrierter. Weil die Flüssigkeit ständig weiterfließt, stapelt sich dieser kleine Effekt entlang der Schleife zu einem großen Gefälle: Rinde ca. 300, Papillenspitze ca. 1200 mosmol/kg." },
+      { svg: FIG_GEGENSTROM, nach: "Harnstoff-Recycling", caption: "Gesamtbild (gerundete Werte): Das salzige Mark aus der Schleife zieht im Sammelrohr Wasser aus dem Urin. ==Mit ADH öffnen sich die Wasserkanäle (Aquaporin-2) → der Urin gleicht sich dem Mark an (bis ca. 1200)==; ohne ADH bleibt er verdünnt (ca. 50–100). Harnstoff liefert etwa die Hälfte der Osmolalität im Innenmark." }
     ],
     distal: [
       { svg: FIG_DISTAL, nach: "Sammelrohr: Schaltzellen", caption: "Oben: distaler Tubulus (NCC, Ziel der Thiazide; Calcium über TRPV5, gesteigert durch Parathormon). Mitte: Hauptzelle – ==ENaC macht das Lumen negativ, das treibt Kalium über ROMK/BK hinaus==; Aldosteron verstärkt das, ADH baut Aquaporin-2 ein (Wasser verlässt die Zelle zum Blut über Aquaporin-3/-4). Unten: Typ-A-Schaltzelle gibt Säure ab und bildet neues Bicarbonat; Typ-B-Schaltzellen arbeiten spiegelbildlich (Bicarbonat ins Lumen über Pendrin)." }

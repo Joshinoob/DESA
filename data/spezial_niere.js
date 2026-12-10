@@ -349,12 +349,14 @@
       ] },
       "Hier werden ca. **25 %** des filtrierten Natriums zurückgeholt (Mount 2014). ==Schleifendiuretika blockieren NKCC2 → weniger Spannung → auch Calcium und Magnesium gehen verloren (Hyperkalziurie, Hypomagnesiämie).== Das Bartter-Syndrom (Mutationen u.a. von NKCC2 oder ROMK) wirkt wie eine angeborene Schleifendiuretika-Gabe.",
       { h: "Gegenstrom-Multiplikation" },
+      "Der Knackpunkt: An einer **einzelnen** Stelle schafft die Pumpe nur einen **kleinen** Unterschied von ca. 200 mosmol/kg (der „Einzeleffekt“). Wie wird daraus ein Gefälle bis 1200? Weil die Flüssigkeit **ständig weiterfließt** und derselbe kleine Schritt dadurch immer wieder an einer schon salzigeren Stelle passiert – die kleinen Schritte **stapeln sich** nach unten auf.",
       { kette: [
-        "Der aufsteigende Schenkel pumpt Salz hinaus, Wasser bleibt drin → an jeder Stelle ca. 200 mosmol/kg Unterschied zum absteigenden Schenkel ('Einzeleffekt')",
-        "Der absteigende Schenkel gibt Wasser an das salzige Gewebe ab, seine Flüssigkeit wird konzentrierter und fließt tiefer",
-        "Dieser Effekt wiederholt und addiert sich entlang der ganzen Schleife",
-        "==Vom Übergang Rinde/Mark (ca. 300 mosmol/kg) bis zur Papillenspitze entsteht ein Gefälle bis ca. 1200 mosmol/kg=="
-      ], titel: "Wie der Salzgradient entsteht" },
+        "Schritt 1 – Einzeleffekt: Der aufsteigende Teil pumpt NaCl ins Mark, lässt aber kein Wasser nach → das Mark wird an dieser Höhe ca. 200 mosmol/kg salziger.",
+        "Schritt 2 – Wasser folgt dem Salz: Der absteigende Teil ist wasserdurchlässig → er gibt Wasser an das salzige Mark ab, seine eigene Flüssigkeit wird dadurch konzentrierter.",
+        "Schritt 3 – Weiterfließen: Diese schon konzentriertere Flüssigkeit rutscht um die Haarnadel nach unten und beliefert den aufsteigenden Teil mit einer höheren Startkonzentration.",
+        "Schritt 4 – Aufstapeln: Die Pumpe legt erneut +200 drauf – jetzt aber auf einem höheren Niveau. So wächst das Gefälle Stufe um Stufe: ==Rinde ca. 300 → Papillenspitze ca. 1200 mosmol/kg.=="
+      ], titel: "Aus einem kleinen Schritt wird ein großes Gefälle" },
+      "==Die Logik dahinter: Der Einzeleffekt bleibt immer klein (200). Groß wird nur der Stapel== – daher „Multiplikation“: ein kleiner Effekt, vielfach wiederholt und aufaddiert. Wie beim Treppensteigen – eine Stufe ist niedrig, viele Stufen bringen dich weit hinauf.",
       "Im **äußeren Mark** besteht der Gradient vor allem aus Kochsalz, im **inneren Mark** zusätzlich aus **Harnstoff**.",
       { h: "Harnstoff-Recycling" },
       "ADH öffnet im inneren Sammelrohr Harnstoff-Transporter (UT-A1/UT-A3). Harnstoff, der im Sammelrohr durch Wasserentzug konzentriert wurde, strömt ins Mark und ==liefert etwa die Hälfte der Osmolalität im inneren Mark== (Sands & Layton 2009). Sehr eiweißarme Ernährung (wenig Harnstoff) schwächt deshalb die Konzentrierungsfähigkeit.",
