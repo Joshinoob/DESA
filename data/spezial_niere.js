@@ -127,20 +127,23 @@
         "**Tubuloglomerulärer Feedback:** Erreicht viel Kochsalz die Macula densa, wird das Vas afferens verengt und die GFR sinkt; bei wenig Kochsalz weitet es sich, und Renin wird freigesetzt."
       ] },
       { kette: [
-        "GFR zu hoch → viel Kochsalz erreicht die Macula densa (gemessen über den Na-K-2Cl-Cotransporter NKCC2)",
-        "Freisetzung von ATP bzw. Adenosin → Adenosin-A1-Rezeptoren am Vas afferens (A1 = Subtyp 1 des Adenosinrezeptors, NICHT der adrenerge Alpha-1-Rezeptor)",
-        "Vas afferens verengt sich",
-        "==GFR sinkt wieder – das Nephron schützt sich vor Überfiltration=="
-      ], titel: "Tubuloglomerulärer Feedback" },
+        "Start: Die GFR steigt kurz zu stark an (z.B. bei höherem Blutdruck) → es wird mehr filtriert, und die Flüssigkeit fließt schneller durch den Tubulus.",
+        "Weniger Zeit zum Zurückholen: Bei schnellem Fluss bleibt den vorderen Abschnitten weniger Zeit, Natrium zurückzuholen → am Ende der Schleife kommt mehr Kochsalz an.",
+        "Messen: Die Macula densa nimmt dieses NaCl über den Na-K-2Cl-Cotransporter (NKCC2) auf – ==viel NaCl = Signal „die GFR ist zu hoch“.==",
+        "Signalstoff: Die Zelle gibt ATP ab, das zu Adenosin umgewandelt wird → Adenosin bindet an A1-Rezeptoren am Vas afferens (A1 = Adenosin-Subtyp 1, NICHT der adrenerge Alpha-1-Rezeptor).",
+        "Drossel: Das Vas afferens (zuführende Arteriole) verengt sich → weniger Zufluss und weniger Druck im Glomerulus.",
+        "==Ergebnis: Der Filtrationsdruck sinkt → die GFR geht auf den Sollwert zurück. Das einzelne Nephron regelt sich so selbst und schützt sich vor Überfiltration.=="
+      ], titel: "Tubuloglomerulärer Feedback – Schritt für Schritt" },
       { h: "Die Stellschrauben an den Arteriolen" },
       { table: { head: ["Ort", "Verengung durch", "Erweiterung durch"], rows: [
         ["Vas afferens (zuführend)", "Sympathikus (adrenerger α1-Rezeptor), Adenosin (Adenosin-A1-Rezeptor), Endothelin, Angiotensin II", "Prostaglandine (PGE₂, PGI₂), Stickstoffmonoxid, Dopamin"],
         ["Vas efferens (abführend)", "Angiotensin II (empfindlicher als afferent)", "Wegfall von Angiotensin II (ACE-Hemmer, Angiotensin-Rezeptorblocker)"]
       ] } },
       { kette: [
-        "Blutdruck bzw. Volumen sinkt",
-        "Prostaglandine weiten das Vas afferens (mehr Zufluss), Angiotensin II verengt das Vas efferens (Druck im Glomerulus bleibt erhalten)",
-        "==Die GFR bleibt trotz Minderdurchblutung erhalten=="
+        "Problem: Blutdruck oder Volumen sinken → weniger Blut erreicht die Niere, der Filtrationsdruck im Glomerulus droht zu fallen.",
+        "Mehr reinlassen: Prostaglandine (PGE₂, PGI₂) weiten das Vas afferens (zuführend) → mehr Zufluss, obwohl der Druck niedrig ist.",
+        "Abfluss stauen: Angiotensin II verengt bevorzugt das Vas efferens (abführend) → der Glomerulus staut sich wie ein Teich hinter einem Wehr → der Druck darin bleibt hoch.",
+        "==Ergebnis: Obwohl insgesamt weniger Blut fließt, bleibt der Filtrationsdruck – und damit die GFR – erhalten.=="
       ], titel: "Wie die Niere bei Minderdurchblutung die Filtration rettet" },
       "**Nichtsteroidale Antirheumatika (NSAR)** nehmen die erste, **ACE-Hemmer und Angiotensin-Rezeptorblocker** die zweite Schutzmaßnahme. ==Zusammen mit einem Diuretikum ('Triple Whammy') droht ein akutes Nierenversagen.== **SGLT2-Hemmer** erhöhen die Kochsalzmenge an der Macula densa → tubuloglomerulärer Feedback → Vas afferens enger → niedrigerer Druck im Glomerulus. Das erklärt den anfänglichen leichten GFR-Abfall und den langfristigen Nierenschutz (Vallon & Thomson 2017).",
       { h: "Perfusionsdruck: arteriell UND venös" },
@@ -406,11 +409,12 @@
       "Der **Natrium-Chlorid-Cotransporter (NCC)** holt ca. 5 % des Natriums zurück und ist das Ziel der **Thiazide**. Gesteuert wird er über WNK-Kinasen (Überaktivität → familiäre hyperkaliämische Hypertonie; Ausfall des NCC → Gitelman-Syndrom). Calcium wird hier **durch die Zelle** zurückgeholt (Kanal TRPV5, gefördert durch Parathormon und Calcitriol), Magnesium über den Kanal TRPM6 (Subramanya & Ellison 2014).",
       { h: "Sammelrohr: Hauptzellen" },
       { kette: [
-        "Aldosteron aktiviert den Mineralokortikoidrezeptor",
-        "Mehr epitheliale Natriumkanäle (ENaC) und Natrium-Kalium-Pumpen",
-        "Natrium wird ohne begleitendes Anion zurückgeholt → das Lumen wird negativ",
-        "==Diese Spannung treibt Kalium über die Kanäle ROMK und BK ins Lumen → Kaliumausscheidung=="
-      ], titel: "Natrium hinein, Kalium hinaus" },
+        "Aldosteron aktiviert den Mineralokortikoidrezeptor in der Hauptzelle → mehr epitheliale Natriumkanäle (ENaC) und mehr Natrium-Kalium-Pumpen.",
+        "Natrium strömt durch ENaC aus dem Lumen in die Zelle – ==aber das zugehörige Chlorid bleibt zurück==, weil ENaC nur Natrium durchlässt.",
+        "Folge: Dem Lumen wird positive Ladung (Na⁺) entzogen, das Chlorid bleibt → ==das Lumen wird elektrisch negativ.==",
+        "Diese negative Spannung zieht nun Kalium aus der Zelle ins Lumen (über die Kanäle ROMK und BK) → es wird ausgeschieden.",
+        "==Merke die Kopplung: Je mehr Natrium hier zurückgeholt wird, desto negativer das Lumen, desto mehr Kalium geht verloren== – deshalb bedeutet viel Aldosteron immer Natriumrückhalt UND Kaliumverlust."
+      ], titel: "Natrium hinein, Kalium hinaus – warum das gekoppelt ist" },
       { ul: [
         "Blockiert wird das durch Amilorid, Triamteren (ENaC) und Spironolacton/Eplerenon (Mineralokortikoidrezeptor) – ==und durch das Antibiotikum Trimethoprim (wirkt wie Amilorid) → Hyperkaliämie==.",
         "**Wasser:** ADH → V2-Rezeptor → cAMP → **Aquaporin-2**-Kanäle werden in die Lumenseite eingebaut; auf der Blutseite verlässt das Wasser die Zelle über Aquaporin-3/-4 (Pearce et al. 2015)."
@@ -541,6 +545,12 @@
         "**Titrierbare Säure:** Abgegebene Säure wird im Urin v.a. an Phosphat gebunden. Die Menge ist durch die Phosphatausscheidung begrenzt.",
         "**Ammonium:** Im proximalen Tubulus entstehen aus Glutamin Ammonium und ein neues Bicarbonat. Im Sammelrohr wird Ammoniak mit abgegebener Säure als Ammonium im Urin 'gefangen'. ==Dieser Weg ist anpassungsfähig und kann bei chronischer Azidose um ein Vielfaches gesteigert werden.=="
       ] },
+      { kette: [
+        "Die proximale Tubuluszelle baut die Aminosäure Glutamin ab → dabei entstehen zwei Ammonium (NH₄⁺) UND zwei neue Bicarbonat.",
+        "Das neue Bicarbonat gibt die Zelle ins Blut ab – das ist der eigentliche Gewinn an Base.",
+        "Das Ammonium wird ins Tubuluslumen geschleust und mit dem Harn ausgeschieden.",
+        "==Der Clou: Das Bicarbonat zählt nur als Netto-Gewinn, wenn das Ammonium den Körper wirklich verlässt. Bliebe es im Körper, würde die Leber es wieder zu Harnstoff verarbeiten und dabei genau dieses Bicarbonat verbrauchen.=="
+      ], titel: "Warum Ammonium-Ausscheidung neues Bicarbonat liefert" },
       { formel: "Netto-Säureausscheidung = Ammonium + titrierbare Säure − ausgeschiedenes Bicarbonat", erkl: "Der Urin-pH kann bis auf ca. 4,5 sinken." },
       { h: "Urin-Anionenlücke" },
       "Wozu man das braucht: Bei einer Azidose mit normaler Anionenlücke im Blut (hyperchlorämisch) beantwortet die Urin-Anionenlücke die Frage ==„scheidet die Niere genug Säure (Ammonium) aus oder nicht?“== – und trennt damit eine Darmursache (z.B. Durchfall) von einer renal-tubulären Azidose. Man schätzt damit indirekt das nicht messbare Urin-Ammonium.",
