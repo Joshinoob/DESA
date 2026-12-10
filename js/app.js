@@ -999,8 +999,26 @@
     const zeich = (w.zeichnen || []).filter(function (id) { return !zst[id] || zeichnenStatus(id, zst).faellig; });
     const fall = function (id) { return (window.FAELLE || []).find(function (f) { return f.id === id; }); };
     const zObj = function (id) { return (window.ZEICHNEN || []).find(function (z) { return z.id === id; }); };
-    // Klinische Teilgebiete dieser Woche, die noch nicht bearbeitet sind (Geburtshilfe, Kinder, Notfall …).
-    const themen = (w.themen || []).map(function (tt) { return themaInfo(tt[0], tt[1]); }).filter(function (x) { return !themaBearbeitet(x.mod, x.sub); });
+    // Klinische Teilgebiete (Geburtshilfe, Kinder, Notfall, Leitlinien …), die noch nicht bearbeitet sind.
+    // In Phase 1 werden sie – wie die Kapitel – aus der aktuellen UND den folgenden Phase-1-Wochen
+    // zusammengezogen (abgehakte raus, dedupliziert). So geht keine vorgezogene Leitlinie verloren,
+    // wenn eine Kalenderwoche umklappt, bevor alle Decks bearbeitet sind.
+    let themenQuelle;
+    if (info && w.phase === 1 && Lp && Lp.wochen) {
+      // Ab der ersten Phase-1-Woche sammeln (nicht erst ab der aktuellen), damit auch noch nicht
+      // bearbeitete Leitlinien aus früheren Wochen nachgeholt werden – wichtig, wenn mitten im Plan
+      // Inhalte ergänzt wurden. Bereits bearbeitete Decks werden unten herausgefiltert.
+      themenQuelle = [];
+      for (let wi = 0; wi < Lp.wochen.length; wi++) {
+        if (Lp.wochen[wi].phase !== 1) continue;
+        themenQuelle = themenQuelle.concat(Lp.wochen[wi].themen || []);
+      }
+    } else {
+      themenQuelle = w.themen || [];
+    }
+    const seenThema = {};
+    const themen = themenQuelle.map(function (tt) { return themaInfo(tt[0], tt[1]); })
+      .filter(function (x) { if (!x) return false; const k = x.mod + "/" + x.sub; if (seenThema[k]) return false; seenThema[k] = 1; return !themaBearbeitet(x.mod, x.sub); });
     const deckStep = function (x, optional) {
       return { typ: "deck", ziel: x.key, mod: x.mod, sub: x.sub, href: x.href, min: 15, optional: optional,
         titel: (optional ? "Wenn Zeit ist: Karten " : "Karten: ") + x.titel, text: x.modTitel + " – " + x.count + " Fragen zum Teilgebiet" };
