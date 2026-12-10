@@ -481,6 +481,7 @@
         ["Störung zeigt sich als", "Hypo- oder Hypernatriämie", "Volumenmangel oder Ödeme"]
       ] } },
       "==Die Natriumkonzentration zeigt also das Verhältnis von Natrium zu Wasser, nicht die Natriummenge. Die Natriummenge bestimmt das Volumen außerhalb der Zellen.==",
+      "Konkret – denk an einen Eimer Salzwasser: Die ==Konzentration== (wie salzig) hängt vom Verhältnis Salz zu Wasser ab, die ==Menge im Eimer== (wie voll) von der Salzmenge. Beides ist unabhängig: Ein Patient mit Herzinsuffizienz kann überwässert (Ödeme, viel Volumen) UND gleichzeitig hyponatriäm (zu verdünnt) sein, weil er noch mehr Wasser als Salz zurückhält. Ein exsikkierter Patient kann dagegen ein völlig normales Serum-Natrium haben. ==Deshalb immer zwei getrennte Fragen stellen: „Wie konzentriert?“ (Natrium) und „Wie viel Volumen?“ (Ödeme/Exsikkose).==",
       { h: "Steuerung des antidiuretischen Hormons (ADH)" },
       "ADH wird ab einer Osmolalität von ca. **280–285 mosmol/kg** ausgeschüttet und reagiert schon auf Änderungen von 1–2 %. **Andere Reize können das übersteuern:** relevanter Volumenmangel oder Blutdruckabfall, Übelkeit, Schmerz, Stress, Operation, Hypoxie, Hyperkapnie sowie Medikamente (z.B. Carbamazepin, Serotonin-Wiederaufnahmehemmer, Cyclophosphamid).",
       { kette: [
