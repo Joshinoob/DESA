@@ -79,6 +79,13 @@
       ], titel: "Plättchenpfropf" },
       "Angriffspunkte: **ASS** (hemmt Cyclooxygenase-1 irreversibel → kein Thromboxan, Wirkung für die Lebensdauer der Plättchen, ca. 7–10 Tage), **P2Y12-Hemmer** (Clopidogrel, Prasugrel, Ticagrelor – ADP-Rezeptor), **GPIIb/IIIa-Antagonisten** (Tirofiban, Eptifibatid).",
       { h: "Zellbasiertes Modell der Gerinnung" },
+      { kette: [
+        "Initiation – der Funke: An der Verletzung liegt Tissue Factor (TF) frei. TF + Faktor VIIa aktivieren die Faktoren X und IX → es entsteht nur eine ==winzige== Menge Thrombin (viel zu wenig, um ein Gerinnsel zu bilden).",
+        "Wozu die kleine Menge? Dieses erste Thrombin ist kein Baustoff, sondern ein ==Signal==: Es aktiviert die Blutplättchen und schaltet die Verstärker-Faktoren V, VIII und XI an (den Faktor VIII gibt dabei der von-Willebrand-Faktor frei).",
+        "Amplifikation – auf der Plättchenoberfläche: Die aktivierten Plättchen kehren negativ geladene Phospholipide nach außen und bieten so eine „Bühne“, auf der sich die aktivierten Faktoren mit Calcium zu Komplexen zusammensetzen.",
+        "Propagation – die Explosion: Auf dieser Bühne bilden sich die Tenase (IXa + VIIIa, aktiviert massenhaft X) und die Prothrombinase (Xa + Va) → jetzt entsteht schlagartig sehr viel Thrombin (der „Burst“).",
+        "==Ergebnis: Der Thrombin-Burst macht aus Fibrinogen Fibrin, Faktor XIIIa vernetzt es quer → festes Gerinnsel. Der Clou: Ein winziger Funke verstärkt sich selbst zur Explosion – aber nur dort, wo TF und Plättchen zusammentreffen, sodass die Gerinnung örtlich begrenzt bleibt.=="
+      ], titel: "Warum erst ein Funke, dann eine Explosion" },
       { table: { head: ["Phase", "Ort", "Was passiert"], rows: [
         ["Initiation", "Tissue-Factor-tragende Zellen (Fibroblasten, Monozyten)", "TF + Faktor VIIa aktiviert X und IX → kleine Menge Thrombin"],
         ["Amplifikation", "Thrombozytenoberfläche", "Thrombin aktiviert Plättchen und Faktoren V, VIII, XI; vWF gibt Faktor VIII frei"],
