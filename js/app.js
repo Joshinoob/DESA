@@ -782,6 +782,20 @@
 
   function renderFocusPage() {
     const focus = getFocusData();
+    const reports = loadReports();
+    const reportsHtml =
+      (reports.length === 0 ?
+        '<p class="muted">Keine offenen Meldungen. Über „⚑ Fehler melden“ und „? Nicht verstanden“ landen deine Fragen hier – nach der Überarbeitung kannst du sie einzeln löschen.</p>' :
+        '<p class="muted">Deine gemeldeten Fragen und Fehler, gesammelt. Nachdem die Stelle überarbeitet wurde, hier mit „Erledigt“ löschen. (Kopieren/Export unter „Fortschritt → Meldungen“.)</p>' +
+        '<ul class="gap-list">' +
+        reports.map(function (r, i) {
+          return '<li class="gap-item"><span><strong>' + escapeHtml(r.kontext || r.id) + "</strong>" +
+            (r.text ? " — " + escapeHtml(r.text) : "") +
+            '<span class="gap-source"> — ' + (r.typ === "unklar" ? "nicht verstanden" : "Fehler") + ", " + new Date(r.datum).toLocaleDateString("de-DE") + "</span></span>" +
+            '<button class="btn btn-sm btn-secondary" data-del-report-fokus="' + i + '">Erledigt</button></li>';
+        }).join("") +
+        "</ul>" +
+        (gemeldeteKarten().length ? '<div class="cta-row"><a class="btn btn-sm btn-secondary" href="#/learn-session/all/mehr-meldung">Gemeldete Stellen üben</a></div>' : ""));
     const difficultHtml =
       (focus.difficultCards.length === 0 ?
         '<p class="muted">Aktuell keine Karte mit „Nochmal" oder „Schwer" bewertet — guter Stand!</p>' :
@@ -811,6 +825,7 @@
       '<main class="container narrow">' +
       '<a class="back-link" href="#/dashboard">← Zum Dashboard</a>' +
       "<h1>Schwierige Karten &amp; Wissenslücken</h1>" +
+      "<h2>Gemeldete Fragen &amp; Fehler (" + reports.length + ")</h2>" + reportsHtml +
       "<h2>Schwierige Karten (" + focus.difficultCards.length + ")</h2>" + difficultHtml +
       "<h2>Falsch beantwortete Testfragen (" + wrongQuestions().length + ")</h2>" +
       (wrongQuestions().length ? '<p class="muted">Werden nach richtiger Antwort automatisch aus der Liste entfernt.</p><div class="cta-row"><a class="btn btn-sm btn-secondary" href="#/test-session/fehler-all">Fehlertraining starten</a></div>' : '<p class="muted">Keine offenen Fehler aus Tests.</p>') +
@@ -820,6 +835,14 @@
     document.querySelectorAll("[data-remove-gap]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         window.SRS.removeGap(btn.getAttribute("data-remove-gap"));
+        renderFocusPage();
+      });
+    });
+    document.querySelectorAll("[data-del-report-fokus]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const l = loadReports();
+        l.splice(parseInt(btn.getAttribute("data-del-report-fokus"), 10), 1);
+        saveReports(l);
         renderFocusPage();
       });
     });
