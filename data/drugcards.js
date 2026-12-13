@@ -1477,6 +1477,25 @@
     }
   },
   {
+    id: "fc-drug-xipamid",
+    module: "pharmakologie",
+    subtopic: "medikamenten-steckbriefe",
+    front: "Steckbrief: Xipamid",
+    profile: {
+      klasse: "Thiazidartiges Diuretikum (Sulfonamid-Derivat, „thiazide-like“) – kein echtes Benzothiadiazin",
+      mechanismus: "Hemmt den Natrium-Chlorid-Cotransporter (NCC) im distalen Tubulus → verminderte NaCl-Rückresorption → Natriurese und Diurese; gleicher Angriffspunkt wie die klassischen Thiazide. Wichtiger Unterschied: wirkt überwiegend von der Blutseite (weniger abhängig von der tubulären Sekretion) und bleibt daher – wie Metolazon – ==auch bei eingeschränkter Nierenfunktion (bis grob GFR < 30 ml/min) wirksam==, wo Hydrochlorothiazid versagt",
+      indikation: "Arterielle Hypertonie, Ödeme kardialer/renaler/hepatischer Genese; Alternative zum Thiazid bei eingeschränkter Nierenfunktion; Kombination mit Schleifendiuretikum zur sequenziellen Nephronblockade",
+      dosierung: "Oral 1x morgens; Hypertonie 10–20 mg/d; Ödeme 20–40 mg/d, bei Niereninsuffizienz bis 80 mg/d – einschleichen und nach Wirkung/Elektrolyten titrieren",
+      pharmakokinetik: "Wirkeintritt oral ~1 h · Wirkdauer ~12–24 h (1x tägliche Gabe) · HWZ ~5–8 h · hohe Plasmaproteinbindung · hepatische Metabolisierung, renale und biliäre Elimination",
+      nebenwirkungen: "Hypokaliämie, Hyponatriämie, Hypomagnesiämie, metabolische Alkalose, Hyperurikämie (Gichtanfall), Hyperglykämie, Hyperlipidämie, verminderte Calciumausscheidung (Hyperkalzämie möglich), Exsikkose/orthostatische Hypotonie; selten Sulfonamid-Allergie, Fotosensibilität",
+      kontraindikationen: "Schwere Niereninsuffizienz mit Anurie, schwere Leberinsuffizienz/hepatische Enzephalopathie, therapierefraktäre Hypokaliämie/Hyponatriämie, Hyperkalzämie, Sulfonamid-Überempfindlichkeit; Schwangerschaft/Stillzeit (relativ)",
+      interaktionen: "Verstärkte Hypokaliämie mit Kortikoiden/Laxanzien/anderen Kaliuretika → erhöhte Digitalistoxizität und QT-/Torsade-Risiko; ==erhöhte Lithiumspiegel (verminderte renale Clearance)==; NSAR schwächen die Wirkung und erhöhen die Nephrotoxizität; additive Hypotonie mit anderen Antihypertensiva",
+      antidot: "Keines (Volumen- und Elektrolytausgleich, v.a. Kalium/Natrium)",
+      cave: "Thiazidartig wie Chlortalidon, Indapamid und Metolazon – gleicher Wirkort (NCC) und gleiches Nebenwirkungsprofil wie ein Thiazid, aber ==anders als Hydrochlorothiazid auch bei eingeschränkter GFR wirksam==. Hyponatriämie v.a. bei älteren Frauen; perioperativ meist am OP-Tag pausieren (Hypovolämie/Hypotonie), Kalium und Natrium kontrollieren",
+      quelle: "Fachinfo Aquaphor/Xipamid (fachinfo.de)"
+    }
+  },
+  {
     id: "fc-drug-mannitol",
     module: "pharmakologie",
     subtopic: "medikamenten-steckbriefe",
