@@ -211,9 +211,11 @@
   // Zeigt neutral, auf welcher (aktuell gültigen) Fassung eine Karte beruht (Daten: data/leitlinien_stand.js).
   const LEITLINIEN_STAND = window.LEITLINIEN_STAND || {};
   function standBadge(name) {
-    const st = name ? LEITLINIEN_STAND[name] : null;
-    if (!st || typeof st.stand !== "number") return "";
-    return '<div class="stand-badge stand-ok">Leitlinie: Fassung ' + st.stand + (st.hinweis ? " · " + escapeHtml(st.hinweis) : "") + "</div>";
+    if (!name) return "";
+    const st = LEITLINIEN_STAND[name];
+    const stand = st && typeof st.stand === "number" ? " · Fassung " + st.stand : "";
+    const hinweis = st && st.hinweis ? " · " + escapeHtml(st.hinweis) : "";
+    return '<div class="stand-badge stand-ok">Leitlinie: ' + escapeHtml(name) + stand + hinweis + "</div>";
   }
 
   // ---------- Fehler melden (nur lokal) ----------
