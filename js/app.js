@@ -785,10 +785,12 @@
   function renderFocusPage() {
     const focus = getFocusData();
     const reports = loadReports();
+    const gaps = focus.gaps || [];
+    const offeneAnzahl = reports.length + gaps.length;
     const reportsHtml =
-      (reports.length === 0 ?
-        '<p class="muted">Keine offenen Meldungen. Über „⚑ Fehler melden“ und „? Nicht verstanden“ landen deine Fragen hier – nach der Überarbeitung kannst du sie einzeln löschen.</p>' :
-        '<p class="muted">Deine gemeldeten Fragen und Fehler, gesammelt. Nachdem die Stelle überarbeitet wurde, hier mit „Erledigt“ löschen. (Kopieren/Export unter „Fortschritt → Meldungen“.)</p>' +
+      (offeneAnzahl === 0 ?
+        '<p class="muted">Keine offenen Punkte. Über „⚑ Fehler melden“, „? Nicht verstanden“ oder das Antippen unbekannter Begriffe landen deine Fragen hier – nach der Überarbeitung einzeln mit „Erledigt“ löschen.</p>' :
+        '<p class="muted">Deine gemeldeten Fragen, Fehler und nachgeschlagenen Begriffe – alles an einem Ort. Nach der Überarbeitung mit „Erledigt“ löschen, oder mit einem Klick alles für Claude kopieren.</p>' +
         '<ul class="gap-list">' +
         reports.map(function (r, i) {
           return '<li class="gap-item"><span><strong>' + escapeHtml(r.kontext || r.id) + "</strong>" +
@@ -796,8 +798,16 @@
             '<span class="gap-source"> — ' + (r.typ === "unklar" ? "nicht verstanden" : "Fehler") + ", " + new Date(r.datum).toLocaleDateString("de-DE") + "</span></span>" +
             '<button class="btn btn-sm btn-secondary" data-del-report-fokus="' + i + '">Erledigt</button></li>';
         }).join("") +
+        gaps.map(function (g) {
+          return '<li class="gap-item"><span><strong>' + escapeHtml(g.term) + "</strong>" +
+            '<span class="gap-source"> — nachgeschlagener Begriff' + (g.source ? ", aus: " + escapeHtml(g.source) : "") + "</span></span>" +
+            '<button class="btn btn-sm btn-secondary" data-remove-gap="' + escapeHtml(g.term) + '">Erledigt</button></li>';
+        }).join("") +
         "</ul>" +
-        (gemeldeteKarten().length ? '<div class="cta-row"><a class="btn btn-sm btn-secondary" href="#/learn-session/all/mehr-meldung">Gemeldete Stellen üben</a></div>' : ""));
+        '<div class="cta-row">' +
+        '<button class="btn btn-sm btn-primary" id="fokus-copy-claude">Alles für Claude kopieren</button>' +
+        (gemeldeteKarten().length ? '<a class="btn btn-sm btn-secondary" href="#/learn-session/all/mehr-meldung">Gemeldete Stellen üben</a>' : "") +
+        "</div>");
     const difficultHtml =
       (focus.difficultCards.length === 0 ?
         '<p class="muted">Aktuell keine Karte mit „Nochmal" oder „Schwer" bewertet — guter Stand!</p>' :
@@ -809,29 +819,15 @@
         "</ul>" +
         '<div class="cta-row"><a class="btn btn-sm btn-secondary" href="#/learn-session/difficult">Schwierige Karten üben</a></div>');
 
-    const gapsHtml =
-      (focus.gaps.length === 0 ?
-        '<p class="muted">Noch keine offenen Wissenslücken. Tippe/klicke beim Lernen ein unbekanntes Wort an — findet sich dazu keine Karte, landet der Begriff hier.</p>' :
-        '<p class="muted">Begriffe, die du markiert hast, zu denen es aber noch keine Karteikarte gibt.</p>' +
-        '<ul class="gap-list">' +
-        focus.gaps.map(function (g) {
-          return (
-            '<li class="gap-item"><span>' + escapeHtml(g.term) + (g.source ? '<span class="gap-source"> — aus: ' + escapeHtml(g.source) + "</span>" : "") + "</span>" +
-            '<button class="btn btn-sm btn-secondary" data-remove-gap="' + escapeHtml(g.term) + '">Erledigt</button></li>'
-          );
-        }).join("") +
-        "</ul>");
-
     app.innerHTML =
       nav("fokus") +
       '<main class="container narrow">' +
       '<a class="back-link" href="#/dashboard">← Zum Dashboard</a>' +
-      "<h1>Schwierige Karten &amp; Wissenslücken</h1>" +
-      "<h2>Gemeldete Fragen &amp; Fehler (" + reports.length + ")</h2>" + reportsHtml +
+      "<h1>Wissenslücken &amp; schwierige Karten</h1>" +
+      "<h2>Gemeldete Fragen, Fehler &amp; Wissenslücken (" + offeneAnzahl + ")</h2>" + reportsHtml +
       "<h2>Schwierige Karten (" + focus.difficultCards.length + ")</h2>" + difficultHtml +
       "<h2>Falsch beantwortete Testfragen (" + wrongQuestions().length + ")</h2>" +
       (wrongQuestions().length ? '<p class="muted">Werden nach richtiger Antwort automatisch aus der Liste entfernt.</p><div class="cta-row"><a class="btn btn-sm btn-secondary" href="#/test-session/fehler-all">Fehlertraining starten</a></div>' : '<p class="muted">Keine offenen Fehler aus Tests.</p>') +
-      "<h2>Wissenslücken (" + focus.gaps.length + ")</h2>" + gapsHtml +
       "</main>";
 
     document.querySelectorAll("[data-remove-gap]").forEach(function (btn) {
@@ -847,6 +843,30 @@
         saveReports(l);
         renderFocusPage();
       });
+    });
+    const copyClaude = document.getElementById("fokus-copy-claude");
+    if (copyClaude) copyClaude.addEventListener("click", function () {
+      const rs = loadReports();
+      let txt = rs.map(function (r, i) {
+        return (i + 1) + ". " + (r.typ === "unklar" ? "NICHT VERSTANDEN" : "FEHLER") + " [" + r.id + "] " + new Date(r.datum).toLocaleString("de-DE") +
+          "\n   Bezug: " + (r.kontext || "") + "\n   Meldung: " + (r.text || "");
+      }).join("\n\n");
+      if (focus.gaps && focus.gaps.length) {
+        txt += (txt ? "\n\n" : "") + "WISSENSLÜCKEN (nachgeschlagene Begriffe ohne Karte):\n" +
+          focus.gaps.map(function (g) { return "- " + g.term + (g.source ? " (aus: " + g.source + ")" : ""); }).join("\n");
+      }
+      if (!txt) { showToast("Nichts zu kopieren."); return; }
+      const done = function (ok) { showToast(ok ? "Kopiert – jetzt bei Claude einfügen." : "Konnte nicht automatisch kopieren. Nutze „Fortschritt → Meldungen“ zum Kopieren."); };
+      const fallback = function () {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          const ok = document.execCommand("copy"); ta.remove(); done(ok);
+        } catch (e) { done(false); }
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { done(true); }, fallback);
+      else fallback();
     });
   }
 
