@@ -531,6 +531,64 @@
   });
 
   CH.push({
+    id: "hyponatriaemie",
+    level: "Klinik",
+    title: "Hyponatriämie verstehen: fast immer zu viel Wasser",
+    leitfrage: "Warum senken so verschiedene Dinge – SIADH, wenig Essen, viel Bier, Herz-/Leberschwäche – alle das Natrium, und was heißt das fürs Handeln?",
+    einfach: "Ein niedriges Natrium bedeutet fast nie „zu wenig Salz“, sondern „zu viel Wasser“. Die Niere kann überschüssiges Wasser nur als Urin loswerden – und jeder Liter Urin braucht gelöste Teilchen zum Mittragen. Fehlen diese Teilchen (wenig Essen, viel Bier) oder hält ADH das Wasser fest (SIADH, Herzschwäche), bleibt Wasser im Körper und verdünnt das Blut. Darum hilft meist nicht Salz, sondern Wasser begrenzen.",
+    body: [
+      { h: "Die eine Grundregel" },
+      "==Ein niedriges Natrium heißt fast immer: zu viel Wasser im Verhältnis zum Salz – nicht zu wenig Salz.== Die eigentliche Frage ist deshalb: Warum wird das überschüssige Wasser nicht ausgeschieden?",
+      { h: "Wie die Niere Wasser loswird – und wann sie klemmt" },
+      { kette: [
+        "Schritt 1 – Wasser verlässt den Körper praktisch nur als Urin. Und Urin ist nie reines Wasser: Jeder Liter muss gelöste Teilchen (Osmole) „mittragen“.",
+        "Schritt 2 – Diese Teilchen (vor allem Harnstoff aus dem Eiweiß + Salze) fallen täglich an, ca. 600–900 mosmol – das ist das „Transportgut“ fürs Wasser.",
+        "Schritt 3 – Am stärksten verdünnen kann die Niere bis ca. 50 mosmol/kg. Dünner wird der Urin nicht – mehr Wasser pro Teilchen geht nicht.",
+        "Schritt 4 – Maximal ausscheidbares Wasser = Teilchen ÷ 50. Bei 600 mosmol also ca. 12 l/Tag.",
+        "==Schritt 5 – Fallen weniger Teilchen an (wenig Essen/Bier) ODER funktioniert das Verdünnen nicht (ADH zu hoch), sinkt diese Grenze. Trinkt man dann mehr, als die Niere loswird, bleibt Wasser im Körper → Natrium fällt.=="
+      ], titel: "Osmole sind das Transportgut fürs Wasser" },
+      { h: "Die vier typischen Wege zur Hyponatriämie" },
+      { table: { head: ["Weg", "Warum Wasser bleibt", "Beispiel", "Urin-Osmolalität"], rows: [
+        ["SIADH", "ADH zu hoch → Niere kann nicht verdünnen", "Tumor, Lunge, ZNS, OP/Schmerz, Medikamente", "konzentriert (> 100)"],
+        ["Wenig Teilchen", "zu wenig Osmole → Transportgut fehlt", "„Tea and Toast“ (alte, einseitige Kost), Bierpotomanie", "maximal verdünnt (< 100)"],
+        ["Primäre Polydipsie", "mehr getrunken als die maximale Wasserausscheidung", "psychiatrisch, extremes Trinken", "maximal verdünnt (< 100)"],
+        ["Niedriges „effektives“ Volumen", "ADH + Durst trotz Verdünnung angeschaltet", "Herzinsuffizienz, Leberzirrhose, Volumenmangel, Diuretika", "konzentriert (> 100)"]
+      ] } },
+      "==Merk-Trick – die Urin-Osmolalität trennt die Gruppen:== verdünnter Urin (< 100) = die Niere macht alles richtig, es wird nur zu viel oder zu teilchenarm getrunken; konzentrierter Urin (> 100) = ADH ist angetrieben (SIADH **oder** ein Volumenproblem). Den Rest trennt der Volumenstatus (Ödeme/Exsikkose).",
+      { h: "Das „wenig essen“-Beispiel Schritt für Schritt" },
+      { kette: [
+        "Eine alte Dame isst kaum – nur Tee und Toast → sehr wenig Eiweiß und Salz → nur ca. 250 mosmol Teilchen/Tag.",
+        "Maximal ausscheidbares Wasser = 250 ÷ 50 = ca. 5 l/Tag (statt normal ~12 l).",
+        "Sie trinkt aber „brav“ viel, z.B. 6 l → ca. 1 l Wasser kann die Niere nicht loswerden.",
+        "Dieses Wasser verdünnt das Blut → Natrium fällt, obwohl sie gar keinen Salzmangel hat.",
+        "==Therapie-Logik: nicht „mehr Salz“, sondern Wasser begrenzen + wieder normal essen (mehr Osmole → wieder mehr Transportwasser möglich).== Beim Biertrinker genauso: Bier = viel Wasser, fast keine Osmole."
+      ], titel: "Tea and Toast / Bierpotomanie" },
+      { falle: "„Niedriges Natrium = Salzmangel, also Kochsalz geben.“ – Meist falsch: Es ist ein Wasserüberschuss, nicht ein Salzdefizit. Nur beim echten Volumen-/Salzverlust (Erbrechen/Durchfall, Diuretika, zerebrales Salzverlustsyndrom) ist Salz- und Volumengabe richtig – dort ist der Urin-Natrium-Befund und der Volumenstatus der Schlüssel." }
+    ],
+    merke: [
+      "Hyponatriämie = Wasserüberschuss, selten Salzmangel.",
+      "Maximale Wasserausscheidung = Osmole/Tag ÷ 50 mosmol/kg (bei 600 → ~12 l).",
+      "Urin verdünnt (< 100): zu viel/teilchenarm getrunken (Polydipsie, Tea&Toast, Bier). Urin konzentriert (> 100): ADH-getrieben (SIADH oder Volumenproblem).",
+      "Tea&Toast/Bier: wenig Osmole → gedeckelte Wasserausscheidung → Therapie: Wasser begrenzen + normal essen."
+    ],
+    warum: [
+      { q: "Warum senkt viel Bier das Natrium, obwohl Bier kaum Salz enthält?", a: "Bier ist fast nur Wasser mit sehr wenig gelösten Teilchen. Es liefert kaum Osmole – und genau die braucht die Niere als „Transportgut“, um Wasser auszuscheiden. Dadurch sinkt die maximal mögliche Wasserausscheidung stark; die große Trinkmenge übersteigt sie → Wasser bleibt im Körper → Verdünnungshyponatriämie (Bierpotomanie)." },
+      { q: "Warum trennt die Urin-Osmolalität die Ursachen?", a: "Ein maximal verdünnter Urin (< 100 mosmol/kg) zeigt, dass ADH korrekt unterdrückt ist und die Niere Wasser so gut wie möglich ausscheidet – dann liegt es an der Zufuhr (zu viel Wasser oder zu wenig Osmole). Ein konzentrierter Urin (> 100) zeigt, dass ADH wirkt – entweder unangemessen (SIADH) oder angemessen bei niedrigem effektivem Volumen (Herz-/Leberinsuffizienz, Volumenmangel)." }
+    ],
+    klinik: [
+      "Erstdiagnostik bei Hyponatriämie: Volumenstatus (Ödeme/Exsikkose), Urin-Osmolalität und Urin-Natrium – diese drei ordnen Ursache und Therapie.",
+      "Tea-and-Toast und Bierpotomanie bessern sich oft schon durch normale Ernährung – dann besonders auf eine zu schnelle Natriumanhebung achten (Gefahr der osmotischen Demyelinisierung), weil mit der Nahrung plötzlich wieder viel Wasser ausgeschieden wird.",
+      "Grenzen der Korrekturgeschwindigkeit wie im Kapitel „Wasser- und Natriumhaushalt“: max. 10 mmol/l in den ersten 24 h."
+    ],
+    selbsttest: [
+      { q: "Spezialwissen Niere: Was bedeutet ein niedriges Serum-Natrium meistens – zu wenig Salz oder zu viel Wasser?", a: "Fast immer zu viel Wasser im Verhältnis zum Salz (Verdünnung), nicht ein Salzmangel. Die Leitfrage ist deshalb: Warum wird das überschüssige Wasser nicht ausgeschieden?" },
+      { q: "Spezialwissen Niere: Wie berechnet man grob die maximal ausscheidbare Wassermenge?", a: "Täglich anfallende Osmole geteilt durch die minimale Urin-Osmolalität (~50 mosmol/kg). Bei 600 mosmol/Tag also ca. 12 l/Tag. Weniger Osmole (wenig Essen/Bier) senken diese Grenze stark." },
+      { q: "Spezialwissen Niere: Wie trennt die Urin-Osmolalität die Hyponatriämie-Ursachen?", a: "Urin < 100 mosmol/kg (maximal verdünnt): ADH ist unterdrückt, die Niere scheidet Wasser korrekt aus → Ursache in der Zufuhr (primäre Polydipsie, Tea&Toast/Bier). Urin > 100: ADH wirkt → SIADH oder niedriges effektives Volumen (Herz-/Leberinsuffizienz, Volumenmangel, Diuretika)." },
+      { q: "Spezialwissen Niere: Warum verursachen „Tea and Toast“ und Bierpotomanie eine Hyponatriämie, und wie behandelt man sie?", a: "Sehr wenig Osmolzufuhr → die maximal ausscheidbare Wassermenge sinkt (z.B. auf ~5 l). Wird mehr getrunken, bleibt Wasser im Körper und verdünnt das Natrium. Therapie: Wasser begrenzen und wieder normal essen (mehr Osmole), nicht einfach Salz geben – und die Korrektur engmaschig überwachen." }
+    ]
+  });
+
+  CH.push({
     id: "saeurebasen",
     level: "System",
     title: "Säure-Basen-Regulation durch die Niere",

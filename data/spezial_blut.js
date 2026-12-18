@@ -71,14 +71,16 @@
     einfach: "Bei einer Verletzung bilden Blutplättchen zuerst einen lockeren Pfropf. Dann sorgt die Gerinnung dafür, dass ein festes Netz aus Fibrin entsteht. Das passiert auf der Oberfläche von Zellen in drei Schritten: Ein kleiner Startfunke, eine Verstärkung auf den Blutplättchen und dann eine Explosion der Thrombinbildung. Gegenspieler sorgen dafür, dass die Gerinnung auf den Ort der Verletzung begrenzt bleibt, und die Fibrinolyse löst das Gerinnsel später wieder auf.",
     body: [
       { h: "Primäre Hämostase" },
+      "**Ziel:** in Sekunden ein erstes **Pflaster aus Blutplättchen** auf das Leck kleben. Das hält noch nicht dicht, stoppt aber die gröbste Blutung – bis das feste Fibrinnetz der sekundären Hämostase nachkommt. Vier Schritte, immer dieselbe Logik: **kleben → festkleben → wecken → verkleben.**",
       { kette: [
-        "Gefäßverletzung → Vasokonstriktion, Kollagen liegt frei",
-        "Adhäsion: von-Willebrand-Faktor verbindet Kollagen mit Plättchen-GPIb (bei hoher Scherrate entscheidend)",
-        "Aktivierung: Formwandel, Freisetzung von ADP, Thromboxan A₂, Serotonin; negativ geladene Phospholipide nach außen",
-        "Aggregation: GPIIb/IIIa wird aktiv, Fibrinogen vernetzt Plättchen"
-      ], titel: "Plättchenpfropf" },
-      "Angriffspunkte: **ASS** (hemmt Cyclooxygenase-1 irreversibel → kein Thromboxan, Wirkung für die Lebensdauer der Plättchen, ca. 7–10 Tage), **P2Y12-Hemmer** (Clopidogrel, Prasugrel, Ticagrelor – ADP-Rezeptor), **GPIIb/IIIa-Antagonisten** (Tirofiban, Eptifibatid).",
+        "**Schritt 1 – Gefäß reagiert:** Die verletzte Arteriole verengt sich (Vasokonstriktion) → weniger Fluss, weniger Blutverlust. Unter dem abgerissenen Endothel liegt jetzt **Kollagen** frei – die Klebefläche.",
+        "**Schritt 2 – Adhäsion (ankleben):** Plättchen heften sich ans Kollagen. Im schnell strömenden Blut (hohe Scherkräfte in Arterien) würde der direkte Kontakt wegreißen – deshalb spannt der **von-Willebrand-Faktor (vWF)** ein „Klebeband“ zwischen Kollagen und dem Plättchen-Rezeptor **GPIb**. ==Fehlt vWF (von-Willebrand-Syndrom) oder GPIb (Bernard-Soulier), misslingt schon das Ankleben → Blutung.==",
+        "**Schritt 3 – Aktivierung (wecken):** Der Kontakt „weckt“ das Plättchen: Es wird kugelig mit Ausläufern (viel mehr Oberfläche), schüttet Lockstoffe aus – **ADP, Thromboxan A₂, Serotonin** – die weitere Plättchen herbeirufen, und kehrt **negativ geladene Phospholipide** nach außen (die werden gleich die Bühne der Gerinnung, s.u.).",
+        "**Schritt 4 – Aggregation (verkleben):** Jetzt klappt der Rezeptor **GPIIb/IIIa** in die aktive Form. **Fibrinogen** hängt sich wie eine Brücke zwischen die GPIIb/IIIa zweier Plättchen → sie verkleben zum Pfropf. ==GPIIb/IIIa-Defekt = Glanzmann-Thrombasthenie.=="
+      ], titel: "Der Plättchenpfropf in 4 Schritten" },
+      "**Angriffspunkte der Plättchenhemmer (jeweils ein Schritt):** **ASS** blockiert die Cyclooxygenase-1 **irreversibel** → kein Thromboxan A₂ (Schritt 3); weil Plättchen keinen Zellkern haben, hält das für ihre ganze Lebensdauer (ca. 7–10 Tage). **P2Y12-Hemmer** (Clopidogrel, Prasugrel, Ticagrelor) blockieren den **ADP**-Rezeptor (Schritt 3). **GPIIb/IIIa-Antagonisten** (Tirofiban, Eptifibatid) blockieren das Verkleben direkt (Schritt 4).",
       { h: "Zellbasiertes Modell der Gerinnung" },
+      "**Warum ein neues Modell?** Die alte „Kaskade“ (intrinsisch/extrinsisch) erklärt die **Labortests**, aber nicht den Körper. Dort laufen die Schritte nicht frei im Plasma, sondern **auf Zelloberflächen** – und genau das macht die Gerinnung zugleich **schnell** (lawinenartig) und **örtlich begrenzt** (nur dort, wo die Oberflächen sind). ==Merkbild: Ein Streichholz zündet nicht gleich das ganze Haus – es zündet erst einen Anzünder (die Plättchen-Bühne), und der lässt das Feuer explodieren.==",
       { kette: [
         "Initiation – der Funke: An der Verletzung liegt Tissue Factor (TF) frei. TF + Faktor VIIa aktivieren die Faktoren X und IX → es entsteht nur eine ==winzige== Menge Thrombin (viel zu wenig, um ein Gerinnsel zu bilden).",
         "Wozu die kleine Menge? Dieses erste Thrombin ist kein Baustoff, sondern ein ==Signal==: Es aktiviert die Blutplättchen und schaltet die Verstärker-Faktoren V, VIII und XI an (den Faktor VIII gibt dabei der von-Willebrand-Faktor frei).",
@@ -91,7 +93,8 @@
         ["Amplifikation", "Thrombozytenoberfläche", "Thrombin aktiviert Plättchen und Faktoren V, VIII, XI; vWF gibt Faktor VIII frei"],
         ["Propagation", "Aktivierte Thrombozyten", "Tenase (IXa + VIIIa) und Prothrombinase (Xa + Va) → Thrombin-'Burst' → Fibrin"]
       ] } },
-      "Calcium (Faktor IV) ist für mehrere Schritte nötig. ==Faktor XIII vernetzt das Fibrin am Ende quer und macht das Gerinnsel stabil.== Die Laborkaskade (Quick = extrinsisch + gemeinsam, aPTT = intrinsisch + gemeinsam) beschreibt Reagenzglas-Bedingungen ohne Zellen – nützlich für Tests, aber nicht für die Physiologie: Faktor-XII-Mangel verlängert die aPTT stark, verursacht aber keine Blutungen.",
+      "==So greifen beide Teile ineinander:== Die **Plättchen** aus der primären Hämostase liefern die **Bühne** (die nach außen gekehrten negativen Phospholipide + Calcium), auf der die Propagation den Thrombin-Burst zündet. ==Ohne Plättchen keine Bühne, ohne Bühne kein Burst – deshalb bluten auch schwere Thrombozytopenien, nicht nur Faktorenmängel.==",
+      "Calcium (Faktor IV) ist für mehrere Schritte nötig. ==Faktor XIII vernetzt das Fibrin am Ende quer und macht das Gerinnsel stabil== (vorher ist es nur locker zusammengesteckt). Die **Laborkaskade** (Quick/INR = extrinsisch + gemeinsam, aPTT = intrinsisch + gemeinsam) beschreibt Reagenzglas-Bedingungen **ohne Zellen** – nützlich für Tests, aber nicht für die Physiologie: Ein Faktor-XII-Mangel verlängert die aPTT stark, verursacht aber **keine** Blutungen (weil der Körper über Tissue Factor startet, nicht über Faktor XII).",
       { h: "Natürliche Gerinnungshemmer" },
       { ul: [
         "**Antithrombin**: hemmt Thrombin, Xa (und andere) – Heparin beschleunigt dies ca. 1000-fach.",
@@ -129,7 +132,9 @@
       { q: "Spezialwissen Blut: Nenne die drei Phasen des zellbasierten Gerinnungsmodells.", a: "Initiation (TF-tragende Zellen, TF-VIIa → wenig Thrombin), Amplifikation (Thrombozytenaktivierung, Aktivierung von V, VIII, XI), Propagation (Tenase/Prothrombinase auf Plättchen → Thrombin-Burst)." },
       { q: "Spezialwissen Blut: Welche natürlichen Gerinnungshemmer gibt es?", a: "Antithrombin, Protein C/S (mit Thrombomodulin), TFPI; Endothel mit NO, Prostacyclin und Glykokalyx." },
       { q: "Spezialwissen Blut: Wie wirkt Tranexamsäure?", a: "Sie blockiert die Lysin-Bindungsstellen von Plasminogen, sodass es nicht an Fibrin binden und nicht zu Plasmin aktiviert werden kann." },
-      { q: "Spezialwissen Blut: Welche Aufgabe hat Faktor XIII?", a: "Er vernetzt Fibrin kovalent und stabilisiert so das Gerinnsel (Mangel: Nachblutungen bei normalen Standardtests)." }
+      { q: "Spezialwissen Blut: Welche Aufgabe hat Faktor XIII?", a: "Er vernetzt Fibrin kovalent und stabilisiert so das Gerinnsel (Mangel: Nachblutungen bei normalen Standardtests)." },
+      { q: "Spezialwissen Blut: Ordne die Plättchendefekte dem gestörten Schritt zu (von-Willebrand-Syndrom, Bernard-Soulier, Glanzmann-Thrombasthenie).", a: "Von-Willebrand-Syndrom und Bernard-Soulier (GPIb-Defekt) stören die ADHÄSION (Ankleben über vWF–GPIb). Glanzmann-Thrombasthenie (GPIIb/IIIa-Defekt) stört die AGGREGATION (Verkleben über Fibrinogen-Brücken)." },
+      { q: "Spezialwissen Blut: Warum bluten schwere Thrombozytopenien, obwohl alle Gerinnungsfaktoren normal sind?", a: "Die aktivierten Thrombozyten liefern mit ihren nach außen gekehrten negativen Phospholipiden die Oberfläche („Bühne“), auf der sich Tenase und Prothrombinase zusammensetzen. Ohne genügend Plättchen fehlt diese Bühne → der Thrombin-Burst (Propagation) bleibt aus, trotz normaler Faktoren." }
     ]
   });
 
