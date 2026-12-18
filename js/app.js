@@ -951,6 +951,20 @@
     const ch = o ? o.chapters.find(function (c) { return c.id === kap; }) : null;
     return ch ? { titel: ch.title, organ: o.title, href: "#/spezial-kapitel/" + organ + "/" + kap, key: organ + "/" + kap } : null;
   }
+  // Das nächste noch nicht verstandene Kapitel – organübergreifend und in sinnvoller
+  // Reihenfolge: zuerst die im Lernplan eingeplanten (Plan-Reihenfolge), danach alle
+  // übrigen Spezialwissen-Kapitel. So kann man sich mit einem Klick Kapitel für Kapitel
+  // durch den ganzen Stoff arbeiten, ohne selbst suchen zu müssen.
+  function naechstesOffenesKapitel(excludeKey) {
+    const gelesen = window.SRS.loadLearnedSpezial();
+    const seen = {}, liste = [];
+    if (window.LERNPLAN) window.LERNPLAN.wochen.forEach(function (w) {
+      (w.kapitel || []).forEach(function (k) { const key = k[0] + "/" + k[1]; if (!seen[key]) { seen[key] = 1; liste.push(key); } });
+    });
+    SPEZIAL.forEach(function (o) { o.chapters.forEach(function (c) { const key = o.id + "/" + c.id; if (!seen[key]) { seen[key] = 1; liste.push(key); } }); });
+    const nextKey = liste.find(function (key) { return key !== excludeKey && gelesen.indexOf(key) === -1; });
+    return nextKey ? kapitelInfo(nextKey.split("/")[0], nextKey.split("/")[1]) : null;
+  }
   // Klinisches Karten-Teilgebiet (z.B. Geburtshilfe): Titel, Link zum Kartenstapel, Kartenzahl.
   function themaInfo(mod, sub) {
     const count = FLASHCARDS.filter(function (c) { return c.module === mod && c.subtopic === sub; }).length;
@@ -3236,11 +3250,21 @@
         "</div></div>"
       );
     }).join("");
+    const gesamtKap = SPEZIAL.reduce(function (n, o) { return n + o.chapters.length; }, 0);
+    const offen = naechstesOffenesKapitel(null);
+    const weiterBox =
+      '<div class="sw-box sw-einfach">' +
+      '<div class="sw-box-title">Einfach weiterlernen</div>' +
+      '<p>' + read.length + " / " + gesamtKap + " Kapitel verstanden." +
+      (offen ? " Du musst nichts suchen – ein Klick bringt dich zum nächsten offenen Kapitel, danach immer gleich zum übernächsten." : " Alle Kapitel sind abgehakt – stark! 🎉") + "</p>" +
+      (offen ? '<div class="cta-row"><a class="btn btn-primary" href="' + offen.href + '">Nächstes offenes Kapitel: ' + escapeHtml(offen.titel) + " →</a></div>" : "") +
+      "</div>";
     app.innerHTML =
       nav("spezial") +
       '<main class="container narrow">' +
       "<h1>Spezialwissen</h1>" +
       '<p class="muted">' + spezialInline(method.intro || "") + "</p>" +
+      weiterBox +
       organsHtml +
       '<details class="sw-method"><summary><strong>So lernst du hier am wirksamsten</strong></summary>' +
       '<ol class="sw-list">' + method.steps.map(function (st) { return "<li>" + spezialInline(st) + "</li>"; }).join("") + "</ol>" +
@@ -3288,6 +3312,7 @@
     const isRead = window.SRS.loadLearnedSpezial().indexOf(key) !== -1;
     const prev = o.chapters[idx - 1];
     const next = o.chapters[idx + 1];
+    const offen = naechstesOffenesKapitel(key);
     const chapterCards = spezialCards(o.id, ch.id);
 
     const warumHtml = (ch.warum || []).map(function (w) {
@@ -3325,7 +3350,9 @@
       "</div>" +
       '<div class="cta-row sw-nav">' +
       (prev ? '<a class="btn btn-sm btn-secondary" href="#/spezial-kapitel/' + o.id + "/" + prev.id + '">← ' + escapeHtml(prev.title) + "</a>" : "") +
-      (next ? '<a class="btn btn-sm btn-primary" href="#/spezial-kapitel/' + o.id + "/" + next.id + '">' + escapeHtml(next.title) + " →</a>" : '<a class="btn btn-sm btn-primary" href="#/spezial-organ/' + o.id + '">Zur Kapitelübersicht</a>') +
+      (next ? '<a class="btn btn-sm btn-primary" href="#/spezial-kapitel/' + o.id + "/" + next.id + '">' + escapeHtml(next.title) + " →</a>"
+        : offen ? '<a class="btn btn-sm btn-primary" href="' + offen.href + '">Nächstes offenes Kapitel: ' + escapeHtml(offen.titel) + " →</a>"
+        : '<a class="btn btn-sm btn-primary" href="#/spezial-organ/' + o.id + '">Zur Kapitelübersicht</a>') +
       "</div>" +
       "</main>";
 
@@ -3341,6 +3368,13 @@
       const btn = document.getElementById("sw-mark-read");
       btn.textContent = nowRead ? "✓ Verstanden" : "Verstanden – abhaken";
       btn.className = "btn " + (nowRead ? "btn-primary" : "btn-secondary");
+      // Beim Abhaken automatisch zum nächsten noch offenen Kapitel springen (organübergreifend),
+      // damit man sich ohne Suchen Kapitel für Kapitel durcharbeiten kann.
+      if (nowRead) {
+        const weiter = naechstesOffenesKapitel(key);
+        if (weiter) { showToast("Weiter: " + weiter.titel); location.hash = weiter.href.replace(/^#/, ""); window.scrollTo(0, 0); }
+        else showToast("Geschafft – alle Kapitel sind abgehakt! 🎉");
+      }
     });
   }
 
