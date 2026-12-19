@@ -21,6 +21,21 @@
   const SOE_SCENARIOS = window.SOE_SCENARIOS || [];
   let progress = window.SRS.loadProgress();
 
+  // Einmaliger Reset (genau einmal pro Gerät): Die 7 Spezial-Vertiefungen wurden beim Einführen
+  // der durchgehenden Kapitel-Kette teils schon mit abgehakt, obwohl sie noch nicht bewusst gelernt
+  // wurden. Hier werden genau diese – sofern aktuell als „verstanden“ markiert – wieder auf „offen“
+  // gesetzt, damit sie normal durchgearbeitet werden können. Andere Kapitel bleiben unberührt.
+  (function resetSpezialVertiefung7() {
+    const FLAG = "desa_reset_spezial7_v1";
+    try { if (localStorage.getItem(FLAG)) return; } catch (e) { return; }
+    const keys = ["herz/ekg-infarkt", "herz/lebensalter", "lunge/umwelt", "lunge/lebensalter", "saeurebasen/stewart", "niere/lebensalter", "gehirn/schutz"];
+    try {
+      const gelesen = window.SRS.loadLearnedSpezial();
+      keys.forEach(function (k) { if (gelesen.indexOf(k) !== -1) window.SRS.toggleLearnedSpezial(k); });
+      localStorage.setItem(FLAG, "1");
+    } catch (e) { /* Speicher blockiert – dann bleibt der Stand unverändert */ }
+  })();
+
   // Prüft, ob localStorage tatsächlich funktioniert (nicht nur vorhanden ist) —
   // in Safari im privaten Modus oder mit "Cookies blockieren" wirft setItem einen
   // Fehler, oder Werte werden gar nicht erst persistiert. srs.js schluckt solche
