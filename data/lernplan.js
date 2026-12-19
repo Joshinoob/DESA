@@ -1,7 +1,7 @@
 // Persönlicher Lernplan bis zu den beiden Prüfungen bei rund 1 Stunde pro Tag.
-// Zwei Ziele: (1) bis zur Facharztprüfung am 20.01.2027 alle Organsysteme UND die wichtigsten Leitlinien
-// einmal durchgearbeitet und verstanden – dafür werden wenige Physiologie-Teilbereiche (z.B. Organe im
-// Lebensalter, Stewart-Ansatz, Neuroprotektion) bewusst etwas später nachgeholt (Phase 2, SOE 1);
+// Zwei Ziele: (1) bis zur Facharztprüfung am 20.01.2027 ALLE Organkapitel (auch die Spezial-Vertiefungen
+// wie Organe im Lebensalter, Stewart-Ansatz, Neuroprotektion, EKG-Infarkt, Höhe/Tauchen) UND die wichtigsten
+// Leitlinien einmal durchgearbeitet und verstanden;
 // (2) danach Anwenden im Prüfungsformat und Simulation, mit 3 Wochen Puffer vor der mündlichen EDAIC (DESA)
 // am 09./10.04.2027. Aufbau nach Lernforschung: verteiltes Wiederholen (Karten täglich), Abrufüben (Selbsttest,
 // Fälle, laut erklären), Selbsterklären und Zeichnen. Phase 1 Verstehen (intensiv, ca. 2 Kapitel/Tag bis zum
@@ -57,19 +57,19 @@ window.LERNPLAN = {
       zeichnen: ["z-tof"], faelle: ["fall-zirrhose-notfall", "fall-leberresektion"], partner: null,
       hinweis: "Muskelrelaxometrie, Leber (Biotransformation, Synthese von Gerinnungsfaktoren) und Hämostase. Dazu Muskelrelaxanzien, Regionalanästhesie, die Kinderanästhesie (APAGBI-Leitlinie) und – als spezielle Chirurgie (Teil 3) – die Leberresektion mit Gerinnungsmanagement." },
     { titel: "Blut & Gerinnung II + Hormone – letzte Themen vor dem Facharzt", phase: 1, meilenstein: "facharzt",
-      kapitel: [["blut", "gerinnungstests"], ["blut", "transfusion"], ["blut", "anaemie-pbm"], ["hormone", "prinzipien"], ["hormone", "stressantwort"], ["hormone", "nebenniere"], ["hormone", "schilddruese"], ["hormone", "glukose"]],
+      kapitel: [["blut", "gerinnungstests"], ["blut", "transfusion"], ["blut", "anaemie-pbm"], ["hormone", "prinzipien"], ["hormone", "stressantwort"], ["hormone", "nebenniere"], ["hormone", "schilddruese"], ["hormone", "glukose"], ["herz", "ekg-infarkt"], ["herz", "lebensalter"], ["lunge", "umwelt"], ["lunge", "lebensalter"], ["saeurebasen", "stewart"], ["niere", "lebensalter"], ["gehirn", "schutz"]],
       themen: [["periop-sicherheit-ethik", "gerinnung-transfusion"], ["pharmakologie", "hypnotika"], ["pharmakologie", "opioide"], ["allgemeinanaesthesie", "narkosefuehrung"]],
       zeichnen: ["z-rotem"], faelle: ["fall-polytrauma", "fall-phaeochromozytom"],
       partner: "Erste SOE-Simulation zum Üben des Ablaufs (ein Szenario, 10 + 25 min), wenn vor dem Facharzt Zeit bleibt.",
-      hinweis: "Zielwoche: Bis zur Facharztprüfung am 20.01. sind alle Organthemen (bis auf wenige, bewusst nach hinten geschobene Teilbereiche) einmal durchgearbeitet – und die wichtigsten Leitlinien sind drin. Viskoelastische Tests (ROTEM), Transfusion, Hormon-/Stressantwort und die Narkoseführung (Awareness, Nüchternheit, Reversal, PONV) runden es ab. Spezielle Chirurgie (Teil 4): das Phäochromozytom passend zur Nebenniere – damit ist die abgespeckte spezielle Chirurgie vor dem Facharzt komplett." },
+      hinweis: "Zielwoche: Bis zur Facharztprüfung am 20.01. sind ALLE Organthemen einmal durchgearbeitet – auch die Spezial-Vertiefungen (EKG-Infarktlokalisation, Organe im Lebensalter, Höhe/Tauchen, Stewart-Ansatz, Neuroprotektion) – und die wichtigsten Leitlinien sind drin. Viskoelastische Tests (ROTEM), Transfusion, Hormon-/Stressantwort und die Narkoseführung (Awareness, Nüchternheit, Reversal, PONV) runden es ab. Spezielle Chirurgie (Teil 4): das Phäochromozytom passend zur Nebenniere – damit ist die abgespeckte spezielle Chirurgie vor dem Facharzt komplett." },
     // ---------- Phase 2: Anwenden im Prüfungsformat (DESA/SOE) + alle klinischen Teilgebiete ----------
-    { titel: "Anwenden: SOE 1 – Physiologie, Anatomie, Messtechnik (+ Nachholen)", phase: 2, soe: 1,
-      kapitel: [["herz", "ekg-infarkt"], ["herz", "lebensalter"], ["lunge", "umwelt"], ["lunge", "lebensalter"], ["saeurebasen", "stewart"], ["niere", "lebensalter"], ["gehirn", "schutz"]],
+    { titel: "Anwenden: SOE 1 – Physiologie, Anatomie, Messtechnik", phase: 2, soe: 1,
+      kapitel: [],
       themen: [["anatomie", "gefaesse-nerven"], ["physik-messtechnik", "gasgesetze"], ["physik-messtechnik", "ultraschall-echo"]],
       zeichnen: ["z-plexus", "z-ruecken", "z-ekg-infarkt"], faelle: ["fall-copd-hyperkapnie", "fall-aki-hyperkaliaemie"],
       links: [["#/soe", "Szenarien SOE 1"], ["#/soe-themen/1", "Pflichtfragen Anatomie"]],
       partner: "2× SOE-Simulation SOE 1 (Szenario + Pflichtfrage Anatomie).",
-      hinweis: "Jetzt sprechen statt lesen: jeden Tag eine Frage laut beantworten, dann mit der Musterantwort vergleichen. Facharzt geschafft – weiter Richtung DESA. Hier werden außerdem die vor dem Facharzt bewusst zurückgestellten Physiologie-Teilbereiche nachgeholt (EKG beim Infarkt, Organe im Lebensalter, Lunge in der Umwelt, Stewart-Ansatz, Neuroprotektion) – jetzt in Ruhe und mit Prüfungsbezug." },
+      hinweis: "Jetzt sprechen statt lesen: jeden Tag eine Frage laut beantworten, dann mit der Musterantwort vergleichen. Facharzt geschafft – weiter Richtung DESA. Die Organkapitel sind alle gelesen; hier geht es um das laute Anwenden im Prüfungsformat (Szenarien, Pflichtfragen Anatomie, Messtechnik)." },
     { titel: "Anwenden: SOE 2 – Pharmakologie und Messtechnik", phase: 2, soe: 2, kapitel: [],
       themen: [["pharmakologie", "inhalationsanaesthetika"], ["pharmakologie", "lokalanaesthetika"], ["pharmakologie", "pk-pd"], ["physik-messtechnik", "elektrische-sicherheit"], ["physik-messtechnik", "statistik-ebm"]],
       zeichnen: ["z-capno", "z-arterie", "z-pulsox"], faelle: ["fall-zirrhose-notfall"],
