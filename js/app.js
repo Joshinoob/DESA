@@ -1013,6 +1013,23 @@
     if (plan.thema[c.module + "/" + c.subtopic]) return 1;
     return 2;
   }
+  // Themen (module/subtopic), die bewusst erst NACH dem Facharzt (ab 01.02.2027) automatisch als
+  // neue Karten eingeplant werden – reiner DESA-/Breiten-Stoff, der für den Facharzt am 20.01.
+  // nachrangig ist. Vor dem Stichtag aus der automatischen Neu-Auswahl (Tagesplan, „Mehr lernen“,
+  // Dashboard-Zähler) ausgeblendet; über die direkte Themen-/Modulauswahl bleiben sie jederzeit
+  // manuell lernbar, und bereits gelernte Karten werden normal wiederholt.
+  const DESA_SPAETER = {
+    "spezielle-anaesthesie/transplantationsanaesthesie": 1,
+    "spezielle-anaesthesie/hno-augen-ambulant": 1,
+    "spezielle-anaesthesie/orthopaedie-gefaesschirurgie": 1,
+    "intensivmedizin/post-intensive-care-syndrom": 1,
+    "physik-messtechnik/statistik-ebm": 1
+  };
+  const DESA_SPAETER_AB = new Date("2027-02-01T00:00:00").getTime();
+  function facharztNeuFilter(cards) {
+    if (Date.now() >= DESA_SPAETER_AB) return cards;
+    return cards.filter(function (c) { return !DESA_SPAETER[c.module + "/" + c.subtopic]; });
+  }
   // Neue Karten so ordnen, dass zuerst Karten aus bereits bearbeiteten/eingeplanten Themen kommen.
   function neuKartenPriorisiert(fresh) {
     const gelesen = window.SRS.loadLearnedSpezial(), plan = geplantBisHeute();
@@ -1154,7 +1171,7 @@
   }
   function alleSchritte(t) {
     const due = window.SRS.getDueCards(FLASHCARDS, progress, "all").length;
-    const neu = Math.min(window.SRS.getNewCards(FLASHCARDS, progress, "all").length, 15);
+    const neu = Math.min(facharztNeuFilter(window.SRS.getNewCards(FLASHCARDS, progress, "all")).length, 15);
     return [{ typ: "karten", href: "#/learn-session/all/tag", min: 10, titel: "Karten wiederholen", text: (due ? due + " fällig" : neu + " neue") + " – bis zu 30 Karten (inkl. bis zu 15 neue), hält alles Gelernte frisch" }].concat(t.schritte);
   }
   function naechsterSchritt() {
@@ -1240,7 +1257,7 @@
   }
   function mehrKartenNeu() {
     // Neue Karten zuerst aus Themen, die du schon bearbeitet oder im Plan hattest.
-    return neuKartenPriorisiert(window.SRS.getNewCards(FLASHCARDS, progress, "all")).slice(0, 15);
+    return neuKartenPriorisiert(facharztNeuFilter(window.SRS.getNewCards(FLASHCARDS, progress, "all"))).slice(0, 15);
   }
   function mehrVorschlaege() {
     const t = tagesplan();
@@ -1359,7 +1376,7 @@
 
   function renderDashboard() {
     const totalDue = window.SRS.getDueCards(FLASHCARDS, progress, "all").length;
-    const totalNew = window.SRS.getNewCards(FLASHCARDS, progress, "all").length;
+    const totalNew = facharztNeuFilter(window.SRS.getNewCards(FLASHCARDS, progress, "all")).length;
     const sessionSize = totalDue + Math.min(totalNew, 15);
     let gemeistert = 0;
     FLASHCARDS.forEach(function (c) { const st = progress[c.id]; if (st && st.box >= 4) gemeistert++; });
@@ -1572,7 +1589,7 @@
     }
     // Neue Karten bevorzugt aus Themen, die inhaltlich schon bearbeitet oder im Plan dran waren
     // (Tages- und Freies-Lernen-Modus); sonst wie gehabt.
-    if (subtopicId === "tag" || moduleId === "all") fresh = neuKartenPriorisiert(fresh);
+    if (subtopicId === "tag" || moduleId === "all") fresh = neuKartenPriorisiert(facharztNeuFilter(fresh));
     fresh = fresh.slice(0, 20);
     // Durchmischt statt blockweise nach Unterthema abzuarbeiten (Interleaving) —
     // gemischte statt geblockte Praxis verbessert nachweislich Transfer und
