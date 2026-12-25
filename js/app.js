@@ -3373,6 +3373,11 @@
       (testHtml ? '<h2 class="sw-h2">Selbsttest – erst im Kopf antworten</h2>' + testHtml : "") +
       glossaryHtml(JSON.stringify([ch.leitfrage, ch.einfach || "", ch.body, ch.merke, ch.warum || [], ch.klinik || [], ch.selbsttest || [],
         (ch.figure ? [ch.figure] : []).concat(ch.figures || []).map(function (f) { return (f.caption || "") + " " + String(f.svg || "").replace(/<[^>]+>/g, " "); })]), "sw-glossary") +
+      '<div class="sw-box sw-laut vorlese-teil"><div class="sw-box-title">Jetzt laut erklären – Prüfungsübung</div>' +
+      '<p>Erkläre dieses Kapitel <strong>~2 Minuten frei und laut</strong>, ohne nachzusehen – von der Leitfrage über die Mechanismen bis zur Klinik, als säßest du im SOE. Laut (oder schriftlich) zu formulieren verankert den Stoff nachweislich stärker als erneutes Lesen (Generation-/Produktionseffekt). Erst danach aufdecken und abgleichen.</p>' +
+      '<button class="btn btn-sm btn-secondary" id="sw-laut-reveal">Kernpunkte zum Abgleichen zeigen</button>' +
+      '<div class="sw-laut-a hidden" id="sw-laut-a"><ul class="sw-list">' + ch.merke.map(function (m) { return "<li>" + spezialInline(m) + "</li>"; }).join("") + '</ul><p class="muted">Lücken bemerkt? Dann die betreffende Stelle oben noch einmal lesen und gleich erneut laut erklären.</p></div>' +
+      "</div>" +
       '<div class="cta-row sw-actions">' +
       '<button class="btn ' + (isRead ? "btn-primary" : "btn-secondary") + '" id="sw-mark-read">' + (isRead ? "✓ Verstanden" : "Verstanden – abhaken") + "</button>" +
       unklarKnopf("kapitel:" + key, o.title + " – " + ch.title) +
@@ -3391,6 +3396,11 @@
         document.getElementById("sw-a-" + btn.getAttribute("data-idx")).classList.remove("hidden");
         btn.classList.add("hidden");
       });
+    });
+    const lautBtn = document.getElementById("sw-laut-reveal");
+    if (lautBtn) lautBtn.addEventListener("click", function () {
+      document.getElementById("sw-laut-a").classList.remove("hidden");
+      lautBtn.classList.add("hidden");
     });
     document.getElementById("sw-mark-read").addEventListener("click", function () {
       window.SRS.toggleLearnedSpezial(key);
