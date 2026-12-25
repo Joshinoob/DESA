@@ -749,6 +749,8 @@ select, input[type="text"] {
 .sw-leitfrage { border-left-color: var(--accent); }
 .sw-merke { border-left-color: var(--green); }
 .sw-klinik { border-left-color: var(--orange); }
+.sw-laut { border-left-color: var(--accent); }
+.sw-laut #sw-laut-reveal { margin-top: 8px; }
 .sw-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 4px 0 14px; }
 .sw-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
 .sw-table th, .sw-table td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--border); overflow-wrap: break-word; }
