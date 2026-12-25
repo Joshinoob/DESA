@@ -1154,8 +1154,8 @@
   }
   function alleSchritte(t) {
     const due = window.SRS.getDueCards(FLASHCARDS, progress, "all").length;
-    const neu = Math.min(window.SRS.getNewCards(FLASHCARDS, progress, "all").length, 30);
-    return [{ typ: "karten", href: "#/learn-session/all/tag", min: 10, titel: "Karten wiederholen", text: (due ? due + " fällig" : neu + " neue") + " – bis zu 60 Karten (inkl. bis zu 30 neue), hält alles Gelernte frisch" }].concat(t.schritte);
+    const neu = Math.min(window.SRS.getNewCards(FLASHCARDS, progress, "all").length, 15);
+    return [{ typ: "karten", href: "#/learn-session/all/tag", min: 10, titel: "Karten wiederholen", text: (due ? due + " fällig" : neu + " neue") + " – bis zu 30 Karten (inkl. bis zu 15 neue), hält alles Gelernte frisch" }].concat(t.schritte);
   }
   function naechsterSchritt() {
     const t = tagesplan();
@@ -1236,11 +1236,11 @@
       const st = progress[c.id];
       return st && st.due && schwer.indexOf(c) === -1 && new Date(st.due).getTime() - Date.now() < 2 * 86400000;
     }).sort(function (a, b) { return new Date(progress[a.id].due) - new Date(progress[b.id].due); });
-    return schwer.concat(bald).slice(0, 25);
+    return schwer.concat(bald).slice(0, 20);
   }
   function mehrKartenNeu() {
     // Neue Karten zuerst aus Themen, die du schon bearbeitet oder im Plan hattest.
-    return neuKartenPriorisiert(window.SRS.getNewCards(FLASHCARDS, progress, "all")).slice(0, 25);
+    return neuKartenPriorisiert(window.SRS.getNewCards(FLASHCARDS, progress, "all")).slice(0, 15);
   }
   function mehrVorschlaege() {
     const t = tagesplan();
@@ -1360,7 +1360,7 @@
   function renderDashboard() {
     const totalDue = window.SRS.getDueCards(FLASHCARDS, progress, "all").length;
     const totalNew = window.SRS.getNewCards(FLASHCARDS, progress, "all").length;
-    const sessionSize = totalDue + Math.min(totalNew, 30);
+    const sessionSize = totalDue + Math.min(totalNew, 15);
     let gemeistert = 0;
     FLASHCARDS.forEach(function (c) { const st = progress[c.id]; if (st && st.box >= 4) gemeistert++; });
     const streak = window.SRS.getStreak();
@@ -1407,7 +1407,7 @@
       (lernplanHtml() ||
       '<h2>Dein Plan für heute</h2>' +
       '<ol class="heute-plan">' +
-      schritt(1, "Wiederholen", sessionSize ? (totalDue ? totalDue + " fällige Karten" + (totalNew ? " + bis zu 30 neue" : "") : Math.min(totalNew, 30) + " neue Karten") + " – Wissen frisch halten" : "Alles wiederholt – heute nichts fällig", "#/learn-session/all", sessionSize ? "Starten (" + sessionSize + ")" : "Freies Lernen", !sessionSize) +
+      schritt(1, "Wiederholen", sessionSize ? (totalDue ? totalDue + " fällige Karten" + (totalNew ? " + bis zu 15 neue" : "") : Math.min(totalNew, 15) + " neue Karten") + " – Wissen frisch halten" : "Alles wiederholt – heute nichts fällig", "#/learn-session/all", sessionSize ? "Starten (" + sessionSize + ")" : "Freies Lernen", !sessionSize) +
       (vorschlag ? schritt(2, "Ein Fall laut durchsprechen", escapeHtml(vorschlag.f.titel) + " (" + vorschlag.text + ")", "#/fall/" + vorschlag.f.id, "Fall starten", false) : "") +
       schritt(3, "Zeichnen", zFaellig ? zFaellig + " Zeichnungen zur Wiederholung fällig – zeichnen und dabei erklären" : zNeu ? "Eine neue Zeichnung üben (" + zNeu + " noch offen) – zeichnen und dabei erklären" : "Alle Zeichnungen sicher – nichts fällig", "#/zeichnen", zFaellig ? "Zeichnen (" + zFaellig + ")" : "Zeichnen", !zFaellig && !zNeu) +
       schritt(4, "Prüfungstag simulieren", tageSeitSim === null ? "Noch nie gemacht – 4 SOEs wie am echten Tag" : "Zuletzt vor " + tageSeitSim + " Tagen – ideal etwa einmal pro Woche", "#/soe-tag", "Simulieren", tageSeitSim !== null && tageSeitSim < 7) +
@@ -1573,18 +1573,19 @@
     // Neue Karten bevorzugt aus Themen, die inhaltlich schon bearbeitet oder im Plan dran waren
     // (Tages- und Freies-Lernen-Modus); sonst wie gehabt.
     if (subtopicId === "tag" || moduleId === "all") fresh = neuKartenPriorisiert(fresh);
-    fresh = fresh.slice(0, 30);
+    fresh = fresh.slice(0, 20);
     // Durchmischt statt blockweise nach Unterthema abzuarbeiten (Interleaving) —
     // gemischte statt geblockte Praxis verbessert nachweislich Transfer und
     // langfristiges Behalten, auch wenn es sich beim Lernen schwerer anfühlt.
     learnQueue = shuffle(due.concat(fresh));
     if (subtopicId === "tag") {
-      // Garantierte Mischung: bis zu 30 neue Karten (bevorzugt aus schon verstandenen Themen,
+      // Garantierte Mischung: bis zu 15 neue Karten (bevorzugt aus schon verstandenen Themen,
       // also die neu erklärten Inhalte) kommen IMMER mit, der Rest wird mit fälligen
-      // Wiederholungen auf höchstens 60 Karten aufgefüllt – sonst würden viele fällige Karten
-      // die neuen komplett verdrängen.
-      const freshPick = shuffle(fresh).slice(0, 30);
-      const duePick = shuffle(due).slice(0, Math.max(0, 60 - freshPick.length));
+      // Wiederholungen auf höchstens 30 Karten aufgefüllt – sonst würden viele fällige Karten
+      // die neuen komplett verdrängen. 30/15 ist bewusst moderat: unsere Karten sind lange
+      // Kausal-Erklärungen (hohe Komplexität), und daneben laufen täglich noch Kapitel/Fälle.
+      const freshPick = shuffle(fresh).slice(0, 15);
+      const duePick = shuffle(due).slice(0, Math.max(0, 30 - freshPick.length));
       learnQueue = shuffle(freshPick.concat(duePick));
     }
     if (subtopicId === "mehr-wdh") learnQueue = shuffle(mehrKartenWdh());
