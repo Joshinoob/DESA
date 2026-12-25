@@ -1019,9 +1019,6 @@
   // Dashboard-Zähler) ausgeblendet; über die direkte Themen-/Modulauswahl bleiben sie jederzeit
   // manuell lernbar, und bereits gelernte Karten werden normal wiederholt.
   const DESA_SPAETER = {
-    "spezielle-anaesthesie/transplantationsanaesthesie": 1,
-    "spezielle-anaesthesie/hno-augen-ambulant": 1,
-    "spezielle-anaesthesie/orthopaedie-gefaesschirurgie": 1,
     "intensivmedizin/post-intensive-care-syndrom": 1,
     "physik-messtechnik/statistik-ebm": 1
   };
