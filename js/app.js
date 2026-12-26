@@ -243,6 +243,20 @@
   function saveReports(list) {
     try { localStorage.setItem(REPORT_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
   }
+  // Einmaliges Aufräumen (genau einmal pro Gerät): Alle bis zum Stichtag gemeldeten Fehler/Fragen
+  // sind in den Karten/Kapiteln bereits abgearbeitet und werden beim nächsten Laden automatisch aus
+  // der Meldungsliste entfernt. Neuere Meldungen (nach dem Stichtag) bleiben erhalten. Zum Abräumen
+  // einer späteren Charge: FLAG-Version und Stichtag erhöhen.
+  (function reportsAufraeumenEinmalig() {
+    const FLAG = "desa_reports_cleanup_v2";
+    const CUT = "2026-12-27T00:00:00.000Z";
+    try { if (localStorage.getItem(FLAG)) return; } catch (e) { return; }
+    try {
+      const rest = loadReports().filter(function (r) { return !(r && r.datum && r.datum < CUT); });
+      saveReports(rest);
+      localStorage.setItem(FLAG, "1");
+    } catch (e) { /* Speicher blockiert – dann bleibt die Liste unverändert */ }
+  })();
   // Zu einer Meldung die betroffenen Karteikarten finden: direkte Karten-ID, ein Kapitel
   // ("kapitel:herz/determinanten" → alle Selbsttest-Karten des Kapitels) oder ein Fall.
   function meldungKarten(id) {
