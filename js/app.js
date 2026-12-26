@@ -716,6 +716,7 @@
     else if (route === "literatur-durchgehen") startLiteratureWalkthrough(arg);
     else if (route === "literatur-test") startLiteratureQuiz(arg);
     else if (route === "soe") renderSOEList();
+    else if (route === "pruefen") renderPruefenMitClaude();
     else if (route === "soe-case") renderSOEDetail(arg);
     else if (route === "soe-sim") startSoeSim(arg);
     else if (route === "soe-tag") startSoeTag();
@@ -1181,6 +1182,75 @@
     return "Prüfe mich im Format der mündlichen EDAIC-Prüfung (Teil 2, SOE) zum Thema: " + thema +
       ". Gib mir ein kurzes Einstiegsszenario, stelle dann nacheinander 5 Fragen mit Nachfragen und warte jeweils auf meine Antwort. " +
       "Bewerte am Ende jede Frage mit 0, 1 oder 2 nach der offiziellen Skala, begründe die Bewertung und zeige mir die Musterantwort mit den Kausalketten.";
+  }
+  // Prüfer-Auftrag in die Zwischenablage legen (mit Fallback), damit man ihn bei Claude einfügen kann.
+  function copyPruefauftrag(txt) {
+    const done = function (ok) { showToast(ok ? "Prüfer-Auftrag kopiert – bei Claude einfügen." : "Konnte nicht automatisch kopieren – Text manuell markieren."); };
+    const fallback = function () {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        const ok = document.execCommand("copy"); ta.remove(); done(ok);
+      } catch (e) { done(false); }
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { done(true); }, fallback);
+    else fallback();
+  }
+  // Ein Klick-Handler für alle „Mit Claude prüfen“-Knöpfe (data-thema trägt das Thema).
+  document.addEventListener("click", function (e) {
+    const b = e.target && e.target.closest ? e.target.closest(".pruef-copy") : null;
+    if (!b) return;
+    const thema = b.getAttribute("data-thema") || "";
+    if (thema) copyPruefauftrag(pruefermodusPrompt(thema));
+  });
+  // Kuratierte Auswahl der prüfungsrelevantesten Themen für die aktive Prüfer-Runde mit Claude.
+  const PRUEFEN_AUSWAHL = [
+    { gruppe: "Physiologie & Grundlagen", themen: [
+      "Sauerstoffbindungskurve: Links-/Rechtsverschiebung, P50 und klinische Bedeutung",
+      "Ventilation-Perfusion, hypoxische pulmonale Vasokonstriktion, West-Zonen und Ein-Lungen-Beatmung",
+      "Blutgasanalyse: systematische Auswertung, Kompensation und Anionenlücke (inkl. Albuminkorrektur)",
+      "Nierenfunktion: Konzentrierung/Verdünnung, Natrium-/Wasserhaushalt und Hyponatriämie",
+      "Zerebrale Durchblutung, Autoregulation und intrakranielle Druck-Volumen-Beziehung",
+      "Zellbasiertes Gerinnungsmodell, primäre Hämostase und Fibrinolyse",
+      "Herzmechanik: Druck-Volumen-Schleife, Vorlast, Nachlast und Kontraktilität"
+    ] },
+    { gruppe: "Leitlinien & Notfälle", themen: [
+      "Erweiterte Reanimation des Erwachsenen (ERC 2025): Algorithmus, reversible Ursachen und Postreanimation",
+      "Perioperative Anaphylaxie: Erkennung, Adrenalin-Dosierung und Management",
+      "Massivblutung und Massivtransfusionsprotokoll: Verhältnis, Tranexamsäure und ROTEM-gesteuert",
+      "Schwieriger Atemweg (DAS-Leitlinie): Plan A–D und CICO",
+      "Maligne Hyperthermie: Trigger, Klinik und Dantrolen-Dosierung",
+      "Lokalanästhetika-Intoxikation (LAST): Erkennung und Lipidrescue",
+      "Hyperkaliämie-Notfall: EKG-Zeichen, Calcium, Verschiebung und Elimination",
+      "Sepsis (Surviving Sepsis Campaign): Bundle, Antibiotika und Vasopressoren",
+      "Aspirationsprophylaxe und präoperative Nüchternheit (ESAIC)",
+      "Neuraxiale Anästhesie und Antikoagulation (ESRA-Zeitabstände)"
+    ] },
+    { gruppe: "Klinik & spezielle Anästhesie", themen: [
+      "Geburtshilfliche Anästhesie: Sectio, Spinalhypotonie und Präeklampsie/Eklampsie",
+      "Kinderanästhesie: Besonderheiten, Prämedikation und gewichtsadaptierte Dosierungen",
+      "Thoraxanästhesie: Ein-Lungen-Beatmung und Hypoxämie-Management",
+      "Leberinsuffizienz und Leberchirurgie: Gerinnung und anhepatische Phase"
+    ] }
+  ];
+  function renderPruefenMitClaude() {
+    const bloecke = PRUEFEN_AUSWAHL.map(function (g) {
+      const items = g.themen.map(function (t) {
+        return '<li class="heute-schritt"><div class="heute-text"><span>' + escapeHtml(t) + "</span></div>" +
+          '<button type="button" class="btn btn-sm btn-primary pruef-copy" data-thema="' + escapeHtml(t) + '">Prüfer-Auftrag kopieren</button></li>';
+      }).join("");
+      return "<h2 class=\"sw-h2\">" + escapeHtml(g.gruppe) + "</h2><ol class=\"heute-plan\">" + items + "</ol>";
+    }).join("");
+    app.innerHTML =
+      nav("soe") +
+      '<main class="container narrow">' +
+      '<a class="back-link" href="#/soe">← Mündlich</a>' +
+      "<h1>Prüfen mit Claude</h1>" +
+      '<div class="sw-box sw-einfach"><p>Aktives Abrufen schlägt Lesen. Wähle ein Thema, <strong>kopiere den Prüfer-Auftrag</strong> und füge ihn im Chat bei Claude ein – Claude stellt dir dann Prüfungsfragen zu genau diesem Thema (SOE-Format), hakt nach und bewertet nach der Skala 0/1/2 mit Musterantworten. Hier ist bewusst nur eine <strong>Auswahl der relevantesten Themen</strong> (Physiologie, Leitlinien, Klinik).</p>' +
+      '<div class="cta-row"><a class="btn btn-sm btn-secondary" href="https://claude.ai/new" target="_blank" rel="noopener">Claude öffnen</a></div></div>' +
+      bloecke +
+      "</main>";
   }
   function lernplanHtml() {
     const info = lernplanWoche();
@@ -3377,6 +3447,7 @@
       '<p>Erkläre dieses Kapitel <strong>~2 Minuten frei und laut</strong>, ohne nachzusehen – von der Leitfrage über die Mechanismen bis zur Klinik, als säßest du im SOE. Laut (oder schriftlich) zu formulieren verankert den Stoff nachweislich stärker als erneutes Lesen (Generation-/Produktionseffekt). Erst danach aufdecken und abgleichen.</p>' +
       '<button class="btn btn-sm btn-secondary" id="sw-laut-reveal">Kernpunkte zum Abgleichen zeigen</button>' +
       '<div class="sw-laut-a hidden" id="sw-laut-a"><ul class="sw-list">' + ch.merke.map(function (m) { return "<li>" + spezialInline(m) + "</li>"; }).join("") + '</ul><p class="muted">Lücken bemerkt? Dann die betreffende Stelle oben noch einmal lesen und gleich erneut laut erklären.</p></div>' +
+      '<div class="cta-row"><button type="button" class="btn btn-sm btn-primary pruef-copy" data-thema="' + escapeHtml(o.title + " – " + ch.title) + '">Dieses Kapitel mit Claude prüfen</button></div>' +
       "</div>" +
       '<div class="cta-row sw-actions">' +
       '<button class="btn ' + (isRead ? "btn-primary" : "btn-secondary") + '" id="sw-mark-read">' + (isRead ? "✓ Verstanden" : "Verstanden – abhaken") + "</button>" +
@@ -3683,7 +3754,8 @@
       "<h1>Teil 2 – Mündliche Prüfung (SOE)</h1>" +
       '<p>Geordnet wie am Prüfungstag: Jede SOE beginnt mit einem Einstiegsszenario und hat <strong>5 gleich gewichtete Fragen</strong>, darunter ein Pflichtthema (Anatomie, Messtechnik, Zwischenfall, Bildbefund).</p>' +
       '<p class="muted">Lies das Szenario, sprich deine Antwort laut vor dich hin ("talk through") wie beim echten SOE, bevor du die Musterantwort aufdeckst – das trainiert freies mündliches Antworten, nicht nur Faktenwissen. Die Simulation bildet den echten Ablauf nach: 10 min Vorbereitung, 25 min Prüfung mit Prüferwechsel nach 12,5 min und Bewertung mit der offiziellen Skala 0/1/2.</p>' +
-      '<div class="cta-row"><a class="btn btn-primary" href="#/soe-tag">Prüfungstag simulieren (4 SOEs)</a><a class="btn btn-secondary" href="#/faelle">Fälle zur Selbstprüfung</a><a class="btn btn-secondary" href="#/soe-themen/4">Bildbefundung</a><a class="btn btn-secondary" href="#/zeichnen">Zeichentraining</a><a class="btn btn-secondary" href="#/pruefung">So wird bewertet</a></div>' +
+      '<div class="sw-box sw-leitfrage"><div class="sw-box-title">Aktiv mit Claude prüfen</div><p>Die wirksamste Vorbereitung ist, laut zu antworten und sofort korrigiert zu werden. Lass dich von Claude zu den <strong>prüfungsrelevantesten Themen</strong> abfragen – Claude stellt SOE-Fragen, hakt nach und bewertet.</p><div class="cta-row"><a class="btn btn-primary" href="#/pruefen">Prüfen mit Claude</a></div></div>' +
+      '<div class="cta-row"><a class="btn btn-secondary" href="#/soe-tag">Prüfungstag simulieren (4 SOEs)</a><a class="btn btn-secondary" href="#/faelle">Fälle zur Selbstprüfung</a><a class="btn btn-secondary" href="#/soe-themen/4">Bildbefundung</a><a class="btn btn-secondary" href="#/zeichnen">Zeichentraining</a><a class="btn btn-secondary" href="#/pruefung">So wird bewertet</a></div>' +
       groupsHtml +
       "</main>";
   }
