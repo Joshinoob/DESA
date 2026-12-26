@@ -111,6 +111,28 @@
     return F.svg(380, 218, "Forcierte Ausatmung bei Normalbefund, Obstruktion und Restriktion", s);
   })();
 
+  // ---------- Fluss-Volumen-Kurven bei Atemwegsstenosen ----------
+  const FIG_FVSTENOSE = (function () {
+    const W = 92, baseY = 70, gap = 128;
+    function panel(ox, titel, expFlat, inspFlat) {
+      const bx = function (v) { return ox + v * W; };
+      const fy = function (f) { return baseY - f; };
+      let s = l([[ox, baseY], [ox + W, baseY]], "ax") + l([[ox, baseY - 44], [ox, baseY + 32]], "ax");
+      const exp = expFlat ? [[0, 0], [0.12, 18], [0.55, 16], [1, 0]] : [[0, 0], [0.12, 40], [1, 0]];
+      const insp = inspFlat ? [[1, 0], [0.72, -14], [0.22, -14], [0, 0]] : [[1, 0], [0.6, -26], [0.15, -20], [0, 0]];
+      s += l(exp.map(function (p) { return [bx(p[0]), fy(p[1])]; }), "lnb", expFlat ? 5 : 2);
+      s += l(insp.map(function (p) { return [bx(p[0]), fy(p[1])]; }), "lnb", inspFlat ? 5 : 2);
+      s += t(ox, baseY + 11, "TLC", "t-sm", "start") + t(ox + W, baseY + 11, "RV", "t-sm", "end");
+      s += t(ox + W / 2, baseY + 24, titel, "t-n", "middle");
+      return s;
+    }
+    let s = t(16, 16, "↑ Ausatmung   ↓ Einatmung   (Fluss gegen Volumen) — rot = abgeflachter Schenkel", "t-sm", "start");
+    s += panel(18, ["Fix", "Aus + Ein flach"], true, true);
+    s += panel(18 + gap, ["Variabel extrathorakal", "nur Ein flach"], false, true);
+    s += panel(18 + 2 * gap, ["Variabel intrathorakal", "nur Aus flach"], true, false);
+    return F.svg(406, 150, "Fluss-Volumen-Kurven bei fixer sowie variabler extra- und intrathorakaler Stenose", s);
+  })();
+
   // ---------- Alveoläre Ventilation und PaCO2 ----------
   const FIG_VENT = (function () {
     const P = F.plot({ x: 40, y: 22, w: 310, h: 170, xmin: 0, xmax: 10, ymin: 0, ymax: 120,
@@ -256,7 +278,8 @@
     ],
     lungenfunktion: [
       { svg: FIG_SPIRO, nach: "Volumina und Kapazitäten (junger Erwachsener, Richtwerte)", caption: "Spirogramm mit Richtwerten eines jungen Erwachsenen: ==Residualvolumen, FRC und TLC enthalten Luft, die nie ausgeatmet wird== – sie lassen sich mit dem Spirometer nicht messen." },
-      { svg: FIG_FEV1, nach: "Spirometrie: FEV1 und FVC", caption: "Forcierte Ausatmung (Modellkurven): ==Bei Obstruktion kommt die Luft in der ersten Sekunde langsam heraus – FEV1/FVC fällt==; bei Restriktion sind alle Volumina kleiner, der Quotient bleibt normal." }
+      { svg: FIG_FEV1, nach: "Spirometrie: FEV1 und FVC", caption: "Forcierte Ausatmung (Modellkurven): ==Bei Obstruktion kommt die Luft in der ersten Sekunde langsam heraus – FEV1/FVC fällt==; bei Restriktion sind alle Volumina kleiner, der Quotient bleibt normal." },
+      { svg: FIG_FVSTENOSE, nach: "Fluss-Volumen-Kurve und Engstellen der großen Atemwege", caption: "Fluss-Volumen-Kurven (schematisch), rot = abgeflachter Schenkel: ==Fix = Aus- UND Einatmung flach (starre Enge); variabel extrathorakal = nur Einatmung flach (Unterdruck zieht die Enge im Hals zu); variabel intrathorakal = nur Ausatmung flach (Überdruck im Thorax presst die Enge zu).==" }
     ],
     ventilation: [{ svg: FIG_VENT, nach: "Die alveoläre Ventilationsgleichung", caption: "PaCO₂ = 0,863 × CO₂-Produktion / alveoläre Ventilation: ==Halbe Ventilation verdoppelt das PaCO₂==; bei höherer CO₂-Produktion (z.B. Fieber, maligne Hyperthermie) braucht es mehr Ventilation für denselben Wert." }],
     kreislauf: [
