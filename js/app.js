@@ -248,8 +248,8 @@
   // der Meldungsliste entfernt. Neuere Meldungen (nach dem Stichtag) bleiben erhalten. Zum Abräumen
   // einer späteren Charge: FLAG-Version und Stichtag erhöhen.
   (function reportsAufraeumenEinmalig() {
-    const FLAG = "desa_reports_cleanup_v2";
-    const CUT = "2026-12-27T00:00:00.000Z";
+    const FLAG = "desa_reports_cleanup_v3";
+    const CUT = "2026-12-28T00:00:00.000Z";
     try { if (localStorage.getItem(FLAG)) return; } catch (e) { return; }
     try {
       const rest = loadReports().filter(function (r) { return !(r && r.datum && r.datum < CUT); });
