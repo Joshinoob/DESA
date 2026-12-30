@@ -972,3 +972,10 @@ body:has(.tagesleiste) main { padding-bottom: 70px; }
 
 /* Rechtliches: Platzhalter hervorheben */
 .rechts-ph{color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);padding:0 4px;border-radius:4px;font-weight:600}
+
+/* ---------- Paper-Bibliothek ---------- */
+.paper-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.paper-filter select { flex: 1 1 160px; min-width: 0; width: auto; margin: 0; }
+.paper-abo { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0; }
+.paper-abo input { flex: none; width: auto; margin-top: 4px; }
+.paper-eintrag p { margin: 0 0 10px; }

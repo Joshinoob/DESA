@@ -19,6 +19,7 @@
   const ALGORITHMS = window.ALGORITHMS || [];
   const TABLES = window.TABLES || [];
   const SOE_SCENARIOS = window.SOE_SCENARIOS || [];
+  const PAPER = window.PAPER || [];
   let progress = window.SRS.loadProgress();
 
   // Einmaliger Reset (genau einmal pro Gerät): Die 7 Spezial-Vertiefungen wurden beim Einführen
@@ -729,6 +730,7 @@
     else if (route === "literatur-artikel") renderLiteratureDetail(arg);
     else if (route === "literatur-durchgehen") startLiteratureWalkthrough(arg);
     else if (route === "literatur-test") startLiteratureQuiz(arg);
+    else if (route === "paper") renderPaperList();
     else if (route === "soe") renderSOEList();
     else if (route === "pruefen") renderPruefenMitClaude();
     else if (route === "soe-case") renderSOEDetail(arg);
@@ -756,12 +758,13 @@
   window.addEventListener("hashchange", router);
 
   function nav(activeRoute, compact) {
-    // Fünf Bereiche statt vieler Reiter; Unterseiten markieren ihren Bereich als aktiv.
+    // Wenige Bereiche statt vieler Reiter; Unterseiten markieren ihren Bereich als aktiv.
     const items = [
       ["dashboard", "Heute"],
       ["soe", "Mündlich"],
       ["wissen", "Wissen"],
       ["ueben", "Üben"],
+      ["paper", "Paper"],
       ["progress", "Fortschritt"]
     ];
     const BEREICH = {
@@ -1555,6 +1558,7 @@
       kachel("#/kurven", "Kurven deuten", "Kapnographie, Arterie, ZVD, Spirometrie, ROTEM und mehr") +
       kachel("#/rechnen", "Rechnen", "Typische Prüfungsrechnungen mit Lösungsweg") +
       kachel("#/literatur", "Literatur", "Zusammenfassungen eingebrachter Fachartikel") +
+      kachel("#/paper", "Paper lesen", PAPER.length + " Fachartikel und CME-Beiträge 2025/2026 aus A&amp;I und Die Anaesthesiologie (" + PAPER.filter(function (p) { return p.f !== "abo"; }).length + " frei lesbar)") +
       "</div></main>";
   }
   function renderUeben() {
@@ -3501,6 +3505,93 @@
         else showToast("Geschafft – alle Kapitel sind abgehakt! 🎉");
       }
     });
+  }
+
+  // ---------- Paper-Bibliothek (Lesen beim Verlag bzw. in PubMed Central) ----------
+  // Bewusst nur Titel und Links (data/paper.js): Die A&I untersagt das Einbetten ihrer
+  // PDFs auf fremden Seiten, deshalb öffnet sich jedes Paper in einem neuen Tab.
+  const PAPER_KEY = "desa_paper_v1";
+  const PAPER_ZEITSCHRIFT = { ai: "A&I", da: "Die Anaesthesiologie" };
+  const PAPER_RUBRIK = { cme: "CME", original: "Originalarbeit", uebersicht: "Übersicht", sonder: "Leitlinie / Sonderbeitrag", fall: "Fallbericht / Mitteilung" };
+  const paperFilter = { q: "", z: "", j: "", r: "", s: "", abo: true };
+
+  function loadPaperStatus() {
+    let st = null;
+    try { st = JSON.parse(localStorage.getItem(PAPER_KEY) || "null"); } catch (e) { st = null; }
+    st = st || {};
+    return { gelesen: Array.isArray(st.gelesen) ? st.gelesen : [], gemerkt: Array.isArray(st.gemerkt) ? st.gemerkt : [] };
+  }
+  function togglePaperStatus(feld, id) {
+    const st = loadPaperStatus();
+    const i = st[feld].indexOf(id);
+    if (i === -1) st[feld].push(id); else st[feld].splice(i, 1);
+    try { localStorage.setItem(PAPER_KEY, JSON.stringify(st)); } catch (e) { showToast("Konnte nicht gespeichert werden."); }
+  }
+
+  function renderPaperList() {
+    const option = function (wert, text, aktiv) {
+      return '<option value="' + wert + '"' + (wert === aktiv ? " selected" : "") + ">" + escapeHtml(text) + "</option>";
+    };
+    const jahre = PAPER.map(function (p) { return p.d.slice(0, 4); }).filter(function (j, i, a) { return a.indexOf(j) === i; });
+    const aboZahl = PAPER.filter(function (p) { return p.f === "abo"; }).length;
+    app.innerHTML =
+      nav("paper") +
+      '<main class="container">' +
+      "<h1>Paper</h1>" +
+      '<p class="muted">Fachartikel und CME-Beiträge zum Lesen. Jedes Paper öffnet sich in einem neuen Tab.</p>' +
+      '<input type="text" id="paper-search" placeholder="Titel, Thema oder Autor suchen…" aria-label="Paper suchen" autocomplete="off" value="' + escapeHtml(paperFilter.q) + '">' +
+      '<div class="paper-filter">' +
+      '<select data-filter="z" aria-label="Zeitschrift">' + option("", "Alle Zeitschriften", paperFilter.z) + Object.keys(PAPER_ZEITSCHRIFT).map(function (k) { return option(k, PAPER_ZEITSCHRIFT[k], paperFilter.z); }).join("") + "</select>" +
+      '<select data-filter="j" aria-label="Jahr">' + option("", "Alle Jahre", paperFilter.j) + jahre.map(function (j) { return option(j, j, paperFilter.j); }).join("") + "</select>" +
+      '<select data-filter="r" aria-label="Rubrik (nur A&amp;I)">' + option("", "Alle Rubriken", paperFilter.r) + Object.keys(PAPER_RUBRIK).map(function (k) { return option(k, PAPER_RUBRIK[k] + " (A&I)", paperFilter.r); }).join("") + "</select>" +
+      '<select data-filter="s" aria-label="Lesestatus">' + option("", "Alle Paper", paperFilter.s) + option("offen", "Ungelesen", paperFilter.s) + option("gelesen", "Gelesen", paperFilter.s) + option("gemerkt", "Merkliste", paperFilter.s) + "</select>" +
+      "</div>" +
+      '<label class="paper-abo"><input type="checkbox" id="paper-abo"' + (paperFilter.abo ? " checked" : "") + "> " + aboZahl + " Beiträge mit nötigem Zugang mit anzeigen (Volltext beim Verlag/über die Klinikbibliothek lesen – zum Anmelden)</label>" +
+      '<p class="muted" id="paper-zahl" aria-live="polite"></p>' +
+      '<div id="paper-liste"></div>' +
+      "</main>";
+    document.getElementById("paper-search").addEventListener("input", function (e) { paperFilter.q = e.target.value; paperListeZeigen(); });
+    document.getElementById("paper-abo").addEventListener("change", function (e) { paperFilter.abo = e.target.checked; paperListeZeigen(); });
+    document.querySelectorAll(".paper-filter select").forEach(function (sel) {
+      sel.addEventListener("change", function () { paperFilter[sel.getAttribute("data-filter")] = sel.value; paperListeZeigen(); });
+    });
+    document.getElementById("paper-liste").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-feld]");
+      if (!btn) return;
+      const feld = btn.getAttribute("data-feld"), id = btn.getAttribute("data-id");
+      togglePaperStatus(feld, id);
+      paperListeZeigen();
+      // Liste wurde neu aufgebaut: Tastaturfokus auf demselben Knopf halten
+      const neu = Array.prototype.find.call(document.querySelectorAll("#paper-liste button"), function (b) { return b.getAttribute("data-id") === id && b.getAttribute("data-feld") === feld; });
+      if (neu) neu.focus({ preventScroll: true });
+    });
+    paperListeZeigen();
+  }
+
+  function paperListeZeigen() {
+    const st = loadPaperStatus(), f = paperFilter;
+    const worte = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const treffer = PAPER.filter(function (p) {
+      if (p.f === "abo" && !f.abo) return false;
+      if ((f.z && p.z !== f.z) || (f.j && p.d.slice(0, 4) !== f.j) || (f.r && p.r !== f.r)) return false;
+      const gelesen = st.gelesen.indexOf(p.id) !== -1;
+      if ((f.s === "gelesen" && !gelesen) || (f.s === "offen" && gelesen) || (f.s === "gemerkt" && st.gemerkt.indexOf(p.id) === -1)) return false;
+      const text = (p.t + " " + (p.a || "") + " " + (PAPER_RUBRIK[p.r] || "")).toLowerCase();
+      return worte.every(function (w) { return text.indexOf(w) !== -1; });
+    });
+    const gelesenZahl = treffer.filter(function (p) { return st.gelesen.indexOf(p.id) !== -1; }).length;
+    document.getElementById("paper-zahl").textContent = treffer.length + " Paper, davon " + gelesenZahl + " gelesen";
+    document.getElementById("paper-liste").innerHTML = treffer.map(function (p) {
+      const gelesen = st.gelesen.indexOf(p.id) !== -1, gemerkt = st.gemerkt.indexOf(p.id) !== -1;
+      const meta = [PAPER_ZEITSCHRIFT[p.z] + " " + (p.h || p.d.slice(5) + "/" + p.d.slice(0, 4)), p.r ? PAPER_RUBRIK[p.r] : "", p.a || "", p.f === "abo" ? "Zugang nötig" : ""].filter(Boolean).join(" · ");
+      const knopf = function (feld, an, textAn, textAus) {
+        return '<button type="button" class="btn btn-sm btn-secondary" data-feld="' + feld + '" data-id="' + escapeHtml(p.id) + '" aria-pressed="' + an + '">' + (an ? textAn : textAus) + "</button>";
+      };
+      return '<article class="guideline-group paper-eintrag' + (gelesen ? " guideline-group--learned" : "") + '">' +
+        "<h2>" + escapeHtml(p.t) + '</h2><p class="muted">' + escapeHtml(meta) + "</p>" +
+        '<div class="cta-row"><a class="btn btn-sm btn-primary" href="' + escapeHtml(p.u) + '" target="_blank" rel="noopener noreferrer">' + (p.f === "pdf" ? "PDF lesen" : p.f === "oa" ? "Lesen" : "Zum Verlag") + "</a>" +
+        knopf("gelesen", gelesen, "✓ Gelesen", "Als gelesen markieren") + knopf("gemerkt", gemerkt, "★ Gemerkt", "☆ Merken") + "</div></article>";
+    }).join("") || '<p class="muted">Keine Paper gefunden. Ändere die Suche oder die Filter.</p>';
   }
 
   // ---------- Fachliteratur (selbst eingebrachte Fachzeitschriften-Artikel) ----------
