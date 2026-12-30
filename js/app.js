@@ -3556,6 +3556,18 @@
       sel.addEventListener("change", function () { paperFilter[sel.getAttribute("data-filter")] = sel.value; paperListeZeigen(); });
     });
     document.getElementById("paper-liste").addEventListener("click", function (e) {
+      // Externen Link robust öffnen: In Standalone-/In-App-Browsern wird ein neuer Tab
+      // (target=_blank) oft stillschweigend blockiert – dann im selben Tab öffnen, damit
+      // beim Tippen zuverlässig etwas passiert.
+      const link = e.target.closest("a[data-ext]");
+      if (link) {
+        e.preventDefault();
+        let win = null;
+        try { win = window.open(link.href, "_blank", "noopener,noreferrer"); } catch (err) { win = null; }
+        if (win) { try { win.opener = null; } catch (e2) {} }
+        else { location.href = link.href; }
+        return;
+      }
       const btn = e.target.closest("button[data-feld]");
       if (!btn) return;
       const feld = btn.getAttribute("data-feld"), id = btn.getAttribute("data-id");
@@ -3589,7 +3601,7 @@
       };
       return '<article class="guideline-group paper-eintrag' + (gelesen ? " guideline-group--learned" : "") + '">' +
         "<h2>" + escapeHtml(p.t) + '</h2><p class="muted">' + escapeHtml(meta) + "</p>" +
-        '<div class="cta-row"><a class="btn btn-sm btn-primary" href="' + escapeHtml(p.u) + '" target="_blank" rel="noopener noreferrer">' + (p.f === "pdf" ? "PDF lesen" : p.f === "oa" ? "Lesen" : "Zum Verlag") + "</a>" +
+        '<div class="cta-row"><a class="btn btn-sm btn-primary paper-link" data-ext="1" href="' + escapeHtml(p.u) + '" target="_blank" rel="noopener noreferrer">' + (p.f === "pdf" ? "PDF lesen" : p.f === "oa" ? "Lesen" : "Zum Verlag") + "</a>" +
         knopf("gelesen", gelesen, "✓ Gelesen", "Als gelesen markieren") + knopf("gemerkt", gemerkt, "★ Gemerkt", "☆ Merken") + "</div></article>";
     }).join("") || '<p class="muted">Keine Paper gefunden. Ändere die Suche oder die Filter.</p>';
   }
